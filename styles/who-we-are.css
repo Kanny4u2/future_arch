@@ -70,11 +70,6 @@
     gap: 32px 28px;
   }
 }
-@media (max-width: 520px) {
-  .metrics {
-    grid-template-columns: 1fr;
-  }
-}
 .who-intro .heading-block {
   margin-bottom: 32px;
 }
@@ -82,4 +77,29 @@
 .metric .mval.sm {
   font-size: var(--fs-h3);
   line-height: var(--lh-snug);
+}
+
+/* ---------- phones: figures stay in two columns ---------- */
+@media (max-width: 560px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+  .metric {
+    padding-top: 16px;
+  }
+  .metric .mval {
+    font-size: var(--fs-h3);
+  }
+  /* text figures ("SDG 1, 6, 11, 13", "Since 2022") one step smaller so they fit half the width */
+  .metric .mval.sm {
+    font-size: var(--fs-lg);
+  }
+  .metric .mlabel {
+    margin-top: 8px;
+    font-size: var(--fs-sm);
+  }
+  .metric .msub {
+    font-size: var(--fs-xs);
+  }
 }
