@@ -22,14 +22,10 @@
 }
 .aiser-actions {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin-top: 13px;
+  margin-top: 28px;
 }
-/* ===== AISER compaction — fit one screen ===== */
-/* ===== AISER compaction v2 — ~80% height ===== */
-/* ===== AISER compaction v3 — ~70%, feats+metrics in view ===== */
-/* ===== AISER compaction v4 — shrink the dashboard box itself ===== */
 /* "AISER — Coming Soon" dialog (components/sections/aiser/AiserModal.tsx) */
 /* ========== AISER analysis card ==========
    Light card on the white section: project header, four facts, then the site photo beside

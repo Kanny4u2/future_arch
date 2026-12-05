@@ -270,3 +270,23 @@ nav {
     display: none;
   }
 }
+
+/* ---------- phones: every button row puts its buttons side by side at natural width ---------- */
+@media (max-width: 767px) {
+  section :is(.hero-actions, .aiser-actions, .closing-actions) {
+    gap: 10px;
+  }
+  section :is(.hero-actions, .aiser-actions, .closing-actions) .btn {
+    flex: 0 0 auto;
+    padding-inline: 18px;
+    font-size: var(--fs-sm);
+  }
+}
+@media (max-width: 379px) {
+  section :is(.hero-actions, .aiser-actions, .closing-actions) {
+    gap: 8px;
+  }
+  section :is(.hero-actions, .aiser-actions, .closing-actions) .btn {
+    padding-inline: 14px;
+  }
+}
