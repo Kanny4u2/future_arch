@@ -1,0 +1,41 @@
+import { render } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import HomePage from "./page";
+
+describe("HomePage", () => {
+  it("renders every section in page order", () => {
+    const { container } = render(<HomePage />);
+    const order = [...container.querySelectorAll(":scope > header, :scope > section, :scope > footer")].map(
+      (el) => el.className.split(" ")[0],
+    );
+    expect(order).toEqual([
+      "nav",
+      "hero",
+      "who",
+      "presence",
+      "why",
+      "wwd",
+      "fp",
+      "aiser",
+      "closing",
+      "clients",
+      "footer",
+    ]);
+  });
+
+  it("has exactly one h1", () => {
+    const { container } = render(<HomePage />);
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
+  });
+
+  it("gives every image alt text", () => {
+    const { container } = render(<HomePage />);
+    const missing = [...container.querySelectorAll("img")].filter((img) => !img.hasAttribute("alt"));
+    expect(missing).toHaveLength(0);
+  });
+
+  it("anchors the in-page links (#evidence, #services, #projects) to real sections", () => {
+    const { container } = render(<HomePage />);
+    for (const id of ["evidence", "services", "projects"]) expect(container.querySelector(`#${id}`)).not.toBeNull();
+  });
+});

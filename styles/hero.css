@@ -1,0 +1,182 @@
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  background: var(--dark-warm);
+  color: var(--white);
+  display: flex;
+  overflow: hidden;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  background-blend-mode: normal !important;
+  align-items: center;
+  height: 100svh;
+  min-height: 0;
+  max-height: 100svh;
+}
+.hero-grid {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 104px var(--gutter) 64px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+  padding-top: clamp(104px, 14vh, 140px);
+  /* always clears the fixed nav */
+  padding-bottom: clamp(56px, 9vh, 96px);
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  /* wide enough for "Climate-resilient housing," on one line */
+  margin-inline: auto;
+  text-align: center;
+}
+.hero .heading-display {
+  /* shrink on short screens so the hero always fits one viewport */
+  font-size: min(var(--fs-display), 9vh);
+}
+.hero .accent {
+  display: block;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 36px;
+  justify-content: center;
+}
+/* full-bleed cinematic background — kept bright, dark only on the text side */
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  filter: brightness(1) contrast(1.03) saturate(1.04);
+}
+/* ONE subtle black overlay across the ENTIRE hero — no top/side/bottom strips */
+.hero-media::before {
+  position: absolute;
+  inset: 0;
+  display: block !important;
+  content: "" !important;
+  background: var(--black) !important;
+  opacity: 0.5;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+.scroll-cue {
+  position: absolute;
+  font-size: var(--fs-3xs);
+  text-transform: uppercase;
+  color: rgba(var(--white-rgb), 0.5);
+  display: flex;
+  align-items: center;
+  z-index: 3;
+  font-family: var(--font-heading);
+  letter-spacing: 0.2em;
+  left: 50%;
+  right: auto;
+  bottom: 28px;
+  transform: translateX(-50%);
+  writing-mode: horizontal-tb;
+  flex-direction: column;
+  gap: 10px;
+}
+.scroll-cue::after {
+  content: "";
+  width: 1px;
+  background: rgba(var(--white-rgb), 0.4);
+  animation: cue 2s ease-in-out infinite;
+  height: 40px;
+}
+@media (max-width: 920px) {
+  .hero-grid {
+    align-items: flex-end;
+    min-height: auto;
+    padding-top: clamp(96px, 16vh, 160px);
+  }
+  .scroll-cue {
+    display: none;
+  }
+}
+/* hero starts immediately under the header, no top spacing */
+.hero img,
+.hero-media img {
+  margin-top: 0 !important;
+}
+/* the ONE permitted overlay, across the entire hero image */
+@keyframes cue {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+/* ---------- Hero refresh: sentence case, calmer hierarchy ---------- */
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 12px;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-body);
+  color: var(--white);
+  border-bottom: 1px solid rgba(var(--white-rgb), 0.35);
+  padding-block: 4px;
+  transition: border-color 0.3s;
+}
+.hero-link svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.3s;
+}
+.hero-link:hover {
+  border-color: var(--white);
+}
+.hero-link:hover svg {
+  transform: translateX(4px);
+}
+@media (max-width: 920px) {
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .hero-link {
+    margin: 8px 0 0;
+    flex-basis: 100%;
+    justify-content: center;
+    border-bottom: 0;
+    margin-top: 4px;
+  }
+}
+/* centred hero copy */
+/* hero is exactly one screen tall — never taller than the viewport */
+/* reference overlay: 50% black (::before) + bottom fade to 70% black (::after) */
+.hero-media::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(var(--black-rgb), 0) 0%, rgba(var(--black-rgb), 0.7) 100%);
+}

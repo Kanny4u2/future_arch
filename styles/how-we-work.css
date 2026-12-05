@@ -1,0 +1,121 @@
+/* ========== HOW WE WORK ========== */
+.why {
+  position: relative;
+  background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(var(--brand-rgb), 0.08), transparent 70%), var(--bg-3);
+  padding-block: var(--space-section);
+  overflow: hidden;
+}
+.why > .container {
+  position: relative;
+  z-index: 1;
+}
+.why-grid {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 4vw, 56px);
+}
+.why-intro {
+  position: relative;
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+.why-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(14px, 1.4vw, 20px);
+}
+@media (max-width: 900px) {
+  .why-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 540px) {
+  .why-cards {
+    grid-template-columns: 1fr;
+  }
+}
+.why-card {
+  position: relative;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--card-pad);
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: clamp(16px, 1.6vw, 24px);
+  align-content: start;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.why-card:hover {
+  transform: var(--lift);
+  box-shadow: var(--shadow-hover);
+}
+.wc-num {
+  line-height: var(--lh-none);
+  display: block;
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.14em;
+  color: var(--brand-soft);
+  margin-bottom: 7px;
+}
+.wc-ill {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  height: 72px;
+  margin: 0;
+  color: var(--accent-2);
+  display: flex;
+  align-items: center;
+  transition: color 0.4s;
+}
+.wc-ill svg {
+  height: 100%;
+  width: auto;
+  max-width: 108px;
+  overflow: visible;
+}
+.wc-ill .pin {
+  fill: var(--brand);
+  stroke: none;
+}
+.why-card h4 {
+  transition: color 0.4s;
+}
+.why-card p {
+  margin-top: 10px;
+  transition: color 0.4s;
+  flex: 1;
+}
+.why-cards .why-card:nth-child(2),
+.why-cards .why-card:nth-child(4) {
+  transition-delay: 0.08s;
+}
+.why-cards .why-card:nth-child(3),
+.why-cards .why-card:nth-child(5) {
+  transition-delay: 0.16s;
+}
+.why-cards .why-card:nth-child(6) {
+  transition-delay: 0.24s;
+}
+/* icon and text sit in one row; text column holds number, title, body, arrow */
+.why-card > :not(.wc-ill) {
+  grid-column: 2;
+}
+@media (max-width: 380px) {
+  .why-card {
+    grid-template-columns: 64px 1fr;
+  }
+  .wc-ill svg {
+    max-width: 64px;
+  }
+}
+/* 12 culture */

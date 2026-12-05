@@ -1,0 +1,92 @@
+/* ========== Reusable headings and descriptions ==========
+   NOTE: SectionHeading builds .heading-* and .text-* names at runtime, so searching the code for a
+   class name will not find them. Keep every class listed below.
+   Use these classes (or the <SectionHeading> component) instead of styling text per section.
+   Sizes, weights and spacing come from the tokens in base.css.
+
+   Headings      .heading-display  hero / closing headline
+                 .heading-section  section title
+                 .heading-sub      sub-section title
+                 .heading-card     card title
+   Descriptions  .text-kicker      short bold line under a title
+                 .text-lead        intro paragraph
+                 .text-body        regular paragraph
+                 .text-small       card / supporting text
+   Accent        .accent           highlighted words inside a heading
+   Modifiers     .on-dark          light text for dark backgrounds
+                 .heading-block    title + description stack (.is-center to centre it) */
+.heading-display,
+.heading-section,
+.heading-sub,
+.heading-card {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-heading);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+  color: var(--text);
+  text-wrap: balance;
+}
+.heading-display {
+  font-size: var(--fs-display);
+}
+.heading-section {
+  font-size: var(--fs-h2);
+}
+.heading-sub {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+}
+.heading-card {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+}
+.text-kicker {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-bold);
+  color: var(--text);
+}
+.text-lead,
+.text-body,
+.text-small {
+  line-height: var(--lh-relaxed);
+  text-wrap: pretty;
+  /* no single-word last lines */
+  color: var(--text-2);
+  max-width: 52ch;
+}
+.text-lead {
+  font-size: var(--fs-lead);
+}
+.text-body {
+  font-size: var(--fs-body);
+}
+.text-small {
+  font-size: var(--fs-sm);
+}
+.accent {
+  color: var(--brand);
+}
+/* title + description stack */
+.heading-block > * + * {
+  margin-top: 16px;
+}
+.heading-block > .text-kicker + .text-lead {
+  margin-top: 8px;
+}
+.heading-block.is-center {
+  text-align: center;
+}
+.heading-block.is-center > * {
+  margin-inline: auto;
+}
+/* dark backgrounds */
+.on-dark :is(.heading-display, .heading-section, .heading-sub, .heading-card, .text-kicker) {
+  color: var(--white);
+}
+.on-dark .accent {
+  color: var(--brand-soft);
+}
+.on-dark :is(.text-lead, .text-body, .text-small) {
+  color: rgba(var(--white-rgb), 0.72);
+}

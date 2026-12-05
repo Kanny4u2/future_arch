@@ -1,0 +1,267 @@
+/* ---------- Section title + intro: shared by every section, edit here once ---------- */
+.container {
+  max-width: var(--content);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+/* ---------- Eyebrow label ---------- */
+/* ---------- Buttons: the only button definition on the site ----------
+   Pill-shaped. The coloured surface lives on ::before so it can press in on click.
+   Variants: .btn-primary, .btn-outline (+ .light on dark backgrounds). Size: .btn-sm. */
+.btn {
+  --btn-h: 52px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--btn-h);
+  padding-inline: 26px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-family: var(--font-heading);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    color 0.15s ease-out,
+    box-shadow 0.15s ease-out;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+  transition:
+    scale 0.15s ease-out,
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+.btn:active::before {
+  scale: 0.97;
+}
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.5);
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  pointer-events: none;
+  transition: transform 0.25s var(--ease);
+}
+.btn:hover svg {
+  transform: translateX(3px);
+}
+.btn-sm {
+  --btn-h: 40px;
+  padding-inline: 18px;
+  font-size: var(--fs-sm);
+}
+
+.btn-primary {
+  color: var(--white);
+}
+.btn-primary::before {
+  background-color: var(--brand);
+  background-image: linear-gradient(180deg, rgba(var(--white-rgb), 0.14), rgba(var(--white-rgb), 0));
+  box-shadow:
+    inset 0 1px 0 rgba(var(--white-rgb), 0.22),
+    0 1px 2px rgba(var(--black-rgb), 0.2);
+}
+.btn-primary:hover::before {
+  background-color: var(--brand-hover);
+}
+
+.btn-outline {
+  color: var(--text);
+}
+.btn-outline::before {
+  border-color: var(--divider);
+  background-color: var(--white);
+}
+.btn-outline:hover::before {
+  border-color: var(--grey-300);
+  background-color: var(--bg-3);
+}
+.btn-outline.light {
+  color: var(--white);
+}
+.btn-outline.light::before {
+  border-color: rgba(var(--white-rgb), 0.28);
+  background-color: rgba(var(--white-rgb), 0.04);
+}
+.btn-outline.light:hover::before {
+  border-color: rgba(var(--white-rgb), 0.5);
+  background-color: rgba(var(--white-rgb), 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before,
+  .btn svg {
+    transition: none;
+  }
+  .btn:active::before {
+    scale: 1;
+  }
+}
+
+.txtlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.txtlink svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.3s;
+}
+.txtlink:hover svg {
+  transform: translateX(4px);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: var(--lh-none);
+}
+.logo-img {
+  height: 32px;
+  width: auto;
+  display: block;
+  transition: transform 0.35s ease;
+}
+@media (max-width: 520px) {
+  .logo-img {
+    height: 28px;
+  }
+}
+/* ---------- Services ---------- */
+.services {
+  background: var(--white);
+}
+/* ---------- Featured projects ---------- */
+.projects {
+  background: var(--white);
+}
+/* ---------- Reveal ---------- */
+.reveal.d1 {
+  transition-delay: 0.08s;
+}
+.reveal.d2 {
+  transition-delay: 0.16s;
+}
+.reveal.d3 {
+  transition-delay: 0.24s;
+}
+.reveal.d4 {
+  transition-delay: 0.32s;
+}
+.reveal.d5 {
+  transition-delay: 0.4s;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+.pin i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(var(--accent-2-rgb), 0.22);
+}
+/* signature handwriting-style reveal */
+/* ============================================================
+   HARD OVERRIDE — remove any grey bar under the header
+   ============================================================ */
+.nav,
+header.nav,
+.header,
+nav {
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  border-bottom: 1px solid transparent !important;
+}
+/* header sits over the hero image, turns solid once the page scrolls */
+.nav.scrolled {
+  background: var(--dark) !important;
+  border-bottom-color: rgba(var(--white-rgb), 0.06) !important;
+}
+/* full-screen mobile menu keeps its solid panel */
+@media (max-width: 1200px) {
+  nav.nav-menu {
+    background: var(--dark) !important;
+  }
+}
+/* kill every pseudo-element that could draw a strip on header / hero */
+.nav::before,
+.nav::after,
+.header::before,
+.header::after,
+.hero::before,
+.hero::after,
+.presence::before {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+/* ============================================================================
+   HOME · BRANCH DETAIL — expands in place, never navigates away
+   ============================================================================ */
+@keyframes hubpulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 6px rgba(var(--brand-rgb), 0.32),
+      0 0 22px rgba(var(--brand-rgb), 0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 0 13px rgba(var(--brand-rgb), 0.06),
+      0 0 22px rgba(var(--brand-rgb), 0.4);
+  }
+}
+@keyframes write {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- touch: text links get a comfortable 44px tap area without changing their look ---------- */
+@media (pointer: coarse) {
+  .txtlink,
+  .hero-link,
+  .footer .fl,
+  .foot-legal a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .foot-col {
+    gap: 0;
+  }
+}

@@ -1,0 +1,147 @@
+/* ========== AISER — AI Development Intelligence ========== */
+.aiser {
+  position: relative;
+  background: var(--bg);
+  overflow: hidden;
+  padding-block: var(--space-section);
+}
+.aiser > .container {
+  position: relative;
+  z-index: 1;
+}
+.aiser-grid {
+  display: grid;
+  grid-template-columns: 0.62fr 1fr;
+  gap: clamp(16px, 2vw, 32px);
+  align-items: center;
+}
+@media (max-width: 1080px) {
+  .aiser-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.aiser-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+/* ===== AISER compaction — fit one screen ===== */
+/* ===== AISER compaction v2 — ~80% height ===== */
+/* ===== AISER compaction v3 — ~70%, feats+metrics in view ===== */
+/* ===== AISER compaction v4 — shrink the dashboard box itself ===== */
+/* "AISER — Coming Soon" dialog (components/sections/aiser/AiserModal.tsx) */
+/* ========== AISER analysis card ==========
+   Light card on the white section: project header, four facts, then the site photo beside
+   best-use and revenue mix. Text is 12px or larger throughout. */
+.dash {
+  position: relative;
+  padding: var(--card-pad);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+/* header */
+/* shared small heading for facts, lists and figures */
+/* four facts */
+/* photo + lists */
+/* dashed outline marking the analysed site */
+/* units after a figure (m², km) */
+/* ---------- Event record card ---------- */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: var(--border);
+}
+.dash-stats dt,
+.dash-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--text-2);
+}
+.dash-stats dd {
+  margin-top: 6px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  color: var(--text);
+}
+.dash-stats div:last-child dd {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  padding-top: 4px;
+}
+.dash-record {
+  padding-block: 20px;
+  border-bottom: var(--border);
+}
+.dash-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  list-style: none;
+  padding: 0;
+}
+.dash-tags li {
+  padding: 5px 12px;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+.dash-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dash-events li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+  border-bottom: var(--border);
+}
+.dash-events li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.dash-events b {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+.dash-events span {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.dash-events .dash-status {
+  flex: none;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-light);
+  color: var(--brand);
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+.dash-events .dash-status.is-proposed {
+  background: transparent;
+  border: var(--border);
+  color: var(--text-2);
+}
+@media (max-width: 560px) {
+  .dash-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}

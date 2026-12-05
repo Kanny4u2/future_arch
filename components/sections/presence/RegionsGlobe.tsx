@@ -1,0 +1,128 @@
+"use client";
+
+import createGlobe from "cobe";
+import { useEffect, useRef, useState } from "react";
+import { REGIONS } from "@/content/regions";
+import RegionsMap from "./RegionsMap";
+
+const toRad = (deg: number) => (deg * Math.PI) / 180;
+/** Globe rotation that puts a longitude in front of the viewer (cobe's convention). */
+const facing = (lon: number) => Math.PI - (toRad(lon) - Math.PI / 2);
+
+const hub = REGIONS.find((r) => r.hub)!;
+
+/** True when the browser can draw WebGL (checked on a throwaway canvas). */
+const canUseWebGL = () => {
+  try {
+    return typeof ResizeObserver !== "undefined" && !!document.createElement("canvas").getContext("webgl");
+  } catch {
+    return false;
+  }
+};
+const GREEN: [number, number, number] = [0.3, 0.72, 0.38]; // --brand-soft
+const MARKERS = REGIONS.map((r) => ({ location: [r.lat, r.lon] as [number, number], size: r.hub ? 0.09 : 0.06 }));
+const ARCS = REGIONS.filter((r) => !r.hub).map((r) => ({
+  from: [hub.lat, hub.lon] as [number, number],
+  to: [r.lat, r.lon] as [number, number],
+}));
+
+/**
+ * Interactive 3D globe for "Where we work": FutureARCH locations as glowing markers with arcs from London.
+ * Turns slowly, can be dragged, pauses off screen, and stays still for reduced-motion visitors.
+ * Falls back to the flat map when WebGL is unavailable.
+ */
+export default function RegionsGlobe() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let phi = facing(35); // Europe, Africa and the Gulf face the viewer
+    let size = canvas.offsetWidth;
+    let dragX: number | null = null;
+    let dragPhi = 0;
+    let visible = true;
+    let raf = 0;
+
+    let globe: ReturnType<typeof createGlobe>;
+    const fallBack = () => queueMicrotask(() => setFailed(true));
+    if (!canUseWebGL()) return fallBack();
+    try {
+      globe = createGlobe(canvas, {
+        devicePixelRatio: dpr,
+        width: size * dpr,
+        height: size * dpr,
+        phi,
+        theta: 0.32,
+        dark: 1,
+        diffuse: 1.4,
+        mapSamples: 18000,
+        mapBrightness: 5,
+        mapBaseBrightness: 0.04,
+        baseColor: [0.16, 0.28, 0.21],
+        markerColor: GREEN,
+        glowColor: [0.09, 0.26, 0.15],
+        markers: MARKERS,
+        arcs: ARCS,
+        arcColor: GREEN,
+        arcWidth: 0.6,
+        arcHeight: 0.28,
+        markerElevation: 0.02,
+      });
+    } catch {
+      return fallBack();
+    }
+
+    const tick = () => {
+      if (visible && dragX === null && !reduced) phi += 0.0022;
+      globe.update({ phi, width: size * dpr, height: size * dpr });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    const fadeIn = setTimeout(() => setReady(true), 50);
+
+    const ro = new ResizeObserver(() => (size = canvas.offsetWidth));
+    ro.observe(canvas);
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    io.observe(canvas);
+
+    const down = (e: PointerEvent) => {
+      dragX = e.clientX;
+      dragPhi = phi;
+      canvas.setPointerCapture(e.pointerId);
+    };
+    const move = (e: PointerEvent) => {
+      if (dragX !== null) phi = dragPhi + (e.clientX - dragX) / 180;
+    };
+    const up = () => (dragX = null);
+    canvas.addEventListener("pointerdown", down);
+    canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("pointerup", up);
+    canvas.addEventListener("pointercancel", up);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(fadeIn);
+      ro.disconnect();
+      io.disconnect();
+      canvas.removeEventListener("pointerdown", down);
+      canvas.removeEventListener("pointermove", move);
+      canvas.removeEventListener("pointerup", up);
+      canvas.removeEventListener("pointercancel", up);
+      globe.destroy();
+    };
+  }, []);
+
+  if (failed) return <RegionsMap />;
+
+  return (
+    <figure className="rglobe" aria-label="Interactive globe showing the countries where FutureARCH works">
+      <canvas ref={canvasRef} className={ready ? "is-ready" : undefined} />
+      <figcaption className="rglobe-hint">Drag to explore</figcaption>
+    </figure>
+  );
+}

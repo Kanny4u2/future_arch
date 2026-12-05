@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FutureARCH homepage (Next.js)
 
-## Getting Started
-
-First, run the development server:
+FutureARCH homepage. Next.js 16 (App Router), React 19, TypeScript.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Only the homepage exists. Links to other pages (`/about.html`, `/contact.html`, …) are placeholders and will 404 here.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing text styles
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All type lives in tokens at the top of `styles/base.css`. Change a token there and every section follows.
 
-## Learn More
+- Families: `--font-heading` (Manrope) and `--font-body` (Inter)
+- Sizes: `--fs-display`, `--fs-h2`, `--fs-h3`, `--fs-h4`, `--fs-lead`, `--fs-lg`, `--fs-body`, `--fs-sm`, `--fs-xs`, `--fs-2xs`, `--fs-3xs`
+- Weights: `--fw-regular`, `--fw-medium`, `--fw-semibold`, `--fw-bold`, plus `--fw-heading` for every heading
+- Line heights and spacing: `--lh-*`, `--ls-heading`
 
-To learn more about Next.js, take a look at the following resources:
+Headings and descriptions are reusable, so don't style them per section:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Component:** `components/ui/SectionHeading.tsx` renders a title, an optional kicker and a description.
+  Props: `as` (h1/h2/h3), `size` (display/section/sub), `descriptionSize` (lead/body/small), `align` (left/center), `tone` (light/dark).
+  Highlight words with `<span className="accent">`.
+- **Classes:** `styles/typography.css` holds `.heading-display`, `.heading-section`, `.heading-sub`, `.heading-card`, `.text-kicker`, `.text-lead`, `.text-body`, `.text-small`, `.accent` and the `.on-dark` modifier.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Never set font sizes or weights as raw numbers; `styles/typography.test.ts` fails if you do.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/
+  layout.tsx            <html>, fonts, favicons, metadata, global stylesheet
+  page.tsx              the homepage: sections in order
+content/                ALL copy, links, figures and image paths, as typed data
+  site.ts               main nav, contact details, phones, socials, footer links
+  offices.ts            office cards, branch details, map pins
+  who-we-are.ts  how-we-work.ts  what-we-do.ts  projects.ts  aiser.ts  clients.ts
+components/
+  layout/               SiteHeader (client), SiteFooter
+  sections/             one folder/file per homepage section
+    Hero  WhoWeAre  presence/  how-we-work/  what-we-do/  featured-projects/  aiser/  Closing  clients/
+  ui/                   shared building blocks: CountUp, WithArrow, spaced()
+  icons/                every SVG icon, defined once and referenced by name from content/
+  effects/              RevealOnScroll (adds .in to .reveal elements on scroll)
+hooks/                  useScrolled, useDismiss (outside click / Escape)
+lib/                    pure logic: map & tel URL builders, counter maths, class helpers
+styles/
+  index.css             imports the files below IN ORDER (the cascade depends on it)
+  base.css              design tokens (colours, fonts, spacing), reset
+  ui.css                pieces shared by several sections (.btn, .eyebrow, .container, .reveal)
+  <section>.css         one file per section, same names as the components
+public/                 images, client logos, office photos, favicons, Pearl Coast PDF
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Common edits
+
+| Change                                     | Where                                                   |
+| ------------------------------------------ | ------------------------------------------------------- |
+| Phone number, email, social link, nav item | `content/site.ts`                                       |
+| Office address / hours / map location      | `content/offices.ts`                                    |
+| Add or edit a featured project             | `content/projects.ts` (+ image in `public/images/`)     |
+| Service categories, journey steps, metrics | `content/what-we-do.ts`                                 |
+| Client logos                               | `content/clients.ts` (+ file in `public/images/logos/`) |
+| Colours / fonts                            | CSS variables at the top of `styles/base.css`           |
+| A section's look                           | `styles/<section>.css`                                  |
+
+Components are server components by default. Only the interactive pieces are client components
+(`"use client"`): header, office branches panel, AISER dialog/link, CountUp, RevealOnScroll.
+
+## Testing
+
+```bash
+npm run check            # typecheck + lint + format check + unit/component tests (fast, run often)
+npm test                 # unit + component tests only (Vitest)
+npm run test:watch
+npm run test:e2e         # browser tests (Playwright) against a production build
+npm run test:e2e:update  # accept intentional visual changes (re-captures screenshots)
+npm run format           # Prettier
+```
+
+**Unit and component tests** (Vitest + Testing Library, `*.test.ts(x)` next to the code):
+
+- `lib/*.test.ts`: URL builders, counter maths, class helpers.
+- `content/content.test.ts`: every referenced image/PDF exists in `public/`, keys are unique, links,
+  phones and emails are well formed. Catches typos when content is edited.
+- Component tests: header (scroll state, burger menu, language dropdown), footer, office branches
+  panel (open/switch/close by click, button and Escape), AISER dialog, count-up, logo marquee,
+  and the page itself (section order, one h1, alt text, in-page anchors).
+
+**Browser tests** (`e2e/`, Playwright, desktop 1440px and iPhone 13 profiles, using the installed
+Google Chrome):
+
+- `health.spec.ts`: no console errors, no failed requests, every image loads.
+- `interactions.spec.ts`: header, language menu, mobile menu, branch panel, AISER dialog,
+  counters, scroll reveal.
+- `responsive.spec.ts`: no sideways scrolling or clipped content from 320px to 1920px.
+- `visual.spec.ts`: screenshot comparison (full page, first screen, branch panel, footer).
+  Baselines live in `e2e/__screenshots__/`. After an intentional visual change, run
+  `npm run test:e2e:update` and review the new images before committing them.
+
+### Known issue (inherited from the live site)
+
+At 320px wide, the footer's Company and Resources columns are about 25px too wide and get clipped.
+The live site behaves the same way. It is recorded as a `test.fixme` in `e2e/responsive.spec.ts`.

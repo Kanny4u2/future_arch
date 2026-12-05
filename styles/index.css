@@ -1,0 +1,24 @@
+/*
+ * Homepage stylesheet entry. Order matters: the cascade relies on it.
+ *   base.css   design tokens (colours, type scale, weights), reset, element defaults
+ *   ui.css     shared pieces: .btn, .container, .reveal …
+ *   typography.css  reusable headings and descriptions (.heading-*, .text-*, .accent)
+ *   others     one file per page section, in page order
+ *   motion.css mini animations (all respect prefers-reduced-motion)
+ */
+@import "./base.css";
+@import "./ui.css";
+@import "./typography.css";
+@import "./nav.css";
+@import "./hero.css";
+@import "./who-we-are.css";
+@import "./presence.css";
+@import "./how-we-work.css";
+@import "./what-we-do.css";
+@import "./featured-projects.css";
+@import "./aiser.css";
+@import "./closing.css";
+@import "./clients.css";
+@import "./footer.css";
+@import "./case.css";
+@import "./motion.css";

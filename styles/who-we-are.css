@@ -1,0 +1,85 @@
+/* ---------- Who we are ----------
+   Full-screen light section: intro on the left, six figures on the right,
+   over a faint blueprint grid. */
+.who {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--space-section);
+  background: var(--bg);
+}
+/* subtle blueprint texture */
+.who > * {
+  position: relative;
+  z-index: 1;
+}
+.who-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+/* intro */
+.who-intro .txtlink {
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+}
+/* figures: one row rhythm, a hairline above each, every value the same size */
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 40px;
+}
+.metric {
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+}
+.metric .mval,
+.metric .mval.sm {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-none);
+  letter-spacing: var(--ls-heading);
+  color: var(--text);
+}
+.metric .mlabel {
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+.metric .msub {
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--text-2);
+}
+@media (max-width: 880px) {
+  .who-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .metrics {
+    gap: 32px 28px;
+  }
+}
+@media (max-width: 520px) {
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+}
+.who-intro .heading-block {
+  margin-bottom: 32px;
+}
+/* text figures (e.g. "SDG 1, 6, 11, 13") sit one step smaller than numbers so they fit on one line */
+.metric .mval.sm {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+}
