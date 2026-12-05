@@ -202,5 +202,20 @@
   }
   .hero-actions {
     margin-top: 28px;
+    gap: 10px;
+  }
+  /* both buttons side by side at their natural width, like the closing section */
+  .hero-actions .btn {
+    flex: 0 0 auto;
+    padding-inline: 18px;
+    font-size: var(--fs-sm);
+  }
+}
+@media (max-width: 379px) {
+  .hero-actions {
+    gap: 8px;
+  }
+  .hero-actions .btn {
+    padding-inline: 14px;
   }
 }

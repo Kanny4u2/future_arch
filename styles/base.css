@@ -200,10 +200,10 @@ img {
 /* ---------- phones: a tighter type scale so headlines fit without orphans ---------- */
 @media (max-width: 560px) {
   :root {
-    --fs-display: clamp(2rem, 10.4vw, 2.75rem);
-    /* "Climate-resilient" fits one line from 320px */
-    --fs-h2: clamp(1.75rem, 8vw, 2.125rem);
-    --fs-h3: clamp(1.375rem, 6vw, 1.625rem);
+    --fs-display: clamp(2.125rem, 10.4vw, 2.75rem);
+    /* closing headline (the hero uses --fs-hero-fit) */
+    --fs-h2: clamp(2rem, 9.4vw, 2.5rem);
+    --fs-h3: clamp(1.5rem, 6.8vw, 1.875rem);
     --fs-lead: 1.0625rem;
   }
 }
