@@ -14,8 +14,7 @@ export default function Closing() {
           title={
             <>
               Build future
-              <br />
-              <span className="accent">capacity</span>
+              <br className="br-desktop" /> <span className="accent">capacity</span>
               {" with us."}
             </>
           }

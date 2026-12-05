@@ -145,3 +145,34 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ---------- phones: compact event record ---------- */
+@media (max-width: 560px) {
+  .dash {
+    padding: 18px;
+  }
+  .dash-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+  }
+  /* next conference becomes a full-width row: label left, date right */
+  .dash-stats div:last-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: var(--border);
+  }
+  .dash-stats div:last-child dd {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .dash-events li {
+    padding-block: 12px;
+  }
+  .dash-events .dash-status {
+    padding: 3px 10px;
+  }
+}

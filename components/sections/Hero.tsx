@@ -26,7 +26,7 @@ export default function Hero() {
             tone="dark"
             title={
               <>
-                Climate-resilient housing, <span className="accent">delivered.</span>
+                <span className="nowrap">Climate-resilient</span> housing, <span className="accent">delivered.</span>
               </>
             }
             description="We turn global climate and housing commitments into practical, affordable action for communities."
