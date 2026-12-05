@@ -16,6 +16,7 @@ describe("HomePage", () => {
       "why",
       "wwd",
       "fp",
+      "gallery",
       "aiser",
       "closing",
       "clients",

@@ -1,0 +1,165 @@
+/* ========== GALLERY: "Our work, in pictures" ========== */
+.gallery {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-section);
+  color: var(--white);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(var(--brand-soft-rgb), 0.18), transparent 70%), var(--brand-deep);
+}
+
+/* filter chips */
+.gal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.gal-chip {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgba(var(--white-rgb), 0.22);
+  border-radius: var(--radius-pill);
+  background: rgba(var(--white-rgb), 0.04);
+  color: rgba(var(--white-rgb), 0.85);
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.gal-chip:hover {
+  border-color: rgba(var(--white-rgb), 0.5);
+  color: var(--white);
+}
+.gal-chip.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--white);
+}
+
+/* rows: two tracks drifting in opposite directions, fading out at the edges */
+.gal-rows {
+  display: grid;
+  gap: 16px;
+  margin-top: clamp(32px, 4vw, 48px);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.gal-row {
+  overflow: hidden;
+}
+.gal-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: gal-scroll var(--dur, 40s) linear infinite;
+}
+.gal-row.is-reverse .gal-track {
+  animation-direction: reverse;
+}
+.gal-row:hover .gal-track {
+  animation-play-state: paused;
+}
+@keyframes gal-scroll {
+  to {
+    /* the set is rendered twice, so half the width (plus half a gap) is one full loop */
+    transform: translateX(calc(-50% - 8px));
+  }
+}
+
+/* cards */
+.gal-card {
+  position: relative;
+  flex: none;
+  width: clamp(200px, 17vw, 260px);
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(var(--white-rgb), 0.1);
+  border-radius: var(--radius-lg);
+  background: var(--dark);
+}
+.gal-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.gal-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--ink-rgb), 0.6) 0%,
+    rgba(var(--ink-rgb), 0) 20%,
+    rgba(var(--ink-rgb), 0) 42%,
+    rgba(var(--ink-rgb), 0.7) 68%,
+    rgba(var(--ink-rgb), 0.95) 100%
+  );
+  pointer-events: none;
+}
+.gal-card:hover img {
+  transform: scale(1.05);
+}
+.gal-num {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 1;
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: rgba(var(--white-rgb), 0.9);
+  text-shadow: 0 1px 6px rgba(var(--ink-rgb), 0.6);
+}
+.gal-card figcaption {
+  position: absolute;
+  inset: auto 16px 16px;
+  z-index: 1;
+  font-family: var(--font-heading);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  color: var(--white);
+}
+.gal-cat {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--brand-soft);
+}
+
+@media (max-width: 560px) {
+  .gal-card {
+    width: 190px;
+  }
+  .gal-rows,
+  .gal-track {
+    gap: 12px;
+  }
+  @keyframes gal-scroll {
+    to {
+      transform: translateX(calc(-50% - 6px));
+    }
+  }
+}
+
+/* reduced motion: no drift; rows scroll by hand instead */
+@media (prefers-reduced-motion: reduce) {
+  .gal-track {
+    animation: none;
+  }
+  .gal-row {
+    overflow-x: auto;
+  }
+  .gal-card img {
+    transition: none;
+  }
+}

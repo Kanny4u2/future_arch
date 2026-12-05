@@ -6,6 +6,7 @@ import Presence from "@/components/sections/presence/Presence";
 import HowWeWork from "@/components/sections/how-we-work/HowWeWork";
 import WhatWeDo from "@/components/sections/what-we-do/WhatWeDo";
 import FeaturedProjects from "@/components/sections/featured-projects/FeaturedProjects";
+import Gallery from "@/components/sections/gallery/Gallery";
 import Aiser from "@/components/sections/aiser/Aiser";
 import Closing from "@/components/sections/Closing";
 import Clients from "@/components/sections/clients/Clients";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <HowWeWork />
       <WhatWeDo />
       <FeaturedProjects />
+      <Gallery />
       <Aiser />
       <Closing />
       <Clients />

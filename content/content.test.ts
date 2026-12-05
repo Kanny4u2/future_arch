@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CLIENTS } from "./clients";
 import { MAP_FRAME, project, REGIONS } from "./regions";
+import { GALLERY } from "./gallery";
 import { FEATURED_PROJECT, PROJECT_CARDS, PROJECT_FILTERS } from "./projects";
 import { CONTACT, FOOTER_COMPANY, FOOTER_RESOURCES, FOOTER_SERVICES, MAIN_NAV_LINKS, SOCIAL_LINKS } from "./site";
 import { SERVICE_CATEGORIES } from "./what-we-do";
@@ -17,6 +18,7 @@ describe("referenced files exist in public/", () => {
     ...SERVICE_CATEGORIES.map((c) => c.image.src),
     FEATURED_PROJECT.image.src,
     ...PROJECT_CARDS.map((p) => p.image.src),
+    ...GALLERY.map((g) => g.src),
   ];
   it.each(files)("%s", (file) => {
     expect(fs.existsSync(publicFile(file)), `${file} is missing from public/`).toBe(true);

@@ -10,6 +10,8 @@
   --brand-soft: #4cb860;
   /* logo green, for text and accents on dark backgrounds */
   --brand-light: #e4f2e7;
+  /* deep green band: gallery */
+  --brand-deep: #123222;
   /* tinted fills: icon tiles, badges */
   --accent-2: #2f9a44;
   /* logo green: illustrations, pins, small details */
@@ -55,6 +57,7 @@
   --accent-2-rgb: 47, 154, 68;
   --accent-2-300-rgb: 159, 208, 169;
   --brand-rgb: 31, 122, 58;
+  --brand-soft-rgb: 76, 184, 96;
   --brand-hover-rgb: 23, 97, 46;
   --success-rgb: 80, 180, 120;
   /* ---------- Typography: change these to restyle text across the whole site ---------- */
