@@ -204,3 +204,9 @@ img {
     --fs-lead: 1.0625rem;
   }
 }
+@media (max-width: 767px) {
+  :root {
+    /* hero headline sized so "housing, delivered." (8.9em wide) fills the line: always exactly two lines */
+    --fs-hero-fit: min(calc((100vw - 32px) / 9.1), 3.25rem);
+  }
+}

@@ -180,18 +180,27 @@
   z-index: 1;
   background: linear-gradient(180deg, rgba(var(--black-rgb), 0) 0%, rgba(var(--black-rgb), 0.7) 100%);
 }
-/* ---------- phones: use the full width ---------- */
-@media (max-width: 560px) {
+/* ---------- phones and small tablets: compact hero, headline on two lines ---------- */
+@media (max-width: 767px) {
+  .hero {
+    height: auto;
+    max-height: none;
+    min-height: 0;
+  }
   .hero-grid {
-    padding-inline: 16px;
-    padding-top: max(112px, 16vh);
-    /* always clears the logo bar */
+    padding: 124px 16px 64px;
   }
   .hero .heading-display {
-    text-wrap: pretty;
-    /* balance would shorten every line and narrow the block */
+    font-size: var(--fs-hero-fit);
+    text-wrap: wrap; /* each phrase is a .nowrap span: line 1 "Climate-resilient", line 2 "housing, delivered." */
+  }
+  .hero .accent {
+    display: inline;
   }
   .hero .text-lead {
-    max-width: none;
+    max-width: 36ch;
+  }
+  .hero-actions {
+    margin-top: 28px;
   }
 }

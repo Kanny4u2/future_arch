@@ -258,3 +258,21 @@
   color: rgba(var(--white-rgb), 0.75);
   pointer-events: none;
 }
+
+/* phones and touch tablets: flat animated map instead of the WebGL globe (query matches RegionsGlobe.tsx) */
+.rmap-flat {
+  display: none;
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .rglobe {
+    display: none;
+  }
+  .rmap-flat {
+    display: block;
+  }
+}
+@media (max-width: 767px) {
+  .rmap-dots {
+    opacity: 0.3; /* the dots are smaller on phones, so they need more contrast to read as land */
+  }
+}
