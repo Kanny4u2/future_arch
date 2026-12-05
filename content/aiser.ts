@@ -1,7 +1,5 @@
 /** Evidence section: how FutureARCH records its events, and the events themselves. */
 
-export const RECORD_HEADINGS = ["Purpose", "Participants", "Key Issues", "Outcomes", "Next Steps"];
-
 export type EventStatus = "Completed" | "Proposed";
 
 export const EVENTS: { name: string; detail: string; status: EventStatus }[] = [

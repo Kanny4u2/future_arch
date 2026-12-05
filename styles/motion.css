@@ -1,7 +1,6 @@
 /* ========== Mini animations ==========
    Small, quick and purposeful. All of them switch off for visitors who ask for reduced motion.
    Elsewhere: .reveal fade-up (ui.css), button press (ui.css), map arcs and pin pulse (presence.css). */
-
 /* hero photo settles in slowly on load */
 .hero-media img {
   animation: hero-settle 2.4s var(--ease) both;
@@ -12,10 +11,9 @@
     opacity: 0.6;
   }
 }
-
 /* ---------- scroll entrances ----------
    Every .reveal fades up as it scrolls into view (RevealOnScroll adds .in).
-   Variants: .from-left / .from-right slide in sideways, .zoom grows in. Delays: .d1–.d5.
+   Variants: .from-right slides in sideways, .zoom grows in. Delays: .d1–.d5.
    Only the hidden state is styled here, so once revealed an element keeps its own transform (e.g. card hover lift). */
 .reveal {
   transition:
@@ -31,9 +29,6 @@
   transform: translateY(44px);
   filter: blur(6px);
 }
-.reveal.from-left:not(.in) {
-  transform: translateX(-56px);
-}
 .reveal.from-right:not(.in) {
   transform: translateX(56px);
 }
@@ -42,7 +37,6 @@
 }
 /* phones: sideways entrances become fade-ups so nothing pokes past the screen edge */
 @media (max-width: 760px) {
-  .reveal.from-left:not(.in),
   .reveal.from-right:not(.in) {
     transform: translateY(44px);
   }
@@ -52,7 +46,6 @@
   transition-duration: 0.4s;
   transition-delay: 0s;
 }
-
 /* photos inside a card settle from a slight zoom as the card arrives */
 .reveal:not(.in) .cat-photo img,
 .fp-card.reveal:not(.in) > img,
@@ -64,7 +57,6 @@
 .fp-featured > img {
   transition: transform 1.2s var(--ease);
 }
-
 /* text links: underline draws in, arrow nudges */
 .txtlink {
   position: relative;
@@ -74,7 +66,6 @@
 .txtlink:hover {
   background-size: 100% 1px;
 }
-
 /* card icons lift a little when their card is hovered */
 .cat-ic,
 .wc-ill svg {
@@ -86,7 +77,6 @@
 .why-card:hover .wc-ill svg {
   transform: translateY(-3px);
 }
-
 /* theme cards: round arrow slides on hover */
 .fp-go {
   transition:
@@ -97,38 +87,12 @@
 .fp-featured:hover .fp-feat-btn svg {
   transform: translateX(3px);
 }
-
-/* status badges and tags pop in gently once the card is revealed */
-.reveal.in .dash-tags li {
-  animation: pop-in 0.4s var(--ease) both;
-}
-.reveal.in .dash-tags li:nth-child(2) {
-  animation-delay: 0.05s;
-}
-.reveal.in .dash-tags li:nth-child(3) {
-  animation-delay: 0.1s;
-}
-.reveal.in .dash-tags li:nth-child(4) {
-  animation-delay: 0.15s;
-}
-.reveal.in .dash-tags li:nth-child(5) {
-  animation-delay: 0.2s;
-}
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px) scale(0.96);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-media img,
-  .reveal.in .dash-tags li {
+  .hero-media img {
     animation: none;
   }
   .reveal,
   .reveal:not(.in),
-  .reveal.from-left:not(.in),
   .reveal.from-right:not(.in),
   .reveal.zoom:not(.in) {
     filter: none;
@@ -147,7 +111,6 @@
     transition: none;
   }
 }
-
 /* ---------- 3D tilt (TiltOnHover sets --rx / --ry from the pointer) ---------- */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   [data-tilt].in:hover {

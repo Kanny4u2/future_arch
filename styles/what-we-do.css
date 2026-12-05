@@ -149,7 +149,6 @@
   align-self: flex-start;
   margin-top: 12px;
 }
-
 .wwd-cta-wrap {
   text-align: center;
   margin-top: clamp(16px, 2vw, 28px);
@@ -168,7 +167,6 @@
   align-self: flex-start;
   margin-top: 14px;
 }
-
 /* ---------- polish: every card lines up ---------- */
 .cat-head h3 {
   font-size: var(--fs-body);

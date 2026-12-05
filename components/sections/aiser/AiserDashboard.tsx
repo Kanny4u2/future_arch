@@ -1,10 +1,10 @@
 import CountUp from "@/components/ui/CountUp";
 import { cx } from "@/lib/classnames";
-import { EVENTS, RECORD_HEADINGS } from "@/content/aiser";
+import { EVENTS } from "@/content/aiser";
 
 const count = (status: string) => EVENTS.filter((e) => e.status === status).length;
 
-/** Event record card: headline figures, the five record headings, and every event with its status. */
+/** Event record card: headline figures and every event with its status. */
 export default function AiserDashboard() {
   return (
     <div className="dash reveal from-right d1">
@@ -26,15 +26,6 @@ export default function AiserDashboard() {
           <dd>2–3 April 2027</dd>
         </div>
       </dl>
-
-      <div className="dash-record">
-        <h3 className="dash-label">Every record covers</h3>
-        <ul className="dash-tags">
-          {RECORD_HEADINGS.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </div>
 
       <ul className="dash-events">
         {EVENTS.map((e) => (

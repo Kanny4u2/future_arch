@@ -123,12 +123,6 @@
   max-width: 560px;
   padding: clamp(20px, 2.4vw, 32px);
 }
-.fp-feat-cat {
-  font-family: var(--font-heading);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  color: var(--brand-soft);
-}
 .fp-featured h3 {
   margin-top: 8px;
   font-size: var(--fs-h3);
@@ -245,7 +239,6 @@
     grid-template-columns: repeat(2, auto);
   }
 }
-
 /* ---------- polish: legible text on any photo ---------- */
 /* lead card copy sits on a frosted panel instead of straight on the image */
 .fp-feat-body {

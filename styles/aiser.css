@@ -57,8 +57,7 @@
   padding-bottom: 20px;
   border-bottom: var(--border);
 }
-.dash-stats dt,
-.dash-label {
+.dash-stats dt {
   font-family: var(--font-body);
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
@@ -76,26 +75,6 @@
   font-size: var(--fs-lg);
   line-height: var(--lh-snug);
   padding-top: 4px;
-}
-.dash-record {
-  padding-block: 20px;
-  border-bottom: var(--border);
-}
-.dash-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-  list-style: none;
-  padding: 0;
-}
-.dash-tags li {
-  padding: 5px 12px;
-  border: var(--border);
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  color: var(--text);
 }
 .dash-events {
   list-style: none;
@@ -145,7 +124,6 @@
     grid-template-columns: 1fr 1fr;
   }
 }
-
 /* ---------- phones: compact event record ---------- */
 @media (max-width: 560px) {
   .dash {

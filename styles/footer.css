@@ -25,7 +25,6 @@
     grid-column: 1 / -1;
   }
 }
-
 /* brand */
 .footer .logo-img {
   height: 64px;
@@ -66,7 +65,6 @@
   width: 16px;
   height: 16px;
 }
-
 /* link columns */
 .foot-col {
   display: flex;
@@ -105,7 +103,6 @@
 .footer .fl:hover::after {
   transform: scaleX(1);
 }
-
 /* contact */
 .footer .ic-line {
   display: inline-flex;
@@ -137,7 +134,6 @@
   line-height: var(--lh-relaxed);
   color: rgba(var(--white-rgb), 0.55);
 }
-
 /* bottom bar */
 .footer-bottom {
   display: flex;

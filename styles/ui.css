@@ -67,7 +67,6 @@
   padding-inline: 18px;
   font-size: var(--fs-sm);
 }
-
 .btn-primary {
   color: var(--white);
 }
@@ -81,7 +80,6 @@
 .btn-primary:hover::before {
   background-color: var(--brand-hover);
 }
-
 .btn-outline {
   color: var(--text);
 }
@@ -104,7 +102,6 @@
   border-color: rgba(var(--white-rgb), 0.5);
   background-color: rgba(var(--white-rgb), 0.1);
 }
-
 @media (prefers-reduced-motion: reduce) {
   .btn::before,
   .btn svg {
@@ -114,7 +111,6 @@
     scale: 1;
   }
 }
-
 .txtlink {
   display: inline-flex;
   align-items: center;
@@ -250,7 +246,6 @@ nav {
     clip-path: inset(0 0 0 0);
   }
 }
-
 /* ---------- touch: text links get a comfortable 44px tap area without changing their look ---------- */
 @media (pointer: coarse) {
   .txtlink,
@@ -265,12 +260,10 @@ nav {
     gap: 0;
   }
 }
-
 /* keep a phrase on one line, e.g. "Climate-resilient" must not break at its hyphen */
 .nowrap {
   white-space: nowrap;
 }
-
 /* a line break used only on wider screens; phones let the text wrap naturally */
 @media (max-width: 560px) {
   .br-desktop {

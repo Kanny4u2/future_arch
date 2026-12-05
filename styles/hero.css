@@ -180,15 +180,16 @@
   z-index: 1;
   background: linear-gradient(180deg, rgba(var(--black-rgb), 0) 0%, rgba(var(--black-rgb), 0.7) 100%);
 }
-
 /* ---------- phones: use the full width ---------- */
 @media (max-width: 560px) {
   .hero-grid {
     padding-inline: 16px;
-    padding-top: max(112px, 16vh); /* always clears the logo bar */
+    padding-top: max(112px, 16vh);
+    /* always clears the logo bar */
   }
   .hero .heading-display {
-    text-wrap: pretty; /* balance would shorten every line and narrow the block */
+    text-wrap: pretty;
+    /* balance would shorten every line and narrow the block */
   }
   .hero .text-lead {
     max-width: none;
