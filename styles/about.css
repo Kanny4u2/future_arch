@@ -22,12 +22,13 @@
 .story-photo {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-heading);
-  font-size: var(--fs-display);
-  font-weight: var(--fw-medium);
-  color: rgba(var(--white-rgb), 0.1);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+  /* the source has a white margin around the portrait; scale it out of the frame */
+  transform: scale(1.22);
+  transform-origin: 60% 50%;
 }
 .story-card figcaption {
   position: absolute;

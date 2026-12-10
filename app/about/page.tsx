@@ -46,9 +46,14 @@ export default function AboutPage() {
         <section className="story">
           <div className="container story-grid">
             <figure className="story-card reveal">
-              <div className="story-photo" aria-hidden="true">
-                <span>{FOUNDER.initials}</span>
-              </div>
+              <img
+                className="story-photo"
+                src="/images/founder-strategist.webp"
+                alt="Dr Asad Jalal Sindhu"
+                width="800"
+                height="1000"
+                decoding="async"
+              />
               <figcaption>
                 <strong>{FOUNDER.name}</strong>
                 <span>{FOUNDER.role}</span>
