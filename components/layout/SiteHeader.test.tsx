@@ -40,25 +40,9 @@ describe("SiteHeader", () => {
     expect(menu).toHaveClass("open");
     expect(burger).toHaveClass("open");
 
-    await user.click(screen.getByRole("link", { name: "What We Do" }));
+    await user.click(screen.getByRole("link", { name: "Our Work" }));
     expect(menu).not.toHaveClass("open");
     expect(burger).not.toHaveClass("open");
-  });
-
-  it("menu dropdown opens from its toggle and closes on an outside click", async () => {
-    const user = userEvent.setup();
-    render(<SiteHeader />);
-    const toggle = screen.getByRole("button", { name: "About Us submenu" });
-    const item = toggle.closest(".nav-item")!;
-    expect(item.querySelector('a[href="/about.html#vision"]')).toHaveTextContent("Our Vision");
-
-    await user.click(toggle);
-    expect(item).toHaveClass("open");
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
-
-    await user.click(document.body);
-    expect(item).not.toHaveClass("open");
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
   it("language dropdown toggles and closes on an outside click", async () => {

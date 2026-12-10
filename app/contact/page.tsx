@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
+import ContactForm from "@/components/sections/ContactForm";
+import RevealOnScroll from "@/components/effects/RevealOnScroll";
+import { telHref } from "@/lib/maps";
+import { CONTACT } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: "Contact — FutureARCH",
+  description: "Questions, collaborations or membership. Send FutureARCH a note.",
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <SiteHeader current="/contact" />
+      <main>
+        <section className="contact" id="get-involved">
+          <div className="container">
+            <div className="contact-panel reveal">
+              <aside className="contact-info">
+                <span className="contact-badge">
+                  <i aria-hidden="true" />
+                  Contact
+                </span>
+                <h1>Get in touch</h1>
+                <p>Questions, collaborations or membership. Send a note and we’ll reply as soon as we can.</p>
+                <dl>
+                  <div>
+                    <dt>Email</dt>
+                    <dd>
+                      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                    </dd>
+                  </div>
+                  {CONTACT.phones.map((p) => (
+                    <div key={p.country}>
+                      <dt>Phone</dt>
+                      <dd>
+                        <a href={telHref(p.number)}>{p.number}</a>
+                      </dd>
+                    </div>
+                  ))}
+                  <div>
+                    <dt>Office</dt>
+                    <dd>{CONTACT.address}</dd>
+                  </div>
+                </dl>
+              </aside>
+              <div className="contact-form">
+                <ContactForm />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+      <RevealOnScroll />
+    </>
+  );
+}

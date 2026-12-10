@@ -48,3 +48,9 @@ export const DirectionsIcon = () => (
     <path d="m13.5 7.5 2 2-2 2" />
   </Icon>
 );
+
+export const SendIcon = () => (
+  <Icon>
+    <path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z" />
+  </Icon>
+);

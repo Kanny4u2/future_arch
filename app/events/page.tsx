@@ -1,0 +1,68 @@
+import type { Metadata } from "next";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
+import Closing from "@/components/sections/Closing";
+import SectionHeading from "@/components/ui/SectionHeading";
+import RevealOnScroll from "@/components/effects/RevealOnScroll";
+import { cx, reveal } from "@/lib/classnames";
+import { EVENTS, EVENTS_NOTE } from "@/content/events";
+
+export const metadata: Metadata = {
+  title: "Events — FutureARCH",
+  description: "FutureARCH dialogues, forums and keynotes on resilient housing and sustainable communities.",
+};
+
+export default function EventsPage() {
+  return (
+    <>
+      <SiteHeader current="/events" />
+      <main>
+        <section className="work-hero on-dark">
+          <div className="container">
+            <SectionHeading
+              as="h1"
+              size="display"
+              tone="dark"
+              title={
+                <>
+                  {"FutureARCH "}
+                  <span className="accent">events</span>
+                </>
+              }
+              description="Dialogues, forums and keynotes where housing, finance and climate action meet."
+            />
+          </div>
+        </section>
+
+        <section className="events">
+          <div className="container">
+            <ol className="events-list">
+              {EVENTS.map((e, i) => {
+                const [day, ...rest] = e.date.split(" ");
+                return (
+                  <li key={e.title} className={cx("event-card", reveal(i))}>
+                    <div className="event-date" aria-label={e.date}>
+                      <span className="event-day">{day}</span>
+                      <span className="event-month">{rest.join(" ")}</span>
+                    </div>
+                    <div className="event-body">
+                      <span className="event-meta">{e.format}</span>
+                      <h2 className="heading-card">{e.title}</h2>
+                      <p className="event-role">{e.role}</p>
+                      <p className="text-body">{e.text}</p>
+                      {e.host && <p className="text-small">{e.host}</p>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="text-small events-note">{EVENTS_NOTE}</p>
+          </div>
+        </section>
+        <Closing />
+      </main>
+      <SiteFooter />
+      <RevealOnScroll />
+    </>
+  );
+}

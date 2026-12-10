@@ -18,7 +18,7 @@ export default function WhoWeAre() {
             }
             description="FutureARCH brings research, policy and practice together to deliver resilient housing and sustainable communities."
           />
-          <a href="/about.html" className="txtlink reveal d3">
+          <a href="/about" className="txtlink reveal d3">
             <WithArrow>Read about us</WithArrow>
           </a>
         </div>

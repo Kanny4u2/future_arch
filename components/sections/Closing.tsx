@@ -24,7 +24,7 @@ export default function Closing() {
           <a href={GET_INVOLVED} className="btn btn-primary">
             <WithArrow>Get involved</WithArrow>
           </a>{" "}
-          <a href="/contact.html" className="btn btn-outline light">
+          <a href="/contact" className="btn btn-outline light">
             Contact us
           </a>
         </div>

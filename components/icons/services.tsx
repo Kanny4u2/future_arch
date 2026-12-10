@@ -24,6 +24,11 @@ export const CATEGORY_ICONS = {
       <path d="M9 12l2 2 4-4" />
     </Icon>
   ),
+  finance: (
+    <Icon>
+      <path d="M3 10h18M5 10V8l7-4 7 4v2M6 10v8M10 10v8M14 10v8M18 10v8M4 20h16" />
+    </Icon>
+  ),
   ai: (
     <Icon>
       <rect x="7" y="7" width="10" height="10" rx="2" />
