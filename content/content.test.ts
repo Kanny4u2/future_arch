@@ -5,7 +5,7 @@ import { CLIENTS } from "./clients";
 import { MAP_FRAME, project, REGIONS } from "./regions";
 import { GALLERY } from "./gallery";
 import { FEATURED_PROJECT, PROJECT_CARDS, PROJECT_FILTERS } from "./projects";
-import { CONTACT, FOOTER_ENGAGE, MAIN_NAV_LINKS, SOCIAL_LINKS } from "./site";
+import { CONTACT, MAIN_NAV_LINKS, SOCIAL_LINKS } from "./site";
 import { SERVICE_CATEGORIES } from "./what-we-do";
 
 /** Guards against typos when content is edited: missing files, duplicates, malformed links. */
@@ -38,7 +38,7 @@ describe("lists have unique keys (React keys and anchors)", () => {
 });
 
 describe("links are well formed", () => {
-  const internal = [...MAIN_NAV_LINKS, ...FOOTER_ENGAGE, ...PROJECT_FILTERS];
+  const internal = [...MAIN_NAV_LINKS, ...PROJECT_FILTERS];
   it.each(internal.map((l) => [l.label, l.href]))("%s -> %s", (_, href) => {
     expect(href).toMatch(/^(\/|#)/);
   });

@@ -24,7 +24,7 @@ function Row({ items, reverse }: { items: { item: GalleryItem; n: number }[]; re
       {/* the set is rendered twice; the track moves by half its width for a seamless loop */}
       <div className="gal-track">
         {[0, 1].flatMap((copy) =>
-          loop.map(({ item, n }, i) => (
+          loop.map(({ item }, i) => (
             <figure key={`${copy}-${i}`} className="gal-card" aria-hidden={copy === 1 || undefined}>
               <img
                 src={item.src}
@@ -35,9 +35,6 @@ function Row({ items, reverse }: { items: { item: GalleryItem; n: number }[]; re
                 decoding="async"
                 style={item.focus === "top" ? { objectPosition: "top" } : undefined}
               />
-              <span className="gal-num">
-                {String(n).padStart(2, "0")} / {String(GALLERY.length).padStart(2, "0")}
-              </span>
               <figcaption>
                 <span className="gal-cat">{item.category}</span>
                 {item.caption}

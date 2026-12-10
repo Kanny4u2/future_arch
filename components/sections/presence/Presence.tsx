@@ -37,7 +37,7 @@ export default function Presence() {
 
         <ol className="region-cards">
           {REGIONS.map((r, i) => (
-            <li key={r.id} className={cx("region-card", reveal((i % 3) + 1))} data-tilt="8">
+            <li key={r.id} className={cx("region-card", reveal((i % 3) + 1))}>
               <span className="region-num">{String(i + 1).padStart(2, "0")}</span>
               <p className="region-role">{r.role}</p>
               <h3 className="heading-card">{r.country}</h3>

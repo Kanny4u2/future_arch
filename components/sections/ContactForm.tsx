@@ -2,12 +2,11 @@
 
 import { useState, type FormEvent } from "react";
 import { SendIcon } from "@/components/icons/ui";
-import { CONTACT } from "@/content/site";
 
 const TOPICS = ["General enquiry", "Collaboration", "Membership", "Speaking and events", "Research and publications"];
 
 /** Opens the visitor's email app with the message ready to send. */
-export default function ContactForm() {
+export default function ContactForm({ email }: { email: string }) {
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
   const [draft, setDraft] = useState("");
@@ -25,7 +24,7 @@ export default function ContactForm() {
       .filter((l) => l !== "")
       .join("\n");
     const subject = `${f.get("topic")} — ${f.get("name")}`;
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setDraft(body);
     setSent(true);
   }
@@ -69,7 +68,7 @@ export default function ContactForm() {
       {sent && (
         <p className="cf-fallback cf-full" role="status">
           {"Nothing opened? Email us at "}
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <a href={`mailto:${email}`}>{email}</a>
           {" and paste your message."}
           <button
             type="button"

@@ -46,10 +46,6 @@
   padding: 18px 16px;
   border-radius: var(--radius-lg);
 }
-.cat:hover {
-  transform: var(--lift);
-  box-shadow: var(--shadow-hover);
-}
 .cat-head {
   display: flex;
   flex-direction: column;
@@ -139,7 +135,6 @@
     radial-gradient(circle, rgba(var(--accent-2-rgb), 0.55) 1.3px, transparent 1.6px) 0 0/24px 24px;
   -webkit-mask: radial-gradient(circle at 76% 70%, var(--black), transparent 62%);
   mask: radial-gradient(circle at 76% 70%, var(--black), transparent 62%);
-  animation: ainet 6s ease-in-out infinite;
 }
 .cat.ai > * {
   position: relative;
@@ -154,15 +149,6 @@
   margin-top: clamp(16px, 2vw, 28px);
 }
 /* ---------- What We Do: compact to one screen ---------- */
-@keyframes ainet {
-  0%,
-  100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
 .cat-link {
   align-self: flex-start;
   margin-top: 14px;

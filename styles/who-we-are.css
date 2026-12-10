@@ -43,7 +43,7 @@
   font-family: var(--font-heading);
   font-variant-numeric: tabular-nums;
   font-size: var(--fs-h2);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-heading);
   line-height: var(--lh-none);
   letter-spacing: var(--ls-heading);
   color: var(--text);

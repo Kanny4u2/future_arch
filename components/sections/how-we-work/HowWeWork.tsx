@@ -11,16 +11,17 @@ export default function HowWeWork() {
             align="center"
             title={
               <>
-                Every engagement builds capacity<span className="accent">.</span>
+                {"Every engagement "}
+                <span className="accent">builds capacity.</span>
               </>
             }
-            kicker="How we work"
+            eyebrow="How we work"
             description="Climate resilience takes more than declarations: safe homes, affordable finance and capable institutions."
           />
         </div>
         <div className="why-cards">
           {WHY_REASONS.map((r, i) => (
-            <article key={r.title} className="why-card reveal" data-tilt="5">
+            <article key={r.title} className="why-card reveal">
               <div className="wc-num">{String(i + 1).padStart(2, "0")}</div>
               <div className="wc-ill">{WHY_ILLUSTRATIONS[r.illustration]}</div>
               <h4 className="heading-card">{r.title}</h4>

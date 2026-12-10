@@ -48,27 +48,6 @@
   font-size: var(--fs-body);
   color: var(--brand-soft);
 }
-.story-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 24px;
-  padding: 8px 14px;
-  border: 1px solid rgba(var(--brand-soft-rgb), 0.35);
-  border-radius: var(--radius-pill);
-  background: rgba(var(--brand-soft-rgb), 0.1);
-  font-family: var(--font-heading);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--brand-soft);
-}
-.story-eyebrow::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
 .story-title {
   margin: 0 0 28px;
   font-family: var(--font-heading);
@@ -81,7 +60,10 @@
 .story-title .accent {
   color: var(--brand-soft);
 }
-.story-text p {
+.story-text .eyebrow {
+  margin: 0 0 24px;
+}
+.story-text p:not(.eyebrow) {
   margin: 0 0 20px;
   max-width: 56ch;
   font-size: var(--fs-body);
@@ -144,10 +126,6 @@
     transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
     box-shadow 0.4s;
 }
-.ab-card:hover {
-  transform: var(--lift);
-  box-shadow: var(--shadow-hover);
-}
 .ab-card .text-body,
 .ab-card .text-small {
   margin-top: 10px;
@@ -160,7 +138,7 @@
   font-weight: var(--fw-bold);
   font-size: var(--fs-xs);
   letter-spacing: 0.14em;
-  color: var(--brand-soft);
+  color: var(--brand);
 }
 .ab-facts {
   margin: 0;
@@ -184,7 +162,7 @@
 }
 .ab-chips li {
   padding: 6px 12px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--brand-light);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
@@ -248,7 +226,7 @@
 
 .ab-three {
   grid-template-columns: repeat(3, 1fr);
-  align-items: start;
+  align-items: stretch;
 }
 @media (max-width: 1000px) {
   .ab-three {
@@ -285,4 +263,29 @@
 
 .ab-card .text-small {
   font-size: var(--fs-body);
+}
+
+/* Founder: heading above, cards in three columns */
+.ab-stack .ab-label {
+  position: static;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+.ab-stack .ab-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ab-stack .ab-wide {
+  grid-column: span 2;
+}
+@media (max-width: 1000px) {
+  .ab-stack .ab-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .ab-stack .ab-facts {
+    grid-template-columns: 1fr;
+  }
+  .ab-stack .ab-wide {
+    grid-column: auto;
+  }
 }

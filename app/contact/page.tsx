@@ -4,14 +4,16 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import ContactForm from "@/components/sections/ContactForm";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { telHref } from "@/lib/maps";
-import { CONTACT } from "@/content/site";
+import { getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "Contact — FutureARCH",
   description: "Questions, collaborations or membership. Send FutureARCH a note.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
+  const CONTACT = settings.contact;
   return (
     <>
       <SiteHeader current="/contact" />
@@ -48,13 +50,13 @@ export default function ContactPage() {
                 </dl>
               </aside>
               <div className="contact-form">
-                <ContactForm />
+                <ContactForm email={CONTACT.email} />
               </div>
             </div>
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter settings={settings} />
       <RevealOnScroll />
     </>
   );

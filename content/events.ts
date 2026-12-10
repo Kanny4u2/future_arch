@@ -29,5 +29,3 @@ export const EVENTS: FutureEvent[] = [
     text: "From Dialogue to Action: Building Climate Resilient Communities through Housing, Finance and Innovation.",
   },
 ];
-
-export const EVENTS_NOTE = "Further events will be added as they are confirmed.";

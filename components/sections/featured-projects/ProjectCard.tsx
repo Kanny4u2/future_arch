@@ -6,7 +6,7 @@ import ProjectLocation from "./ProjectLocation";
 /** Photo card linking to one project: category on top, name and location at the bottom. */
 export default function ProjectCard({ project: p, delay }: { project: Project; delay: number }) {
   return (
-    <a className={cx("fp-card", reveal(delay))} data-cat={p.dataCat} href={projectHref(p.slug)} data-tilt="7">
+    <a className={cx("fp-card", reveal(delay))} data-cat={p.dataCat} href={projectHref(p.slug)}>
       <img
         loading="lazy"
         decoding="async"

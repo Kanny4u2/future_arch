@@ -90,3 +90,32 @@
 .on-dark :is(.text-lead, .text-body, .text-small) {
   color: rgba(var(--white-rgb), 0.72);
 }
+/* eyebrow: small pill label above a title (SectionHeading eyebrow prop) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(var(--brand-rgb), 0.25);
+  border-radius: var(--radius-pill);
+  background: var(--brand-light);
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--brand);
+}
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.heading-block > .eyebrow + * {
+  margin-top: 20px;
+}
+.on-dark .eyebrow {
+  border-color: rgba(var(--brand-soft-rgb), 0.35);
+  background: rgba(var(--brand-soft-rgb), 0.1);
+  color: var(--brand-soft);
+}

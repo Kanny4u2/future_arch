@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import HomePage from "./page";
+import HomePage from "./HomeView";
 
 describe("HomePage", () => {
   it("renders every section in page order", () => {
@@ -18,8 +18,8 @@ describe("HomePage", () => {
       "fp",
       "gallery",
       "aiser",
-      "closing",
       "clients",
+      "closing",
       "footer",
     ]);
   });

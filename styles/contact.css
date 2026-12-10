@@ -4,6 +4,7 @@
   background: var(--bg-3);
 }
 .events-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
@@ -21,10 +22,6 @@
   transition:
     transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
     box-shadow 0.4s;
-}
-.event-card:hover {
-  transform: var(--lift);
-  box-shadow: var(--shadow-hover);
 }
 .event-date {
   display: flex;
@@ -45,7 +42,8 @@
   line-height: var(--lh-none);
 }
 .event-month {
-  margin-top: 6px;
+  display: block;
+  margin-top: 4px;
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
 }
@@ -73,6 +71,11 @@
 .events-note {
   margin-top: 24px;
 }
+@media (max-width: 900px) {
+  .events-list {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 640px) {
   .event-card {
     grid-template-columns: 1fr;
@@ -93,9 +96,9 @@
 
 /* ---------- Contact ---------- */
 .contact {
-  padding-block: 144px var(--space-section);
+  padding-block: 184px var(--space-section);
   /* dark band behind the top of the panel keeps the light menu readable */
-  background: linear-gradient(var(--dark) 0 320px, var(--bg-3) 320px);
+  background: linear-gradient(var(--dark) 0 360px, var(--bg-3) 360px);
 }
 .contact-panel {
   display: grid;
@@ -116,7 +119,7 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
-  background: var(--accent-2);
+  background: var(--brand);
   font-family: var(--font-heading);
   font-weight: var(--fw-semibold);
   color: var(--white);
@@ -264,4 +267,156 @@
   color: var(--brand);
   text-decoration: underline;
   cursor: pointer;
+}
+
+/* ---------- Blog ---------- */
+.blog {
+  padding-block: var(--space-section);
+  background: var(--bg-3);
+}
+.blog-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.4vw, 20px);
+}
+.blog-card > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s;
+}
+.blog-card > a:hover {
+  transform: var(--lift);
+  box-shadow: var(--shadow-hover);
+}
+.blog-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.blog-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.blog-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: var(--card-pad);
+}
+.blog-body .text-body {
+  margin: 0;
+}
+.blog-date,
+.post-date {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--brand);
+}
+.blog-more {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--brand);
+}
+.blog-empty {
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ---------- Single post and WordPress-written pages ---------- */
+.post-head {
+  display: grid;
+  gap: 16px;
+  max-width: 880px;
+}
+.post-head .heading-section {
+  color: var(--white);
+}
+.post-back {
+  font-size: var(--fs-sm);
+  color: rgba(var(--white-rgb), 0.72);
+}
+.post-back:hover {
+  color: var(--white);
+}
+.post-hero .post-date {
+  color: var(--brand-soft);
+}
+.post {
+  padding-block: var(--space-section);
+  background: var(--bg);
+}
+.post-body {
+  max-width: 880px;
+}
+.post-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 40px;
+  border-radius: var(--radius-lg);
+}
+.prose {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--text-2);
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose :is(h2, h3, h4) {
+  margin-top: 1.8em;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-heading);
+  line-height: var(--lh-snug);
+  color: var(--text);
+}
+.prose h2 {
+  font-size: var(--fs-h3);
+}
+.prose h3 {
+  font-size: var(--fs-h4);
+}
+.prose a {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.prose :is(ul, ol) {
+  padding-left: 1.3em;
+}
+.prose img {
+  height: auto;
+  border-radius: var(--radius-md);
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--brand);
+  color: var(--text);
 }

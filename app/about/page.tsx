@@ -6,20 +6,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Closing from "@/components/sections/Closing";
 import WithArrow from "@/components/ui/WithArrow";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
-import {
-  CONTACT_TEXT,
-  ENGAGEMENTS,
-  ENGAGEMENTS_NOTE,
-  EXPERIENCE,
-  FOUNDER,
-  FOUNDER_CREDENTIALS,
-  MISSION,
-  VISION,
-  NETWORK,
-  POLICY,
-  QUALIFICATIONS,
-  RESEARCH,
-} from "@/content/about";
+import { getAbout, getEvents, getHome, getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "About Us — FutureARCH",
@@ -38,36 +25,39 @@ function More({ children }: { children: ReactNode }) {
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [about, events, home, settings] = await Promise.all([getAbout(), getEvents(), getHome(), getSiteSettings()]);
+  const { intro, vision: VISION, mission: MISSION, founder } = about;
+  const { qualifications: QUALIFICATIONS, research: RESEARCH } = founder;
   return (
     <>
       <SiteHeader current="/about" />
       <main id="main">
-        <section className="story">
+        <section className="story on-dark">
           <div className="container story-grid">
             <figure className="story-card reveal">
               <img
                 className="story-photo"
-                src="/images/founder-strategist.webp"
-                alt="Dr Asad Jalal Sindhu"
+                src={intro.portrait}
+                alt={intro.name}
                 width="800"
                 height="1000"
                 decoding="async"
               />
               <figcaption>
-                <strong>{FOUNDER.name}</strong>
-                <span>{FOUNDER.role}</span>
+                <strong>{intro.name}</strong>
+                <span>{intro.role}</span>
               </figcaption>
             </figure>
             <div className="story-text">
-              <p className="story-eyebrow reveal">About us</p>
+              <p className="eyebrow reveal">About us</p>
               <h1 className="story-title reveal d1">
-                {"One question. "}
-                <span className="accent">How resilient housing gets delivered in practice.</span>
+                {`${intro.title} `}
+                <span className="accent">{intro.accent}</span>
               </h1>
-              <p className="reveal d2">{FOUNDER.intro}</p>
+              <p className="reveal d2">{intro.intro}</p>
               <h2 className="story-sub reveal d2">Profile</h2>
-              <p className="reveal d2">{FOUNDER.profile}</p>
+              <p className="reveal d2">{intro.profile}</p>
             </div>
           </div>
         </section>
@@ -137,7 +127,7 @@ export default function AboutPage() {
         </section>
 
         <section className="ab" id="founder">
-          <div className="container ab-row">
+          <div className="container ab-stack">
             <div className="ab-label">
               <SectionHeading
                 title={
@@ -146,7 +136,7 @@ export default function AboutPage() {
                     <span className="accent">Chair</span>
                   </>
                 }
-                kicker={FOUNDER_CREDENTIALS}
+                kicker={founder.credentials}
               />
             </div>
             <dl className="ab-facts">
@@ -158,42 +148,48 @@ export default function AboutPage() {
                       <li key={q}>{q}</li>
                     ))}
                   </ul>
-                  <p className="text-small">{QUALIFICATIONS.note}</p>
+                  {QUALIFICATIONS.note && <p className="text-small">{QUALIFICATIONS.note}</p>}
                 </dd>
               </div>
               <div className="ab-card reveal">
                 <dt className="heading-card">Professional experience</dt>
                 <dd>
-                  <p className="text-small">{EXPERIENCE}</p>
+                  <p className="text-small">{founder.experience}</p>
                 </dd>
               </div>
               <div className="ab-card reveal">
                 <dt className="heading-card">Policy contributions</dt>
                 <dd>
-                  <p className="text-small">{POLICY}</p>
+                  <p className="text-small">{founder.policy}</p>
                 </dd>
               </div>
               <div className="ab-card reveal">
                 <dt className="heading-card">Research and publications</dt>
                 <dd>
                   <p className="text-body">{RESEARCH.intro}</p>
-                  <p className="ab-pub">{RESEARCH.publications[0]}</p>
-                  <p className="text-small">{RESEARCH.note}</p>
+                  {RESEARCH.publications.map((p) => (
+                    <p key={p} className="ab-pub">
+                      {p}
+                    </p>
+                  ))}
+                  {RESEARCH.note && <p className="text-small">{RESEARCH.note}</p>}
                 </dd>
               </div>
               <div className="ab-card ab-wide reveal">
                 <dt className="heading-card">International engagements</dt>
                 <dd>
                   <ul className="ab-events">
-                    {ENGAGEMENTS.map((e) => (
-                      <li key={e.event}>
-                        <span className="ab-date">{e.date}</span>
-                        <strong>{e.event}</strong>
-                        <span className="text-body">{e.text}</span>
+                    {events.map((e) => (
+                      <li key={e.title}>
+                        <span className="ab-date">{`${e.date} (${e.format.toLowerCase()})`}</span>
+                        <strong>{e.title}</strong>
+                        <span className="text-body">
+                          {[e.role && `${e.role}:`, e.text, e.host].filter(Boolean).join(" ")}
+                        </span>
                       </li>
                     ))}
                   </ul>
-                  <p className="text-small">{ENGAGEMENTS_NOTE}</p>
+                  {founder.engagementsNote && <p className="text-small">{founder.engagementsNote}</p>}
                   <a href="/events" className="txtlink">
                     <WithArrow>See event records</WithArrow>
                   </a>
@@ -202,13 +198,13 @@ export default function AboutPage() {
               <div className="ab-card reveal">
                 <dt className="heading-card">Leadership and advisory network</dt>
                 <dd>
-                  <p className="text-small">{NETWORK}</p>
+                  <p className="text-small">{founder.network}</p>
                 </dd>
               </div>
               <div className="ab-card reveal">
                 <dt className="heading-card">Contact</dt>
                 <dd>
-                  <p className="text-body">{CONTACT_TEXT}</p>
+                  <p className="text-body">{founder.contactText}</p>
                   <a href="/contact" className="txtlink">
                     <WithArrow>Contact FutureARCH</WithArrow>
                   </a>
@@ -218,9 +214,9 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <Closing />
+        <Closing content={home.closing} />
       </main>
-      <SiteFooter />
+      <SiteFooter settings={settings} />
       <RevealOnScroll />
     </>
   );

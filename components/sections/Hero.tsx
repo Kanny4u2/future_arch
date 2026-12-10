@@ -1,7 +1,16 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import WithArrow from "@/components/ui/WithArrow";
+import { FALLBACK_HOME, type HomeContent } from "@/content/defaults";
 
-export default function Hero() {
+/** Keeps the last word of the headline on one line with the green part, as the design expects. */
+function splitLast(title: string) {
+  const words = title.trim().split(/\s+/);
+  const last = words.pop() ?? "";
+  return { lead: words.join(" "), last };
+}
+
+export default function Hero({ content = FALLBACK_HOME.hero }: { content?: HomeContent["hero"] }) {
+  const { lead, last } = splitLast(content.title);
   return (
     <section className="hero">
       <div className="hero-media">
@@ -26,24 +35,21 @@ export default function Hero() {
             tone="dark"
             title={
               <>
-                <span className="nowrap">Climate-resilient</span>{" "}
+                {lead && <span className="nowrap">{lead}</span>}{" "}
                 <span className="nowrap">
-                  housing, <span className="accent">delivered.</span>
+                  {last} <span className="accent">{content.accent}</span>
                 </span>
               </>
             }
-            description="We turn global climate and housing commitments into practical, affordable action for communities."
+            description={content.text}
           />
 
           <div className="hero-actions reveal d3">
             <a href="#evidence" className="btn btn-primary">
-              <WithArrow>Our work in practice</WithArrow>
+              <WithArrow>{content.primary}</WithArrow>
             </a>{" "}
             <a href="#projects" className="btn btn-outline light">
-              IC-ARCH 2027
-            </a>{" "}
-            <a href="#about" className="hero-link">
-              <WithArrow>About FutureARCH</WithArrow>
+              {content.secondary}
             </a>
           </div>
         </div>

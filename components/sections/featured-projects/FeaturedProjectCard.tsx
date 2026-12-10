@@ -5,7 +5,7 @@ import ProjectLocation from "./ProjectLocation";
 /** Large lead card: category, name, location, key figures and a link to the project. */
 export default function FeaturedProjectCard() {
   return (
-    <article className="fp-featured reveal zoom" data-cat={p.dataCat} data-tilt="3">
+    <article className="fp-featured reveal zoom" data-cat={p.dataCat}>
       <img
         loading="lazy"
         decoding="async"

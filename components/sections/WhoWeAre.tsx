@@ -3,8 +3,9 @@ import CountUp from "@/components/ui/CountUp";
 import WithArrow from "@/components/ui/WithArrow";
 import { cx, reveal } from "@/lib/classnames";
 import { WHO_METRICS } from "@/content/who-we-are";
+import { FALLBACK_HOME, type HomeContent } from "@/content/defaults";
 
-export default function WhoWeAre() {
+export default function WhoWeAre({ content = FALLBACK_HOME.who }: { content?: HomeContent["who"] }) {
   return (
     <section className="who" id="about">
       <div className="container who-grid">
@@ -12,11 +13,11 @@ export default function WhoWeAre() {
           <SectionHeading
             title={
               <>
-                {"From understanding risk "}
-                <span className="accent">to affordable action.</span>
+                {`${content.title} `}
+                <span className="accent">{content.accent}</span>
               </>
             }
-            description="FutureARCH brings research, policy and practice together to deliver resilient housing and sustainable communities."
+            description={content.text}
           />
           <a href="/about" className="txtlink reveal d3">
             <WithArrow>Read about us</WithArrow>

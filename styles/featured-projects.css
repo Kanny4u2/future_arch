@@ -208,7 +208,8 @@
 .fp-statement {
   margin-top: clamp(24px, 3vw, 40px);
   text-align: center;
-  font-size: var(--fs-xs);
+  font-family: var(--font-heading);
+  font-size: var(--fs-lead);
   font-weight: var(--fw-heading);
   color: var(--text-2);
 }

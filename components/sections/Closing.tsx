@@ -1,8 +1,9 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import WithArrow from "@/components/ui/WithArrow";
 import { GET_INVOLVED } from "@/content/site";
+import { FALLBACK_HOME, type HomeContent } from "@/content/defaults";
 
-export default function Closing() {
+export default function Closing({ content = FALLBACK_HOME.closing }: { content?: HomeContent["closing"] }) {
   return (
     <section className="closing">
       <div className="container reveal">
@@ -13,12 +14,12 @@ export default function Closing() {
           reveal={false}
           title={
             <>
-              Build future
-              <br className="br-desktop" /> <span className="accent">capacity</span>
-              {" with us."}
+              {content.title}
+              <br className="br-desktop" /> <span className="accent">{content.accent}</span>
+              {` ${content.titleEnd}`}
             </>
           }
-          description="Partner with us, share expertise, speak at an event or support our research."
+          description={content.text}
         />
         <div className="closing-actions">
           <a href={GET_INVOLVED} className="btn btn-primary">

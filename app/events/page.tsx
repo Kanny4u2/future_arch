@@ -5,7 +5,7 @@ import Closing from "@/components/sections/Closing";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { cx, reveal } from "@/lib/classnames";
-import { EVENTS, EVENTS_NOTE } from "@/content/events";
+import { getEvents, getHome, getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "Events — FutureARCH",
@@ -14,7 +14,8 @@ export const metadata: Metadata = {
 
 const TODAY = new Date().toISOString().slice(0, 10);
 
-export default function EventsPage() {
+export default async function EventsPage() {
+  const [EVENTS, home, settings] = await Promise.all([getEvents(), getHome(), getSiteSettings()]);
   return (
     <>
       <SiteHeader current="/events" />
@@ -45,7 +46,8 @@ export default function EventsPage() {
                   <li key={e.title} className={cx("event-card", reveal(i))}>
                     <div className="event-date" aria-label={e.date}>
                       <span className="event-day">{day}</span>
-                      <span className="event-month">{rest.join(" ")}</span>
+                      <span className="event-month">{rest[0]}</span>
+                      <span className="event-month">{rest[1]}</span>
                     </div>
                     <div className="event-body">
                       <span className="event-meta">{`${e.format} · ${e.iso < TODAY ? "Past event" : "Upcoming"}`}</span>
@@ -58,12 +60,11 @@ export default function EventsPage() {
                 );
               })}
             </ol>
-            <p className="text-small events-note">{EVENTS_NOTE}</p>
           </div>
         </section>
-        <Closing />
+        <Closing content={home.closing} />
       </main>
-      <SiteFooter />
+      <SiteFooter settings={settings} />
       <RevealOnScroll />
     </>
   );

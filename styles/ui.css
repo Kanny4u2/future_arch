@@ -225,27 +225,6 @@ nav {
   box-shadow: none !important;
   filter: none !important;
 }
-/* ============================================================================
-   HOME · BRANCH DETAIL — expands in place, never navigates away
-   ============================================================================ */
-@keyframes hubpulse {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 6px rgba(var(--brand-rgb), 0.32),
-      0 0 22px rgba(var(--brand-rgb), 0.6);
-  }
-  50% {
-    box-shadow:
-      0 0 0 13px rgba(var(--brand-rgb), 0.06),
-      0 0 22px rgba(var(--brand-rgb), 0.4);
-  }
-}
-@keyframes write {
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
 /* ---------- touch: text links get a comfortable 44px tap area without changing their look ---------- */
 @media (pointer: coarse) {
   .txtlink,

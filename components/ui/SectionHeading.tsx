@@ -3,6 +3,8 @@ import { cx } from "@/lib/classnames";
 
 type Props = {
   title: ReactNode;
+  /** small pill label above the title */
+  eyebrow?: ReactNode;
   /** short bold line under the title */
   kicker?: ReactNode;
   description?: ReactNode;
@@ -24,6 +26,7 @@ type Props = {
  */
 export default function SectionHeading({
   title,
+  eyebrow,
   kicker,
   description,
   as: Tag = "h2",
@@ -36,6 +39,7 @@ export default function SectionHeading({
 }: Props) {
   return (
     <div className={cx("heading-block", align === "center" && "is-center", tone === "dark" && "on-dark", className)}>
+      {eyebrow && <p className={cx("eyebrow", reveal && "reveal")}>{eyebrow}</p>}
       <Tag className={cx(`heading-${size}`, reveal && "reveal d1")}>{title}</Tag>
       {kicker && <p className={cx("text-kicker", reveal && "reveal d2")}>{kicker}</p>}
       {description && <p className={cx(`text-${descriptionSize}`, reveal && "reveal d2")}>{description}</p>}

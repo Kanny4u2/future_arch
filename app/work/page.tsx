@@ -6,17 +6,17 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { CATEGORY_ICONS } from "@/components/icons/services";
 import { cx, reveal } from "@/lib/classnames";
-import { FINANCE_CATEGORY, SERVICE_CATEGORIES } from "@/content/what-we-do";
+import { getHome, getSiteSettings, getThemes } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "Our Work — FutureARCH",
   description: "Five themes where FutureARCH connects research, policy and practice.",
 };
 
-const WORK_IDS = ["housing", "planning", "water", "sdg"];
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const [themes, home, settings] = await Promise.all([getThemes(), getHome(), getSiteSettings()]);
   return (
     <>
       <SiteHeader current="/work" />
@@ -40,40 +40,46 @@ export default function WorkPage() {
 
         <section className="work">
           <div className="container work-grid">
-            {SERVICE_CATEGORIES.map((c, i) => (
-              <article key={c.title} id={WORK_IDS[i]} className={cx("work-card", reveal(i % 3))}>
-                <div className="work-photo">
-                  <img src={c.image.src} alt={c.image.alt} loading="lazy" width="1600" height="1000" />
-                  <span className="work-num">{pad(i)}</span>
-                </div>
-                <div className="work-body">
-                  <span className="cat-ic">{CATEGORY_ICONS[c.icon]}</span>
-                  <h2 className="heading-card">{c.title}</h2>
-                  <ul className="work-list">
-                    {c.services.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-            <article id="finance" className={cx("work-card work-finance on-dark", reveal(1))}>
-              <div className="work-body">
-                <span className="work-num">{pad(SERVICE_CATEGORIES.length)}</span>
-                <span className="cat-ic">{CATEGORY_ICONS.finance}</span>
-                <h2 className="heading-card">{FINANCE_CATEGORY.title}</h2>
-                <ul className="work-list">
-                  {FINANCE_CATEGORY.services.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+            {themes.map((t, i) =>
+              t.dark ? (
+                <article key={t.title} id={t.anchor} className={cx("work-card work-finance on-dark", reveal(i % 3))}>
+                  <div className="work-body">
+                    <span className="work-num">{pad(i)}</span>
+                    <span className="cat-ic">{CATEGORY_ICONS[t.icon]}</span>
+                    <h2 className="heading-card">{t.title}</h2>
+                    <ul className="work-list">
+                      {t.focusAreas.map((s) => (
+                        <li key={s}>{s}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ) : (
+                <article key={t.title} id={t.anchor} className={cx("work-card", reveal(i % 3))}>
+                  {t.image && (
+                    <div className="work-photo">
+                      <img src={t.image.src} alt={t.image.alt} loading="lazy" width="1600" height="1000" />
+                      <span className="work-num">{pad(i)}</span>
+                    </div>
+                  )}
+                  <div className="work-body">
+                    {!t.image && <span className="work-num">{pad(i)}</span>}
+                    <span className="cat-ic">{CATEGORY_ICONS[t.icon]}</span>
+                    <h2 className="heading-card">{t.title}</h2>
+                    <ul className="work-list">
+                      {t.focusAreas.map((s) => (
+                        <li key={s}>{s}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ),
+            )}
           </div>
         </section>
-        <Closing />
+        <Closing content={home.closing} />
       </main>
-      <SiteFooter />
+      <SiteFooter settings={settings} />
       <RevealOnScroll />
     </>
   );

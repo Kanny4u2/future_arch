@@ -3,15 +3,14 @@ import { SOCIAL_ICONS } from "@/components/icons/social";
 import { cx, reveal } from "@/lib/classnames";
 import { telHref } from "@/lib/maps";
 import type { Link } from "@/content/types";
-import { CONTACT, COPYRIGHT, FOOTER_ENGAGE, MAIN_NAV, SOCIAL_LINKS } from "@/content/site";
+import { MAIN_NAV } from "@/content/site";
+import { FALLBACK_SITE, type SiteSettings } from "@/content/defaults";
 
-const COLUMNS: { title: string; links: Link[] }[] = [
-  { title: "Menu", links: MAIN_NAV },
-  { title: "Engage", links: FOOTER_ENGAGE },
-];
+const COLUMNS: { title: string; links: Link[] }[] = [{ title: "Menu", links: MAIN_NAV }];
 
-/** Brand and contact, three link columns, then copyright, privacy and back-to-top. */
-export default function SiteFooter() {
+/** Brand and contact, the menu column, then copyright, privacy and back-to-top. */
+export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: SiteSettings }) {
+  const { contact: CONTACT, social: SOCIAL_LINKS, copyright: COPYRIGHT } = settings;
   return (
     <footer className="footer">
       <div className="container">
@@ -27,9 +26,7 @@ export default function SiteFooter() {
                 height="480"
               />
             </a>
-            <p className="foot-about">
-              Research, policy and practice for resilient housing and sustainable communities.
-            </p>
+            <p className="foot-about">{settings.footerAbout}</p>
             {SOCIAL_LINKS.length > 0 && (
               <div className="socials">
                 {SOCIAL_LINKS.map((s) => (

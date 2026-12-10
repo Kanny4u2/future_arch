@@ -52,10 +52,6 @@
     border-color 0.4s,
     box-shadow 0.4s;
 }
-.why-card:hover {
-  transform: var(--lift);
-  box-shadow: var(--shadow-hover);
-}
 .wc-num {
   line-height: var(--lh-none);
   display: block;
@@ -64,7 +60,7 @@
   font-weight: var(--fw-bold);
   font-size: var(--fs-2xs);
   letter-spacing: 0.14em;
-  color: var(--brand-soft);
+  color: var(--brand);
   margin-bottom: 7px;
 }
 .wc-ill {

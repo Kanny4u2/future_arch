@@ -3,15 +3,16 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
-import { CONTACT } from "@/content/site";
-import { PRIVACY_UPDATED, PRIVACY_SECTIONS } from "@/content/privacy";
+import { getPrivacy, getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "Privacy Notice — FutureARCH",
   description: "How FutureARCH handles the information you send us.",
 };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const [privacy, settings] = await Promise.all([getPrivacy(), getSiteSettings()]);
+  const CONTACT = settings.contact;
   return (
     <>
       <SiteHeader current="/privacy" />
@@ -28,22 +29,27 @@ export default function PrivacyPage() {
                   <span className="accent">notice</span>
                 </>
               }
-              description={`Last updated ${PRIVACY_UPDATED}.`}
+              description={`Last updated ${privacy.updated}.`}
             />
           </div>
         </section>
         <section className="privacy">
           <div className="container privacy-body">
-            {PRIVACY_SECTIONS.map((s) => (
-              <div key={s.title} className="reveal">
-                <h2 className="heading-card">{s.title}</h2>
-                {s.paras.map((p) => (
-                  <p key={p} className="text-body">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            ))}
+            {privacy.html ? (
+              // written by FutureARCH editors in WordPress
+              <div className="prose" dangerouslySetInnerHTML={{ __html: privacy.html }} />
+            ) : (
+              privacy.sections.map((s) => (
+                <div key={s.title} className="reveal">
+                  <h2 className="heading-card">{s.title}</h2>
+                  {s.paras.map((p) => (
+                    <p key={p} className="text-body">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              ))
+            )}
             <div className="reveal">
               <h2 className="heading-card">Contact</h2>
               <p className="text-body">
@@ -53,7 +59,7 @@ export default function PrivacyPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter settings={settings} />
       <RevealOnScroll />
     </>
   );

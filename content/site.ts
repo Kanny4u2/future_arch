@@ -11,6 +11,7 @@ export const MAIN_NAV: Link[] = [
   { label: "About Us", href: "/about" },
   { label: "Our Work", href: "/work" },
   { label: "Events", href: "/events" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -33,12 +34,6 @@ export const SOCIAL_LINKS: { label: string; href: string; icon: SocialIconName }
   { label: "Facebook", href: "https://www.facebook.com/", icon: "facebook" },
   { label: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
   { label: "YouTube", href: "https://www.youtube.com/", icon: "youtube" },
-];
-
-/** Footer second column: the actions that are not in the main menu. */
-export const FOOTER_ENGAGE: Link[] = [
-  { label: "Get involved", href: GET_INVOLVED },
-  { label: "Privacy Notice", href: "/privacy" },
 ];
 
 export const COPYRIGHT = "© 2026 FutureARCH. Affordable housing, climate adaptation and sustainable cities.";

@@ -104,26 +104,12 @@
   border-radius: 50%;
   border: 1.5px solid var(--brand-soft);
   opacity: 0;
-  animation: rpin-pulse 2.6s var(--ease) infinite;
-}
-.rpin:nth-child(odd) i::after {
-  animation-delay: 1.3s;
 }
 .rpin.is-hub i {
   width: 14px;
   height: 14px;
   background: var(--white);
   box-shadow: 0 0 0 4px rgba(var(--brand-rgb), 0.6);
-}
-@keyframes rpin-pulse {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
 }
 .rpin span {
   padding: 3px 8px;
@@ -170,11 +156,6 @@
     transform 0.4s var(--ease),
     border-color 0.4s,
     background 0.4s;
-}
-.region-card:hover {
-  transform: var(--lift);
-  border-color: rgba(var(--brand-rgb), 0.6);
-  background: var(--surface-dark-2);
 }
 .region-num {
   position: absolute;

@@ -99,7 +99,6 @@
   content: "";
   width: 1px;
   background: rgba(var(--white-rgb), 0.4);
-  animation: cue 2s ease-in-out infinite;
   height: 40px;
 }
 @media (max-width: 920px) {
@@ -118,17 +117,6 @@
   margin-top: 0 !important;
 }
 /* the ONE permitted overlay, across the entire hero image */
-@keyframes cue {
-  0%,
-  100% {
-    transform: scaleY(0.3);
-    transform-origin: top;
-  }
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-}
 /* ---------- Hero refresh: sentence case, calmer hierarchy ---------- */
 .hero-link {
   display: inline-flex;
