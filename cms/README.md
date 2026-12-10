@@ -1,35 +1,60 @@
 # Editing the site in WordPress
 
-The website's content is edited in a local WordPress. The Next.js site reads it and shows it in the site's own design. WordPress is only the editing screen: visitors never see it.
+The website's content is edited in WordPress, using the **FutureARCH Headless** plugin. The Next.js site reads the content and shows it in its own design. WordPress is only the editing screen: visitors never see it.
 
-## Start
+## Put it on Hostinger (or any WordPress)
 
-```bash
-npm run cms      # WordPress at http://localhost:8080/wp-admin
-npm run dev      # the site at http://localhost:3000
-```
+1. Build the plugin with `npm run cms:plugin`. This creates `dist/futurearch-headless.zip`, with the site's current text and photos bundled inside.
+2. In WordPress, go to **Plugins → Add New → Upload Plugin**, choose the zip, then **Install** and **Activate**. Activation sets up everything itself:
+   - It creates the Home, About, Site settings and Privacy Notice pages.
+   - It fills in all the current content, events, themes and photos.
+   - It switches permalinks to "Post name".
+   - It stops LiteSpeed from caching the content.
+3. Open **FutureARCH** in the WordPress menu and follow its three steps:
+   1. Type the website's address and press **Save**.
+   2. Copy the two lines shown into your Next.js app's environment variables, then redeploy the app. On Hostinger: hPanel → your Node.js app → Environment variables.
+   3. Press **Test connection**. "Connected" means it works.
 
-The first time on a new machine, run `npm run cms:setup`. It installs WordPress into `wordpress/`, which git ignores, fills it with the site's current content, and prints the admin password. It needs PHP 8, WP-CLI and Node. It uses SQLite, so no MySQL is needed.
+Once connected:
+
+- Anyone who opens the WordPress address is sent to the website.
+- "View" links in WordPress open the real website pages.
+- Search engines are told to ignore WordPress.
 
 ## What is editable where
 
-| On the site                                            | In WordPress                                                                                          |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Blog list and articles                                 | **Posts**. The featured image becomes the card photo.                                                 |
-| Events page, and the engagements on the About page     | **Events**. Date, format, role, description, organiser.                                               |
-| Our Work cards, and the themes on the homepage         | **Our Work themes**. Focus areas, icon, photo (featured image), card order (Page Attributes → Order). |
-| Homepage hero, "Who we are" intro, closing band        | **Pages → Home**                                                                                      |
-| About page: intro, portrait, vision, mission, founder  | **Pages → About** (tabs along the top of the fields)                                                  |
-| Email, phone, address, social media links, footer text | **Pages → Site settings**                                                                             |
-| Privacy Notice                                         | **Pages → Privacy Notice** (the normal block editor)                                                  |
+| On the site                                            | In WordPress                                                                                  |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Blog list and articles                                 | **Posts**. The featured image becomes the card photo.                                         |
+| Events page, and the engagements on the About page     | **Events**                                                                                    |
+| Our Work cards, and the themes on the homepage         | **Our Work themes**. The featured image is the photo; Page Attributes → Order sets the order. |
+| Homepage hero, "Who we are" intro, closing band        | **FutureARCH → Homepage**                                                                     |
+| About page: intro, portrait, vision, mission, founder  | **FutureARCH → About page**                                                                   |
+| Email, phone, address, social media links, footer text | **FutureARCH → Site settings**                                                                |
+| Privacy Notice                                         | **FutureARCH → Privacy Notice** (the normal block editor)                                     |
 
-A saved change shows on the site on the next page load. WordPress tells the site to refresh, through `/api/revalidate`.
+A saved change shows on the website on its next page load.
 
 Still written in code (`content/`): the homepage figures, the globe and its region cards, "How we work", the featured cards, the gallery, the event record panel and the partner strip.
 
+## Local development
+
+```bash
+npm run cms:setup   # first time only: WordPress in wordpress/ (SQLite, git-ignored), prints the admin password
+npm run cms         # WordPress at http://localhost:8080/wp-admin
+npm run dev         # the site at http://localhost:3000
+```
+
+The local WordPress links the plugin straight from `cms/futurearch-headless`, so edits to it apply at once.
+
 ## How it fits together
 
-- `cms/futurearch-content.php` defines the content types and the field screens. It is linked into `wordpress/wp-content/mu-plugins`, so it is always on. Fields use Advanced Custom Fields (free).
-- `lib/wp.ts` fetches from the WordPress REST API. If `WORDPRESS_URL` is not set, or WordPress is not running, every page falls back to the built-in content in `content/`, so the site always builds.
-- `.env.local` holds `WORDPRESS_URL` and `REVALIDATE_SECRET`. The secret must match `FUTUREARCH_REVALIDATE_SECRET` in `wordpress/wp-config.php`.
-- `cms/seed.php` copies the built-in content into WordPress. It is safe to re-run: it rewrites the Home, About and Site settings fields, and adds events and themes only when there are none.
+- `cms/futurearch-headless/` is the plugin source:
+  - `includes/schema.php` lists every field.
+  - `includes/fields.php` draws the edit screens and serves the fields in the REST API under `acf`.
+  - `includes/connection.php` holds the Connection screen and the refresh-on-save.
+  - `includes/headless.php` handles the redirects, links and cache headers.
+  - `includes/starter-content.php` holds the first-run import.
+- `cms/build-plugin.sh` bundles the starter content (`cms/export-content.mjs`) and photos, then zips the plugin.
+- `lib/wp.ts` fetches from the WordPress REST API. If `WORDPRESS_URL` is not set, or WordPress does not answer, every page falls back to the built-in content in `content/`, so the site always builds.
+- `app/api/revalidate` is where WordPress asks the site to refresh. It checks `REVALIDATE_SECRET`.

@@ -46,3 +46,7 @@ next-env.d.ts
 
 # local WordPress (content editing), never committed
 /wordpress/
+
+# built WordPress plugin and its generated starter content
+/dist/
+/cms/futurearch-headless/data/

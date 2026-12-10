@@ -1,4 +1,4 @@
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { WP_TAG } from "@/lib/wp";
 
 /**
@@ -11,5 +11,6 @@ export async function POST(request: Request) {
     return Response.json({ ok: false }, { status: 401 });
   }
   revalidateTag(WP_TAG, { expire: 0 });
+  revalidatePath("/", "layout"); // every page re-renders with the fresh content
   return Response.json({ ok: true });
 }

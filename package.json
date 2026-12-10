@@ -16,7 +16,8 @@
     "test:e2e:update": "playwright test --update-snapshots",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test",
     "cms": "wp server --path=wordpress --host=127.0.0.1 --port=8080",
-    "cms:setup": "bash cms/setup.sh"
+    "cms:setup": "bash cms/setup.sh",
+    "cms:plugin": "bash cms/build-plugin.sh"
   },
   "dependencies": {
     "cobe": "2.0.1",

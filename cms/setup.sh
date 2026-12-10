@@ -34,21 +34,16 @@ PHP
 wp core install --path="$WP_DIR" --url="http://localhost:$PORT" --title=FutureARCH \
   --admin_user=admin --admin_password="$PASS" --admin_email=admin@futurearch.local --skip-email
 wp plugin activate sqlite-database-integration --path="$WP_DIR"
-wp plugin install advanced-custom-fields --activate --path="$WP_DIR"
 wp plugin delete akismet hello --path="$WP_DIR" || true
-wp rewrite structure '/%postname%/' --path="$WP_DIR"
 wp option update timezone_string Europe/London --path="$WP_DIR"
 wp post delete 1 2 3 --force --path="$WP_DIR" || true
 
-mkdir -p "$WP_DIR/wp-content/mu-plugins"
-ln -sf ../../../cms/futurearch-content.php "$WP_DIR/wp-content/mu-plugins/futurearch-content.php"
-for slug in home about site-settings; do
-  title=$(echo "$slug" | sed 's/-/ /; s/\b\(.\)/\u\1/g')
-  wp post create --path="$WP_DIR" --post_type=page --post_status=publish --post_title="$title" --post_name="$slug" >/dev/null
-done
-
-node cms/export-content.mjs 2>/dev/null > "$WP_DIR/wp-content/seed-content.json"
-wp eval-file cms/seed.php "$WP_DIR/wp-content/seed-content.json" --path="$WP_DIR"
+# The FutureARCH plugin, linked so edits in cms/ apply straight away.
+# Activating it sets permalinks and imports the starter content.
+bash cms/build-plugin.sh >/dev/null
+ln -sfn ../../../cms/futurearch-headless "$WP_DIR/wp-content/plugins/futurearch-headless"
+wp plugin activate futurearch-headless --path="$WP_DIR"
+wp option update fah_redirect 0 --path="$WP_DIR"
 
 [ -e .env.local ] || printf 'WORDPRESS_URL=http://127.0.0.1:%s\nREVALIDATE_SECRET=local-dev-secret\n' "$PORT" > .env.local
 

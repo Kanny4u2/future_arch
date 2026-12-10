@@ -1,0 +1,22 @@
+/* FutureARCH Headless admin screens */
+.fah-lead { font-size: 14px; color: #50575e; max-width: 70ch; }
+.fah-fields { display: grid; gap: 18px; padding: 4px 0; }
+.fah-field { display: grid; gap: 6px; max-width: 820px; }
+.fah-label { font-weight: 600; }
+.fah-field .description { margin: 0; }
+.fah-field textarea { font-family: inherit; }
+.fah-image img { display: block; max-width: 200px; height: auto; margin-bottom: 8px; border-radius: 6px; }
+.fah-image img[hidden] { display: none; }
+.fah-wrap { max-width: 900px; }
+.fah-card { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 4px 24px 20px; margin: 20px 0; }
+.fah-card h2 { display: flex; align-items: center; gap: 10px; }
+.fah-step { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1f7a3a; color: #fff; font-size: 13px; }
+.fah-env { background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 6px; padding: 12px 14px; font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+.fah-copied { color: #1f7a3a; font-weight: 600; margin-left: 8px; }
+.fah-copied[hidden] { display: none; }
+.fah-inline { margin-top: 8px; }
+.fah-danger { color: #b32d2e; }
+.fah-links { columns: 2; margin: 0 0 16px; }
+.fah-links li { margin-bottom: 6px; }
+@media (max-width: 782px) { .fah-links { columns: 1; } }
+.fah-card form > .description { display: block; margin-top: 8px; }
