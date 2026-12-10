@@ -14,7 +14,7 @@
   max-height: 100svh;
 }
 .hero-grid {
-  max-width: var(--maxw);
+  max-width: var(--content);
   margin-inline: auto;
   padding: 104px var(--gutter) 64px;
   width: 100%;

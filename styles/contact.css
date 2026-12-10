@@ -46,7 +46,7 @@
 }
 .event-month {
   margin-top: 6px;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
 }
 .event-body {
@@ -62,7 +62,7 @@
   font-size: var(--fs-h4);
 }
 .event-meta {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
   color: var(--brand);
 }
@@ -93,8 +93,9 @@
 
 /* ---------- Contact ---------- */
 .contact {
-  padding-block: calc(var(--space-section) + 60px) var(--space-section);
-  background: var(--bg-3);
+  padding-block: 144px var(--space-section);
+  /* dark band behind the top of the panel keeps the light menu readable */
+  background: linear-gradient(var(--dark) 0 320px, var(--bg-3) 320px);
 }
 .contact-panel {
   display: grid;
@@ -147,7 +148,7 @@
   border-top: 1px solid rgba(var(--white-rgb), 0.12);
 }
 .contact-info dt {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   color: rgba(var(--white-rgb), 0.55);
 }
 .contact-info dd {
@@ -175,7 +176,7 @@
 }
 .cf-field span {
   font-family: var(--font-heading);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   font-weight: var(--fw-semibold);
   color: var(--brand-deep);
 }
@@ -208,7 +209,7 @@
 .cf-note {
   margin: 0;
   max-width: 34ch;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   color: var(--text-2);
 }
 .cf-note a {
@@ -223,4 +224,44 @@
   .cf {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Privacy ---------- */
+.privacy {
+  padding-block: var(--space-section);
+  background: var(--bg);
+}
+.privacy-body {
+  display: grid;
+  gap: 40px;
+  max-width: 880px;
+}
+.privacy-body .text-body {
+  margin-top: 10px;
+  max-width: 68ch;
+}
+.privacy-body a {
+  color: var(--brand);
+  text-decoration: underline;
+}
+/* contact form fallback */
+.cf-fallback {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--brand-light);
+  font-size: var(--fs-body);
+  color: var(--brand-deep);
+}
+.cf-fallback button {
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  color: var(--brand);
+  text-decoration: underline;
+  cursor: pointer;
 }

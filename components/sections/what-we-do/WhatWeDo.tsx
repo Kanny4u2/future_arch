@@ -37,13 +37,10 @@ export default function WhatWeDo() {
                 <li key={s}>{s}</li>
               ))}
             </ul>
-            <a className="btn btn-outline light btn-sm ai-btn" href={FINANCE_CATEGORY.cta.href}>
-              <WithArrow>{FINANCE_CATEGORY.cta.label}</WithArrow>
-            </a>
           </article>
         </div>
         <div className="wwd-cta-wrap">
-          <a href="/services.html" className="txtlink reveal">
+          <a href="/work" className="txtlink reveal">
             <WithArrow>See what we do</WithArrow>
           </a>
         </div>

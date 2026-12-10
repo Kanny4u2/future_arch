@@ -1,17 +1,23 @@
 import type { Link } from "./types";
 
-const PROJECTS_PAGE = "/themes.html";
-
-/** Category chips: links into the themes page (no filtering on the homepage). */
+/** Category chips: link to the matching theme on the work page, or to the events page. */
 export const PROJECT_FILTERS: Link[] = [
-  { label: "All Themes", href: PROJECTS_PAGE },
-  { label: "Housing", href: `${PROJECTS_PAGE}#housing` },
-  { label: "Climate", href: `${PROJECTS_PAGE}#climate` },
-  { label: "Cities", href: `${PROJECTS_PAGE}#cities` },
-  { label: "Events", href: `${PROJECTS_PAGE}#events` },
+  { label: "All Themes", href: "/work" },
+  { label: "Housing", href: "/work#housing" },
+  { label: "Climate", href: "/work#water" },
+  { label: "Cities", href: "/work#planning" },
+  { label: "Events", href: "/events" },
 ];
 
-export const projectHref = (slug: string) => `${PROJECTS_PAGE}#open-${slug}`;
+const PROJECT_LINKS: Record<string, string> = {
+  "affordable-housing": "/work#housing",
+  "climate-adaptation": "/work#water",
+  "sustainable-development": "/work#sdg",
+  "global-dialogues": "/events",
+  "technical-visits": "/events",
+};
+
+export const projectHref = (slug: string) => PROJECT_LINKS[slug] ?? "/work";
 
 type Image = { src: string; alt: string; width: number; height: number };
 

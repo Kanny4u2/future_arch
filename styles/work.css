@@ -49,7 +49,7 @@
   font-family: var(--font-heading);
   font-variant-numeric: tabular-nums;
   font-weight: var(--fw-bold);
-  font-size: var(--fs-2xs);
+  font-size: var(--fs-xs);
   letter-spacing: 0.14em;
   color: var(--brand-soft);
 }
@@ -83,7 +83,7 @@
 .work-list li {
   position: relative;
   padding-left: 20px;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   color: var(--text-2);
 }
 .work-list li::before {
@@ -98,7 +98,7 @@
 .work-link {
   margin-top: 8px;
   font-family: var(--font-heading);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   font-weight: var(--fw-semibold);
   padding-bottom: 4px;
   border-bottom: 1px solid currentColor;

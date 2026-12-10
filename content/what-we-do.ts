@@ -56,5 +56,4 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
 export const FINANCE_CATEGORY = {
   title: "Housing Finance",
   services: ["Green mortgages", "Retrofit microfinance", "Blended finance", "Insurance-linked models"],
-  cta: { label: "Finance models", href: "/resources.html" },
 };

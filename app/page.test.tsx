@@ -5,7 +5,7 @@ import HomePage from "./page";
 describe("HomePage", () => {
   it("renders every section in page order", () => {
     const { container } = render(<HomePage />);
-    const order = [...container.querySelectorAll(":scope > header, :scope > section, :scope > footer")].map(
+    const order = [...container.querySelectorAll(":scope > header, :scope > main > section, :scope > footer")].map(
       (el) => el.className.split(" ")[0],
     );
     expect(order).toEqual([

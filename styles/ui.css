@@ -290,3 +290,20 @@ nav {
     padding-inline: 14px;
   }
 }
+/* skip link: first tab stop, visible on focus */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}

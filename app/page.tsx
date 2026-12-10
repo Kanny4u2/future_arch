@@ -17,16 +17,18 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <Hero />
-      <WhoWeAre />
-      <Presence />
-      <HowWeWork />
-      <WhatWeDo />
-      <FeaturedProjects />
-      <Gallery />
-      <Aiser />
-      <Closing />
-      <Clients />
+      <main id="main">
+        <Hero />
+        <WhoWeAre />
+        <Presence />
+        <HowWeWork />
+        <WhatWeDo />
+        <FeaturedProjects />
+        <Gallery />
+        <Aiser />
+        <Closing />
+        <Clients />
+      </main>
       <SiteFooter />
       <RevealOnScroll />
       <TiltOnHover />

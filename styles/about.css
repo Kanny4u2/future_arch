@@ -44,31 +44,35 @@
   color: var(--white);
 }
 .story-card figcaption span {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   color: var(--brand-soft);
 }
 .story-eyebrow {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
-  margin: 0 0 20px;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 8px 14px;
+  border: 1px solid rgba(var(--brand-soft-rgb), 0.35);
+  border-radius: var(--radius-pill);
+  background: rgba(var(--brand-soft-rgb), 0.1);
+  font-family: var(--font-heading);
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--brand-soft);
 }
 .story-eyebrow::before {
   content: "";
-  width: 34px;
-  height: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: currentColor;
 }
 .story-title {
   margin: 0 0 28px;
   font-family: var(--font-heading);
   font-size: var(--fs-h2);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-heading);
   line-height: 1.12;
   letter-spacing: var(--ls-heading);
   color: var(--white);
@@ -153,7 +157,7 @@
   font-family: var(--font-heading);
   font-variant-numeric: tabular-nums;
   font-weight: var(--fw-bold);
-  font-size: var(--fs-2xs);
+  font-size: var(--fs-xs);
   letter-spacing: 0.14em;
   color: var(--brand-soft);
 }
@@ -181,7 +185,7 @@
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   background: var(--brand-light);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   color: var(--brand-hover);
 }
@@ -208,7 +212,7 @@
   color: var(--text);
 }
 .ab-date {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
   color: var(--brand);
 }
@@ -216,7 +220,7 @@
   display: inline-block;
   margin-top: 14px;
   font-family: var(--font-heading);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   font-weight: var(--fw-semibold);
   padding-bottom: 4px;
   border-bottom: 1px solid currentColor;
@@ -258,7 +262,7 @@
   cursor: pointer;
   list-style: none;
   font-family: var(--font-heading);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   font-weight: var(--fw-semibold);
   color: var(--brand);
   padding-bottom: 4px;
@@ -268,5 +272,16 @@
   display: none;
 }
 .ab-more[open] summary {
+  margin-top: 12px;
+}
+.ab-more .ab-close,
+.ab-more[open] .ab-open {
   display: none;
+}
+.ab-more[open] .ab-close {
+  display: inline;
+}
+
+.ab-card .text-small {
+  font-size: var(--fs-body);
 }

@@ -1,4 +1,3 @@
-import WithArrow from "@/components/ui/WithArrow";
 import { CATEGORY_ICONS } from "@/components/icons/services";
 import { cx, reveal } from "@/lib/classnames";
 import type { ServiceCategory } from "@/content/what-we-do";
@@ -18,9 +17,6 @@ export default function CategoryCard({ category: c, delay }: { category: Service
       <div className="cat-photo">
         <img src={c.image.src} alt={c.image.alt} loading="lazy" width="1600" height="1000" />
       </div>
-      <a className="txtlink cat-link" href="/themes.html">
-        <WithArrow>{c.link}</WithArrow>
-      </a>
     </article>
   );
 }

@@ -17,7 +17,6 @@ export const MAIN_NAV: Link[] = [
 /** Every menu link. */
 export const MAIN_NAV_LINKS: Link[] = MAIN_NAV;
 
-export const ARABIC_HOME = "/index-ar.html";
 export const GET_INVOLVED = "/contact#get-involved";
 
 export const CONTACT = {
@@ -35,7 +34,6 @@ export const FOOTER_COMPANY: Link[] = [{ label: "About Us", href: "/about" }];
 export const FOOTER_SERVICES: Link[] = [
   { label: "Our Work", href: "/work" },
   { label: "Who We Work With", href: "/about" },
-  { label: "Members", href: "/members.html" },
   { label: "Events", href: "/events" },
 ];
 

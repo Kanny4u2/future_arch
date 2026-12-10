@@ -19,10 +19,10 @@ export default function Aiser() {
             description="Every event is recorded the same way: purpose, participants, issues, outcomes and next steps."
           />
           <div className="aiser-actions reveal d3">
-            <a href="/events.html#wuf13" className="btn btn-primary">
+            <a href="/events" className="btn btn-primary">
               <WithArrow>Read the record</WithArrow>
             </a>{" "}
-            <a href="/events.html" className="btn btn-outline">
+            <a href="/events" className="btn btn-outline">
               <WithArrow>See events</WithArrow>
             </a>
           </div>

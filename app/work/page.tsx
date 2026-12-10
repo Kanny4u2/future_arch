@@ -3,7 +3,6 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Closing from "@/components/sections/Closing";
 import SectionHeading from "@/components/ui/SectionHeading";
-import WithArrow from "@/components/ui/WithArrow";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { CATEGORY_ICONS } from "@/components/icons/services";
 import { cx, reveal } from "@/lib/classnames";
@@ -14,13 +13,14 @@ export const metadata: Metadata = {
   description: "Five themes where FutureARCH connects research, policy and practice.",
 };
 
+const WORK_IDS = ["housing", "planning", "water", "sdg"];
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
 export default function WorkPage() {
   return (
     <>
       <SiteHeader current="/work" />
-      <main>
+      <main id="main">
         <section className="work-hero on-dark">
           <div className="container">
             <SectionHeading
@@ -41,7 +41,7 @@ export default function WorkPage() {
         <section className="work">
           <div className="container work-grid">
             {SERVICE_CATEGORIES.map((c, i) => (
-              <article key={c.title} className={cx("work-card", reveal(i % 3))}>
+              <article key={c.title} id={WORK_IDS[i]} className={cx("work-card", reveal(i % 3))}>
                 <div className="work-photo">
                   <img src={c.image.src} alt={c.image.alt} loading="lazy" width="1600" height="1000" />
                   <span className="work-num">{pad(i)}</span>
@@ -54,13 +54,10 @@ export default function WorkPage() {
                       <li key={s}>{s}</li>
                     ))}
                   </ul>
-                  <a className="txtlink work-link" href="/themes.html">
-                    <WithArrow>{c.link}</WithArrow>
-                  </a>
                 </div>
               </article>
             ))}
-            <article className={cx("work-card work-finance on-dark", reveal(1))}>
+            <article id="finance" className={cx("work-card work-finance on-dark", reveal(1))}>
               <div className="work-body">
                 <span className="work-num">{pad(SERVICE_CATEGORIES.length)}</span>
                 <span className="cat-ic">{CATEGORY_ICONS.finance}</span>
@@ -70,9 +67,6 @@ export default function WorkPage() {
                     <li key={s}>{s}</li>
                   ))}
                 </ul>
-                <a className="btn btn-outline light btn-sm" href={FINANCE_CATEGORY.cta.href}>
-                  <WithArrow>{FINANCE_CATEGORY.cta.label}</WithArrow>
-                </a>
               </div>
             </article>
           </div>

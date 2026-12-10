@@ -29,7 +29,10 @@ export const metadata: Metadata = {
 function More({ children }: { children: ReactNode }) {
   return (
     <details className="ab-more">
-      <summary>Read more</summary>
+      <summary>
+        <span className="ab-open">Read more</span>
+        <span className="ab-close">Show less</span>
+      </summary>
       {children}
     </details>
   );
@@ -39,7 +42,7 @@ export default function AboutPage() {
   return (
     <>
       <SiteHeader current="/about" />
-      <main>
+      <main id="main">
         <section className="story">
           <div className="container story-grid">
             <figure className="story-card reveal">

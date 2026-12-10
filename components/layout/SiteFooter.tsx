@@ -76,7 +76,7 @@ export default function SiteFooter() {
         <div className="footer-bottom">
           <span className="foot-copy">{COPYRIGHT}</span>
           <div className="foot-legal">
-            <a href="/privacy.html">Privacy Notice</a>
+            <a href="/privacy">Privacy Notice</a>
             <a className="to-top" href="#top">
               Back to top
               <span aria-hidden="true">↑</span>

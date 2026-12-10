@@ -9,6 +9,8 @@ const TOPICS = ["General enquiry", "Collaboration", "Membership", "Speaking and 
 /** Opens the visitor's email app with the message ready to send. */
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [draft, setDraft] = useState("");
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,6 +26,7 @@ export default function ContactForm() {
       .join("\n");
     const subject = `${f.get("topic")} — ${f.get("name")}`;
     window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setDraft(body);
     setSent(true);
   }
 
@@ -58,14 +61,26 @@ export default function ContactForm() {
           <SendIcon />
           Send message
         </button>
-        <p className="cf-note" role="status">
-          {sent
-            ? "Your email app should now be open with the message ready to send."
-            : "This opens your email app with the message ready to send. See our "}
-          {!sent && <a href="/privacy.html">Privacy Notice</a>}
-          {!sent && "."}
+        <p className="cf-note">
+          {"This opens your email app with the message ready to send. See our "}
+          <a href="/privacy">Privacy Notice</a>.
         </p>
       </div>
+      {sent && (
+        <p className="cf-fallback cf-full" role="status">
+          {"Nothing opened? Email us at "}
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          {" and paste your message."}
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard?.writeText(draft).then(() => setCopied(true));
+            }}
+          >
+            {copied ? "Message copied" : "Copy message"}
+          </button>
+        </p>
+      )}
     </form>
   );
 }

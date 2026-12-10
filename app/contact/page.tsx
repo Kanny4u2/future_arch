@@ -15,7 +15,7 @@ export default function ContactPage() {
   return (
     <>
       <SiteHeader current="/contact" />
-      <main>
+      <main id="main">
         <section className="contact" id="get-involved">
           <div className="container">
             <div className="contact-panel reveal">

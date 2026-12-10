@@ -12,11 +12,13 @@ export const metadata: Metadata = {
   description: "FutureARCH dialogues, forums and keynotes on resilient housing and sustainable communities.",
 };
 
+const TODAY = new Date().toISOString().slice(0, 10);
+
 export default function EventsPage() {
   return (
     <>
       <SiteHeader current="/events" />
-      <main>
+      <main id="main">
         <section className="work-hero on-dark">
           <div className="container">
             <SectionHeading
@@ -46,7 +48,7 @@ export default function EventsPage() {
                       <span className="event-month">{rest.join(" ")}</span>
                     </div>
                     <div className="event-body">
-                      <span className="event-meta">{e.format}</span>
+                      <span className="event-meta">{`${e.format} · ${e.iso < TODAY ? "Past event" : "Upcoming"}`}</span>
                       <h2 className="heading-card">{e.title}</h2>
                       <p className="event-role">{e.role}</p>
                       <p className="text-body">{e.text}</p>

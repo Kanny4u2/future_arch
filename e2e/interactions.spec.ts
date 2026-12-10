@@ -9,16 +9,6 @@ test.describe("interactions", () => {
     await expect(nav).toHaveClass(/scrolled/);
   });
 
-  test("language dropdown opens and closes", async ({ page, isMobile }) => {
-    test.skip(isMobile, "language switch lives in the mobile menu");
-    await page.goto("/");
-    await page.click("#langBtn");
-    await expect(page.locator("#langMenu")).toHaveClass(/open/);
-    await expect(page.getByRole("menuitem", { name: "العربية" })).toBeVisible();
-    await page.mouse.click(700, 500);
-    await expect(page.locator("#langMenu")).not.toHaveClass(/open/);
-  });
-
   test("mobile menu opens from the burger and closes after choosing a link", async ({ page, isMobile }) => {
     test.skip(!isMobile, "burger is only shown on small screens");
     await page.goto("/");

@@ -44,19 +44,4 @@ describe("SiteHeader", () => {
     expect(menu).not.toHaveClass("open");
     expect(burger).not.toHaveClass("open");
   });
-
-  it("language dropdown toggles and closes on an outside click", async () => {
-    const user = userEvent.setup();
-    render(<SiteHeader />);
-    const button = screen.getByRole("button", { name: /ENG/ });
-    const dropdown = screen.getByRole("menu");
-
-    await user.click(button);
-    expect(dropdown).toHaveClass("open");
-    expect(button).toHaveAttribute("aria-expanded", "true");
-
-    await user.click(document.body);
-    expect(dropdown).not.toHaveClass("open");
-    expect(button).toHaveAttribute("aria-expanded", "false");
-  });
 });
