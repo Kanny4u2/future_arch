@@ -3,12 +3,11 @@ import { SOCIAL_ICONS } from "@/components/icons/social";
 import { cx, reveal } from "@/lib/classnames";
 import { telHref } from "@/lib/maps";
 import type { Link } from "@/content/types";
-import { CONTACT, COPYRIGHT, FOOTER_COMPANY, FOOTER_RESOURCES, FOOTER_SERVICES, SOCIAL_LINKS } from "@/content/site";
+import { CONTACT, COPYRIGHT, FOOTER_ENGAGE, MAIN_NAV, SOCIAL_LINKS } from "@/content/site";
 
 const COLUMNS: { title: string; links: Link[] }[] = [
-  { title: "About", links: FOOTER_COMPANY },
-  { title: "Work", links: FOOTER_SERVICES },
-  { title: "Engage", links: FOOTER_RESOURCES },
+  { title: "Menu", links: MAIN_NAV },
+  { title: "Engage", links: FOOTER_ENGAGE },
 ];
 
 /** Brand and contact, three link columns, then copyright, privacy and back-to-top. */
@@ -22,10 +21,10 @@ export default function SiteFooter() {
               <img
                 decoding="async"
                 className="logo-img"
-                src="/images/futurearch-logo-light.svg"
+                src="/images/futurearch-logo-on-dark.png"
                 alt="FutureARCH"
-                width="332"
-                height="98"
+                width="688"
+                height="480"
               />
             </a>
             <p className="foot-about">

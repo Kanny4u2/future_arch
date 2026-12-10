@@ -26,20 +26,19 @@ export const CONTACT = {
   address: "52 Carfax, Horsham, West Sussex RH12 1EQ, United Kingdom",
 };
 
-/** FutureARCH social profiles. Empty until the real handles are confirmed; the footer hides the row when empty. */
-export const SOCIAL_LINKS: { label: string; href: string; icon: SocialIconName }[] = [];
-
-export const FOOTER_COMPANY: Link[] = [{ label: "About Us", href: "/about" }];
-
-export const FOOTER_SERVICES: Link[] = [
-  { label: "Our Work", href: "/work" },
-  { label: "Who We Work With", href: "/about" },
-  { label: "Events", href: "/events" },
+/** FutureARCH social profiles. Currently the platform home pages: replace each href with the real FutureARCH profile. The footer hides the row when this list is empty. */
+export const SOCIAL_LINKS: { label: string; href: string; icon: SocialIconName }[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
+  { label: "X", href: "https://x.com/", icon: "x" },
+  { label: "Facebook", href: "https://www.facebook.com/", icon: "facebook" },
+  { label: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
+  { label: "YouTube", href: "https://www.youtube.com/", icon: "youtube" },
 ];
 
-export const FOOTER_RESOURCES: Link[] = [
-  { label: "Engage", href: "/contact#get-involved" },
-  { label: "Contact Us", href: "/contact" },
+/** Footer second column: the actions that are not in the main menu. */
+export const FOOTER_ENGAGE: Link[] = [
+  { label: "Get involved", href: GET_INVOLVED },
+  { label: "Privacy Notice", href: "/privacy" },
 ];
 
 export const COPYRIGHT = "© 2026 FutureARCH. Affordable housing, climate adaptation and sustainable cities.";

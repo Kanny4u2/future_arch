@@ -19,10 +19,10 @@ export default function SiteHeader({ current = "/" }: { current?: string }) {
           <img
             decoding="async"
             className="logo-img"
-            src="/images/futurearch-logo-light.svg"
+            src="/images/futurearch-logo-on-dark.png"
             alt="FutureARCH"
-            width="332"
-            height="98"
+            width="688"
+            height="480"
           />
         </a>
         <nav

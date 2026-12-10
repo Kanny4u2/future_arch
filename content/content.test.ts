@@ -5,7 +5,7 @@ import { CLIENTS } from "./clients";
 import { MAP_FRAME, project, REGIONS } from "./regions";
 import { GALLERY } from "./gallery";
 import { FEATURED_PROJECT, PROJECT_CARDS, PROJECT_FILTERS } from "./projects";
-import { CONTACT, FOOTER_COMPANY, FOOTER_RESOURCES, FOOTER_SERVICES, MAIN_NAV_LINKS, SOCIAL_LINKS } from "./site";
+import { CONTACT, FOOTER_ENGAGE, MAIN_NAV_LINKS, SOCIAL_LINKS } from "./site";
 import { SERVICE_CATEGORIES } from "./what-we-do";
 
 /** Guards against typos when content is edited: missing files, duplicates, malformed links. */
@@ -32,14 +32,13 @@ describe("lists have unique keys (React keys and anchors)", () => {
     ["project slugs", [FEATURED_PROJECT.slug, ...PROJECT_CARDS.map((p) => p.slug)]],
     ["project filters", PROJECT_FILTERS.map((f) => f.href)],
     ["client names", CLIENTS.map((c) => c.name)],
-    ["footer services", FOOTER_SERVICES.map((l) => l.href)],
   ])("%s", (_, values) => {
     expect(unique(values)).toBe(true);
   });
 });
 
 describe("links are well formed", () => {
-  const internal = [...MAIN_NAV_LINKS, ...FOOTER_COMPANY, ...FOOTER_SERVICES, ...FOOTER_RESOURCES, ...PROJECT_FILTERS];
+  const internal = [...MAIN_NAV_LINKS, ...FOOTER_ENGAGE, ...PROJECT_FILTERS];
   it.each(internal.map((l) => [l.label, l.href]))("%s -> %s", (_, href) => {
     expect(href).toMatch(/^(\/|#)/);
   });

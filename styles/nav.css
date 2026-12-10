@@ -168,11 +168,11 @@
 }
 /* FutureARCH logo: wider mark with a tagline, needs a little more height */
 .nav .logo-img {
-  height: 68px;
+  height: 92px;
 }
 @media (max-width: 760px) {
   .nav .logo-img {
-    height: 48px;
+    height: 64px;
   }
 }
 /* ---------- small screens: fit the bar and give the menu button a full tap target ---------- */
@@ -188,6 +188,6 @@
     padding-inline: 16px;
   }
   .nav .logo-img {
-    height: 42px;
+    height: 56px;
   }
 }
