@@ -68,8 +68,6 @@
   height: 18px;
 }
 .cat-head h3 {
-  /* two lines reserved so every list starts on the same line */
-  min-height: calc(2em * var(--lh-snug));
   font-family: var(--font-heading);
   font-weight: var(--fw-heading);
   line-height: var(--lh-snug);
@@ -174,4 +172,11 @@
 /* unslop: no decorative glow grid on the finance card */
 .cat.ai .ai-net {
   display: none;
+}
+
+/* stacked on phones: no reserved second title line */
+@media (max-width: 460px) {
+  .cat-head h3 {
+    min-height: 0;
+  }
 }

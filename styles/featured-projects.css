@@ -277,3 +277,14 @@
 .fpf:hover {
   background: var(--brand-light);
 }
+
+/* phones: the four SDG figures sit in a clean 2×2, values never split */
+@media (max-width: 560px) {
+  .fp-featured .fp-feat-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+  }
+  .fp-featured .fp-feat-stats dd {
+    white-space: nowrap;
+  }
+}

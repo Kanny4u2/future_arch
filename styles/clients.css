@@ -98,3 +98,10 @@
 .clients-title {
   text-align: center;
 }
+
+/* phones and tablets: keep the audience names readable */
+@media (max-width: 900px) {
+  .cli .cli-name {
+    font-size: var(--fs-sm);
+  }
+}

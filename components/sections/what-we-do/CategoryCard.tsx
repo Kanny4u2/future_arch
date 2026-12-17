@@ -16,6 +16,15 @@ export default function CategoryCard({ theme: t, delay }: { theme: WorkTheme; de
             <li key={s}>{s}</li>
           ))}
         </ul>
+        <div className="cat-photo">
+          <img
+            src={t.image?.src ?? "/images/site/plot-3-house-for-sale.webp"}
+            alt={t.image?.alt ?? "A finished family home"}
+            loading="lazy"
+            width="1600"
+            height="1000"
+          />
+        </div>
       </article>
     );
   }
