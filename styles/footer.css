@@ -27,7 +27,8 @@
 }
 /* brand */
 .footer .logo-img {
-  height: 148px;
+  display: block;
+  height: 64px;
   width: auto;
 }
 .foot-about {

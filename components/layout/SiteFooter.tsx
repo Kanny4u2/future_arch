@@ -1,5 +1,4 @@
 import { MailIcon } from "@/components/icons/ui";
-import Logo from "@/components/ui/Logo";
 import { SOCIAL_ICONS } from "@/components/icons/social";
 import { cx, reveal } from "@/lib/classnames";
 import { telHref } from "@/lib/maps";
@@ -18,7 +17,10 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
         <div className="footer-grid">
           <div className="foot-brand reveal">
             <a className="logo" href="/" aria-label="FutureARCH home">
-              <Logo className="brand-lg" />
+              <picture>
+            <source type="image/webp" srcSet="/images/futurearch-logo.webp" />
+            <img className="logo-img" src="/images/futurearch-logo.png" alt="FutureARCH" width="790" height="216" decoding="async" />
+          </picture>
             </a>
             <p className="foot-about">{settings.footerAbout}</p>
             {SOCIAL_LINKS.length > 0 && (

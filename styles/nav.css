@@ -166,13 +166,15 @@
     color: rgba(var(--white-rgb), 0.7);
   }
 }
-/* FutureARCH logo: wider mark with a tagline, needs a little more height */
+/* FutureARCH logo: house mark + wordmark lockup (790×216) */
 .nav .logo-img {
-  height: 92px;
+  display: block;
+  height: 48px;
+  width: auto;
 }
 @media (max-width: 760px) {
   .nav .logo-img {
-    height: 64px;
+    height: 40px;
   }
 }
 /* ---------- small screens: fit the bar and give the menu button a full tap target ---------- */
@@ -188,6 +190,6 @@
     padding-inline: 16px;
   }
   .nav .logo-img {
-    height: 56px;
+    height: 36px;
   }
 }
