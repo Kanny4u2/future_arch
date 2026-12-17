@@ -1,0 +1,135 @@
+/* ==========================================================================
+   One pill system for the whole site. Loaded after every section stylesheet,
+   so each kind of pill looks the same wherever it appears.
+     1. Filter pills    (interactive): theme filters, gallery filters
+     2. Photo labels    (on images):   hero place, photo captions, theme tags, map hint
+     3. Status badges   (in lists):    Completed / Proposed
+     4. Number circles  (steps):       How we work, Our work cards
+   ========================================================================== */
+
+/* ---------- 1. filter pills ---------- */
+.fp-filters .fpf,
+.gal-filters .gal-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+}
+/* on light backgrounds */
+.fp-filters .fpf {
+  border-color: var(--divider);
+  background: var(--white);
+  color: var(--text);
+}
+.fp-filters .fpf:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+/* on dark backgrounds */
+.gal-filters .gal-chip {
+  border-color: rgba(var(--white-rgb), 0.22);
+  background: rgba(var(--white-rgb), 0.04);
+  color: rgba(var(--white-rgb), 0.85);
+}
+.gal-filters .gal-chip:hover {
+  border-color: rgba(var(--white-rgb), 0.5);
+  color: var(--white);
+}
+/* the selected filter, the same everywhere */
+.fp-filters .fpf.is-active,
+.fp-filters .fpf[aria-current],
+.gal-filters .gal-chip.is-active {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--white);
+}
+.fp-filters,
+.gal-filters {
+  gap: 8px;
+}
+@media (max-width: 560px) {
+  .fp-filters .fpf,
+  .gal-filters .gal-chip {
+    min-height: 32px;
+    padding: 0 10px;
+  }
+  .fp-filters,
+  .gal-filters {
+    gap: 6px;
+  }
+}
+
+/* ---------- 2. labels on photos ---------- */
+.hero .hero-caption,
+.who-photo figcaption,
+.ab-shot figcaption,
+.fp-pill,
+.rglobe-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(var(--dark-rgb), 0.8);
+  font-family: var(--font-body);
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  color: var(--white);
+  white-space: nowrap;
+}
+/* every photo label carries the same green dot */
+.hero .hero-caption::before,
+.who-photo figcaption::before,
+.ab-shot figcaption::before,
+.fp-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand-soft);
+}
+.hero .hero-caption .hero-caption-dot {
+  display: none;
+}
+
+/* ---------- 3. status badges ---------- */
+.dash-events .dash-status,
+.dash-events .dash-status.is-proposed {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---------- 4. number circles ---------- */
+.why-node,
+.work-photo .work-num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}

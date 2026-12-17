@@ -150,3 +150,149 @@
     padding: 3px 10px;
   }
 }
+
+/* ==========================================================================
+   Event record card, rebuilt: three equal stat tiles, then a clean list where
+   each event has a status dot (filled = completed, ring = proposed).
+   ========================================================================== */
+.aiser-grid {
+  align-items: start;
+}
+.aiser .dash {
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: var(--radius-lg);
+}
+/* three equal tiles: label above value, the same for all three */
+.aiser .dash-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 0 clamp(20px, 2vw, 28px);
+}
+.aiser .dash-stats > div,
+.aiser .dash-stats > div:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  grid-column: auto;
+  padding: 16px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-3);
+}
+.aiser .dash-stats dt {
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+  color: var(--text-2);
+}
+.aiser .dash-stats dd,
+.aiser .dash-stats div:last-child dd {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  color: var(--text);
+}
+/* the date is words, one step smaller than the counts */
+.aiser .dash-stats div:last-child dd {
+  font-size: var(--fs-lg);
+  line-height: 1.15;
+  color: var(--brand);
+}
+/* event list */
+.aiser .dash-events li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding-block: 16px;
+}
+.aiser .dash-events li:last-child {
+  padding-bottom: 4px;
+}
+.dash-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-light);
+}
+.aiser .dash-events li.is-proposed .dash-dot {
+  background: var(--white);
+  border: 2px solid var(--text-3, #9aa5a0);
+  box-shadow: none;
+}
+.aiser .dash-ev b {
+  font-size: var(--fs-body);
+  line-height: 1.3;
+}
+.aiser .dash-ev span {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-2xs);
+  color: var(--text-2);
+}
+
+/* phones: same three tiles in one row, compact; list stays readable */
+@media (max-width: 560px) {
+  .aiser .dash {
+    padding: 16px;
+  }
+  .aiser .dash-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .aiser .dash-stats > div,
+  .aiser .dash-stats > div:last-child {
+    padding: 12px 10px;
+  }
+  .aiser .dash-stats dt {
+    font-size: var(--fs-3xs);
+  }
+  .aiser .dash-stats dd {
+    font-size: var(--fs-h3);
+  }
+  .aiser .dash-stats div:last-child dd {
+    font-size: var(--fs-2xs);
+  }
+  .aiser .dash-events li {
+    gap: 12px;
+    padding-block: 14px;
+  }
+  .aiser .dash-ev b {
+    font-size: var(--fs-sm);
+  }
+}
+
+/* phones: space between the buttons and the card; same button pattern as the hero */
+@media (max-width: 1080px) {
+  .aiser-grid {
+    gap: 32px;
+  }
+}
+@media (max-width: 767px) {
+  section.aiser .aiser-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  section.aiser .aiser-actions .btn-primary {
+    flex: none;
+    width: 100%;
+    font-size: var(--fs-sm);
+  }
+  section.aiser .aiser-actions .btn-outline {
+    flex: none;
+    align-self: center;
+    min-height: 40px;
+    font-size: var(--fs-sm);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  section.aiser .aiser-actions .btn-outline::before {
+    display: none;
+  }
+}

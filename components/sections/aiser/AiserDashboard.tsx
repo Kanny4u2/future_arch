@@ -29,8 +29,9 @@ export default function AiserDashboard() {
 
       <ul className="dash-events">
         {EVENTS.map((e) => (
-          <li key={e.name}>
-            <div>
+          <li key={e.name} className={e.status === "Proposed" ? "is-proposed" : undefined}>
+            <i className="dash-dot" aria-hidden="true" />
+            <div className="dash-ev">
               <b>{e.name}</b>
               <span>{e.detail}</span>
             </div>

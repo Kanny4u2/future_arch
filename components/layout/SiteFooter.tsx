@@ -9,7 +9,7 @@ import { FALLBACK_SITE, type SiteSettings } from "@/content/defaults";
 
 const COLUMNS: { title: string; links: Link[] }[] = [{ title: "Menu", links: MAIN_NAV }];
 
-/** Brand and contact, the menu column, then copyright, privacy and back-to-top. */
+/** Brand and contact, the menu column, then copyright and privacy (back to top is the floating button). */
 export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: SiteSettings }) {
   const { contact: CONTACT, social: SOCIAL_LINKS, copyright: COPYRIGHT } = settings;
   return (
@@ -63,10 +63,6 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
           <span className="foot-copy">{COPYRIGHT}</span>
           <div className="foot-legal">
             <a href="/privacy">Privacy Notice</a>
-            <a className="to-top" href="#top">
-              Back to top
-              <span aria-hidden="true">↑</span>
-            </a>
           </div>
         </div>
       </div>
