@@ -222,3 +222,53 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- tablets: each number sits on its own card, as a badge on the photo ---------- */
+@media (max-width: 1000px) {
+  .why-step {
+    position: relative;
+  }
+  .why-node {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    margin: 0;
+    box-shadow: 0 0 0 4px rgba(var(--white-rgb), 0.9);
+  }
+}
+
+/* ---------- phones: a thread down the left; each number on the line, joined to its card ---------- */
+@media (max-width: 540px) {
+  .why-path {
+    --node: 36px;
+    gap: 24px;
+    padding-left: calc(var(--node) + 14px);
+  }
+  /* the thread */
+  .why-path::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--node) / 2);
+    bottom: 0;
+    left: calc(var(--node) / 2 - 1px);
+    border-left: 2px dashed rgba(var(--brand-rgb), 0.45);
+  }
+  .why-node {
+    top: 16px;
+    left: calc(-1 * (var(--node) + 14px));
+    box-shadow: 0 0 0 5px var(--bg-3);
+  }
+  /* short connector from the number into its card */
+  .why-node::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 14px;
+    border-top: 2px solid var(--brand);
+  }
+  .why-step .wc-photo {
+    aspect-ratio: 16 / 9;
+  }
+}
