@@ -447,3 +447,20 @@
   z-index: -1;
   background: linear-gradient(180deg, rgba(var(--dark-rgb), 0.7), rgba(var(--dark-rgb), 0.85));
 }
+
+/* photos inside built-in posts */
+.prose figure {
+  margin: 32px 0;
+}
+.prose figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+.prose figcaption {
+  margin-top: 10px;
+  font-size: var(--fs-2xs);
+  color: var(--text-2);
+}

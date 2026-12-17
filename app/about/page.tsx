@@ -33,33 +33,22 @@ export default async function AboutPage() {
     <>
       <SiteHeader current="/about" />
       <main id="main">
-        <section className="story has-photo on-dark">
-          <img className="story-bg" src="/images/site/foundation-groundworks-panorama.webp" alt="" decoding="async" />
-          <div className="story-shade" aria-hidden="true" />
-          <div className="container story-grid">
-            <figure className="story-card reveal">
-              <img
-                className="story-photo"
-                src={intro.portrait}
-                alt={intro.name}
-                width="800"
-                height="1000"
-                decoding="async"
-              />
-              <figcaption>
-                <strong>{intro.name}</strong>
-                <span>{intro.role}</span>
-              </figcaption>
-            </figure>
-            <div className="story-text">
-              <h1 className="story-title reveal d1">
-                {`${intro.title} `}
-                <span className="accent">{intro.accent}</span>
-              </h1>
-              <p className="reveal d2">{intro.intro}</p>
-              <h2 className="story-sub reveal d2">Profile</h2>
-              <p className="reveal d2">{intro.profile}</p>
-            </div>
+        <section className="work-hero has-photo on-dark">
+          <img className="hero-bg" src="/images/site/foundation-groundworks-panorama.webp" alt="" decoding="async" />
+          <div className="hero-shade" aria-hidden="true" />
+          <div className="container">
+            <SectionHeading
+              as="h1"
+              size="display"
+              tone="dark"
+              title={
+                <>
+                  {"About "}
+                  <span className="accent">FutureARCH</span>
+                </>
+              }
+              description={`${intro.title} ${intro.accent}`}
+            />
           </div>
         </section>
 
@@ -92,6 +81,26 @@ export default async function AboutPage() {
                   </More>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ab-founder" id="founder" aria-labelledby="founder-title">
+          <div className="container ab-founder-grid">
+            <figure className="ab-founder-photo reveal">
+              <img src="/images/founder-portrait.webp" alt={intro.name} width="625" height="652" loading="lazy" decoding="async" />
+            </figure>
+            <div className="ab-founder-text">
+              <h2 id="founder-title" className="heading-section reveal">
+                {"About the "}
+                <span className="accent">founder</span>
+              </h2>
+              <p className="ab-founder-name reveal d1">
+                <strong>{intro.name}</strong>
+                <span>{intro.role}</span>
+              </p>
+              <p className="text-lead reveal d2">{intro.intro}</p>
+              <p className="text-lead reveal d2">{intro.profile}</p>
             </div>
           </div>
         </section>

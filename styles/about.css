@@ -333,3 +333,58 @@
   z-index: -1;
   background: linear-gradient(90deg, rgba(var(--dark-rgb), 0.78) 0%, rgba(var(--dark-rgb), 0.9) 45%, rgba(var(--dark-rgb), 0.94) 100%);
 }
+
+/* ---------- About the founder: small portrait, the text leads ---------- */
+.ab-founder {
+  padding-block: var(--space-section);
+  background: var(--bg);
+}
+.ab-founder-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.ab-founder-photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 625 / 652;
+  background: #1a1a1a;
+}
+.ab-founder-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ab-founder-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 16px 0 24px;
+}
+.ab-founder-name strong {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+.ab-founder-name span {
+  font-size: var(--fs-sm);
+  color: var(--brand);
+}
+.ab-founder-text .text-lead {
+  max-width: 64ch;
+}
+.ab-founder-text .text-lead + .text-lead {
+  margin-top: 16px;
+}
+@media (max-width: 680px) {
+  .ab-founder-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .ab-founder-photo {
+    width: 140px;
+  }
+}

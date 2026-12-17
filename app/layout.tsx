@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@/styles/index.css";
 
 const FONTS =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Anton&display=swap";
 
 export const metadata: Metadata = {
   title: "FutureARCH — Climate-resilient housing, delivered",

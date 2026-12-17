@@ -12,6 +12,7 @@ import {
   type SiteSettings,
   type WorkTheme,
 } from "@/content/defaults";
+import { FALLBACK_POSTS } from "@/content/posts";
 import { EVENTS, type FutureEvent } from "@/content/events";
 import { PRIVACY_SECTIONS, PRIVACY_UPDATED } from "@/content/privacy";
 
@@ -288,7 +289,7 @@ function toPost(p: WpItem): Post {
   };
 }
 
-/** Newest first. Empty when WordPress is off: the blog has no built-in posts. */
+/** Newest first. Falls back to the built-in posts when WordPress has none. */
 export async function getPosts(): Promise<Post[]> {
   "use cache";
   cacheLife("hours");
@@ -296,7 +297,7 @@ export async function getPosts(): Promise<Post[]> {
   const items = await wpGet<WpItem[]>(
     "posts?per_page=50&_embed=wp:featuredmedia&_fields=slug,date,title,excerpt,_links,_embedded",
   );
-  return (items ?? []).map(toPost);
+  return items?.length ? items.map(toPost) : FALLBACK_POSTS;
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
@@ -306,7 +307,7 @@ export async function getPost(slug: string): Promise<Post | null> {
   const items = await wpGet<WpItem[]>(
     `posts?slug=${encodeURIComponent(slug)}&_embed=wp:featuredmedia&_fields=slug,date,title,excerpt,content,_links,_embedded`,
   );
-  return items?.[0] ? toPost(items[0]) : null;
+  return items?.[0] ? toPost(items[0]) : (FALLBACK_POSTS.find((p) => p.slug === slug) ?? null);
 }
 
 /** The "Privacy Notice" page in WordPress when it has content; the built-in notice otherwise. */
