@@ -309,9 +309,11 @@ nav {
 
 /* ---------- Logo: house mark + wordmark ---------- */
 .logo-lockup {
+  /* one green for the leaf and "ARCH" */
+  --logo-green: #3db454;
   display: inline-flex;
   align-items: flex-end;
-  gap: 8px;
+  gap: 10px;
   line-height: 1;
 }
 .logo-mark {
@@ -321,8 +323,9 @@ nav {
   flex: none;
 }
 .logo-word {
-  /* the wordmark sits on the house's baseline, as in the original */
-  margin-bottom: 1px;
+  /* the wordmark sits exactly on the house's baseline, as in the original */
+  margin-bottom: -1px;
+  line-height: 0.86;
   font-family: "Anton", "Oswald", "Arial Narrow", sans-serif;
   font-size: var(--fs-h4);
   font-weight: var(--fw-regular);
@@ -330,7 +333,7 @@ nav {
   color: var(--white);
 }
 .logo-arch {
-  color: var(--brand-soft);
+  color: var(--logo-green);
 }
 .logo-lg .logo-mark {
   height: 84px;
