@@ -128,7 +128,7 @@
   /* Layout */
   --content: 1400px;
   --maxw: 1600px;
-  --gutter: clamp(20px, 5vw, 64px);
+  --gutter: clamp(16px, 5vw, 64px);
   --shadow: 0 20px 60px rgba(var(--black-rgb), 0.08);
   --shadow-sm: 0 10px 30px rgba(var(--black-rgb), 0.06);
 }

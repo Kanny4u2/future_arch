@@ -2,6 +2,8 @@
    Desktop: copy on the left over deep green, the tower photo in a panel on the
    right that fades into the ground colour. Phones: photo on top, copy below. */
 .hero {
+  /* the hero handles its own spacing; no inherited section padding */
+  padding-block: 0;
   position: relative;
   display: flex;
   align-items: stretch;

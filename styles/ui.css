@@ -360,3 +360,37 @@ nav {
 .txtlink {
   min-height: 32px;
 }
+
+/* ---------- phones: hero primary button full width, secondary as a plain link below it ---------- */
+@media (max-width: 767px) {
+  section.hero .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  section.hero .hero-actions .btn-primary {
+    flex: none;
+    width: 100%;
+    font-size: var(--fs-sm);
+  }
+  section.hero .hero-actions .btn-outline {
+    flex: none;
+    align-self: center;
+    border-color: transparent;
+    background: transparent;
+    font-size: var(--fs-sm);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(var(--white-rgb), 0.4);
+  }
+}
+@media (max-width: 767px) {
+  /* the outline is drawn by ::before; on phones the secondary hero action has none */
+  section.hero .hero-actions .btn-outline::before {
+    display: none;
+  }
+  section.hero .hero-actions .btn-outline {
+    min-height: 40px;
+    padding-block: 8px;
+  }
+}

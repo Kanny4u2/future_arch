@@ -143,3 +143,61 @@
     align-self: start;
   }
 }
+
+/* ---------- phones: compact 2×3 grid, value and label only ---------- */
+@media (max-width: 600px) {
+  .figures {
+    padding-block: 56px;
+  }
+  .figures-split {
+    gap: 28px;
+  }
+  .figures-photo {
+    aspect-ratio: 16 / 7;
+  }
+  .figures-title {
+    margin-bottom: 20px;
+    font-size: var(--fs-h3);
+  }
+  .figures-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid rgba(var(--white-rgb), 0.14);
+  }
+  .figure,
+  .figure:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 0;
+    border-top: 0;
+    border-bottom: 1px solid rgba(var(--white-rgb), 0.14);
+  }
+  .figure:nth-child(odd) {
+    padding-right: 16px;
+    border-right: 1px solid rgba(var(--white-rgb), 0.14);
+  }
+  .figure:nth-child(even) {
+    padding-left: 16px;
+  }
+  .fig-val,
+  .fig-val.fig-text {
+    display: flex;
+    align-items: flex-end;
+    min-height: 32px;
+    font-size: var(--fs-h3);
+    line-height: 1;
+  }
+  .fig-val.fig-text {
+    font-size: var(--fs-body);
+    white-space: nowrap;
+  }
+  .fig-label {
+    margin: 0;
+    font-size: var(--fs-2xs);
+  }
+  /* notes are on the desktop view; on phones the figure and its label carry it */
+  .fig-sub {
+    display: none;
+  }
+}

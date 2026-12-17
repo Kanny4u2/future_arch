@@ -78,3 +78,19 @@
   max-width: 56ch;
   color: var(--text-2);
 }
+
+/* ---------- phones and tablets: the review first, a modest cover after it ---------- */
+@media (max-width: 880px) {
+  .pub-text {
+    order: 1;
+  }
+  .pub-cover {
+    order: 2;
+    width: min(260px, 70%);
+    margin-inline: auto;
+  }
+  /* no slide-in on these blocks, so nothing moves over the cover while scrolling */
+  .pub .reveal {
+    transform: none !important;
+  }
+}
