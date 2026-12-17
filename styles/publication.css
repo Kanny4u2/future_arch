@@ -128,3 +128,10 @@
     line-height: 1.5;
   }
 }
+
+/* lighter subtitle: it is the book's full title, not a second headline */
+.pub-sub {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--text-2);
+}

@@ -5,21 +5,20 @@
 @media (max-width: 767px) {
   .mstory {
     display: block;
-    padding-block: 40px 36px;
-    color: var(--white);
-    background: var(--dark-warm);
+    padding-block: 56px 44px;
+    color: var(--text);
+    background: var(--bg);
   }
+  /* a full section heading (H2 size), the same as every other section */
   .mstory-title {
     margin: 0;
-    font-family: var(--font-heading);
-    font-size: var(--fs-h3);
-    font-weight: var(--fw-heading);
-    line-height: 1.15;
-    letter-spacing: var(--ls-heading);
-    color: var(--white);
+    font-size: var(--fs-h2);
+    line-height: 1.08;
+    color: var(--text);
   }
   .mstory-title .accent {
-    color: var(--brand-soft);
+    display: block;
+    color: var(--brand);
   }
   .mstory-hint {
     display: inline-flex;
@@ -28,14 +27,14 @@
     margin: 14px 0 20px;
     font-size: var(--fs-2xs);
     font-weight: var(--fw-medium);
-    color: rgba(var(--white-rgb), 0.6);
+    color: var(--text-2);
   }
   .mstory-hint::before {
     content: "";
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--brand-soft);
+    background: var(--brand);
   }
 
   /* swipe track: one card nearly full width, the next peeking in */
@@ -46,6 +45,8 @@
     padding: 0 var(--gutter);
     list-style: none;
     overflow-x: auto;
+    /* room for the card shadow */
+    padding-block: 4px 16px;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
     overscroll-behavior-x: contain;
@@ -61,7 +62,8 @@
     overflow: hidden;
     border-radius: var(--radius-lg);
     scroll-snap-align: start;
-    background: var(--surface-dark);
+    background: var(--bg-3);
+    box-shadow: 0 10px 28px rgba(var(--black-rgb), 0.12);
   }
   .mstory-card img {
     width: 100%;
@@ -130,7 +132,7 @@
     padding: 0;
     border: 0;
     border-radius: 999px;
-    background: rgba(var(--white-rgb), 0.3);
+    background: rgba(var(--dark-rgb), 0.2);
     cursor: pointer;
     transition:
       width 0.3s var(--ease),
@@ -147,7 +149,7 @@
   }
   .mstory-dots button.is-active {
     width: 24px;
-    background: var(--brand-soft);
+    background: var(--brand);
   }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {

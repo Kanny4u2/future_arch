@@ -109,3 +109,11 @@
     object-position: center 70%;
   }
 }
+
+/* heading: "From understanding risk" / "to affordable action." as two clean phrases */
+.who-intro .heading-section .accent {
+  display: block;
+}
+.who-intro .heading-section {
+  text-wrap: balance;
+}

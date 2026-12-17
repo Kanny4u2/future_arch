@@ -280,3 +280,24 @@
 .rglobe::before {
   background: none;
 }
+
+/* country index: modest names, name and role always on one line */
+.region-country {
+  font-size: var(--fs-body);
+}
+.region-places {
+  font-size: var(--fs-2xs);
+}
+@media (max-width: 760px) {
+  .region-card {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "num country role"
+      "num places places";
+    padding-block: 14px;
+  }
+  .region-role {
+    font-size: var(--fs-3xs);
+    white-space: nowrap;
+  }
+}

@@ -41,7 +41,7 @@ export default function MobileStory() {
   return (
     <section className="mstory" aria-labelledby="mstory-title">
       <div className="container">
-        <h2 id="mstory-title" className="mstory-title">
+        <h2 id="mstory-title" className="heading-section mstory-title">
           From bare ground <span className="accent">to a finished home</span>
         </h2>
         <p className="mstory-hint">Swipe through the build</p>

@@ -156,8 +156,8 @@
     aspect-ratio: 16 / 7;
   }
   .figures-title {
-    margin-bottom: 20px;
-    font-size: var(--fs-h3);
+    margin-bottom: 24px;
+    font-size: var(--fs-h2);
   }
   .figures-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

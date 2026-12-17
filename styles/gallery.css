@@ -15,8 +15,8 @@
   margin-top: 28px;
 }
 .gal-chip {
-  min-height: 40px;
-  padding: 0 18px;
+  min-height: 34px;
+  padding: 0 12px;
   border: 1px solid rgba(var(--white-rgb), 0.22);
   border-radius: var(--radius-pill);
   background: rgba(var(--white-rgb), 0.04);
@@ -160,5 +160,16 @@
   }
   .gal-card img {
     transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .gal-chip {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: var(--fs-2xs);
+  }
+  .gal-filters {
+    gap: 6px;
   }
 }

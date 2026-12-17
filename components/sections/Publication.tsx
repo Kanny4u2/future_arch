@@ -23,13 +23,8 @@ export default function Publication() {
             COP28–COP30 and the Implementation Challenge: Finance, Power and National Pathways for Climate Action
           </p>
           <p className="text-lead reveal d2">
-            The book compares the outcomes of COP28, COP29 and COP30 and asks why pledges stall before they reach the
-            ground. Its answer runs through finance, political power and each country&apos;s own pathway, with Pakistan as
-            a worked case.
-          </p>
-          <p className="text-body pub-review reveal d2">
-            For anyone working on housing in climate-exposed, low-income places, the useful part is the gap it names
-            between what is agreed at summits and what national budgets and institutions can actually deliver.
+            Why climate pledges from COP28 to COP30 stall before they reach the ground, and what finance and national
+            pathways can change.
           </p>
 
           <dl className="pub-authors reveal d2">
