@@ -2,7 +2,7 @@ import type { Link } from "./types";
 
 /** Category chips: link to the matching theme on the work page, or to the events page. */
 export const PROJECT_FILTERS: Link[] = [
-  { label: "All Themes", href: "/work" },
+  { label: "All themes", href: "/work" },
   { label: "Housing", href: "/work#housing" },
   { label: "Climate", href: "/work#water" },
   { label: "Cities", href: "/work#planning" },
@@ -28,10 +28,10 @@ export const FEATURED_PROJECT = {
   dataCat: "housing",
   location: "Finance, policy and delivery",
   image: {
-    src: "/images/fp-ammariyah.jpg",
-    alt: "Residential and mixed-use development",
-    width: 1500,
-    height: 1388,
+    src: "/images/site/scaffolded-brick-houses-yellow-barriers.webp",
+    alt: "Affordable brick homes under construction",
+    width: 1600,
+    height: 1200,
   } satisfies Image,
   stats: [
     { value: "SDG 1", label: "Poverty Reduction" },
@@ -58,7 +58,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     category: "Climate",
     dataCat: "climate",
     location: "Design, infrastructure and preparedness",
-    image: { src: "/images/fp-crimson.jpg", alt: "High-rise buildings in a city", width: 1500, height: 1167 },
+    image: { src: "/images/site/red-steel-frame-cherry-pickers.webp", alt: "Steel frame of a new building on site", width: 1200, height: 1600 },
   },
   {
     slug: "sustainable-development",
@@ -66,7 +66,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     category: "Cities",
     dataCat: "cities",
     location: "SDG 1, 6, 11 and 13",
-    image: { src: "/images/fp-pearl.jpg", alt: "Waterfront urban development", width: 1100, height: 1100 },
+    image: { src: "/images/site/tile-hung-gable-scaffold-trees.webp", alt: "New homes going up among mature trees", width: 1200, height: 1600 },
   },
   {
     slug: "global-dialogues",
@@ -74,7 +74,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     category: "Events",
     dataCat: "events",
     location: "Evidence-led conversations",
-    image: { src: "/images/fp-radisson.jpg", alt: "Coastal resort buildings", width: 1100, height: 1100 },
+    image: { src: "/images/gallery/wuf13-partners.webp", alt: "FutureARCH partners at the World Urban Forum", width: 1600, height: 1200 },
   },
   {
     slug: "technical-visits",
@@ -83,10 +83,10 @@ export const PROJECT_CARDS: ProjectCard[] = [
     dataCat: "events",
     location: "Lessons governments can adopt",
     image: {
-      src: "/images/fp-riwaq.jpg",
-      alt: "Residential and mixed-use buildings",
-      width: 1100,
-      height: 1100,
+      src: "/images/site/site-access-road-telehandler-roof-truss.webp",
+      alt: "Roof trusses arriving on a live housing site",
+      width: 1200,
+      height: 1600,
     },
   },
 ];

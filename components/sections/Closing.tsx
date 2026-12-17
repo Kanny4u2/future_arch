@@ -6,6 +6,8 @@ import { FALLBACK_HOME, type HomeContent } from "@/content/defaults";
 export default function Closing({ content = FALLBACK_HOME.closing }: { content?: HomeContent["closing"] }) {
   return (
     <section className="closing">
+      <img className="closing-bg" src="/images/site/housing-street-euromix-silo.webp" alt="" loading="lazy" decoding="async" />
+      <div className="closing-shade" aria-hidden="true" />
       <div className="container reveal">
         <SectionHeading
           size="display"

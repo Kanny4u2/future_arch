@@ -117,8 +117,7 @@
   gap: 9px;
   font-weight: var(--fw-semibold);
   font-size: var(--fs-2xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--brand);
 }
 .txtlink svg {
@@ -285,4 +284,65 @@ nav {
 }
 .skip-link:focus {
   transform: none;
+}
+
+/* signature: a small green dot marks a place or category on photos and events,
+   the same mark as the hero's place caption */
+.gal-cat,
+.event-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gal-cat::before,
+.event-meta::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex: none;
+}
+.gal-cat::before {
+  background: var(--brand-soft, var(--brand));
+}
+
+/* ---------- Logo (vector) ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  line-height: 1;
+}
+.brand-mark {
+  width: 34px;
+  height: 40px;
+  flex: none;
+}
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.brand-arch {
+  color: var(--brand-soft);
+}
+.brand.brand-lg .brand-mark {
+  width: 48px;
+  height: 56px;
+}
+.brand.brand-lg .brand-name {
+  font-size: var(--fs-h3);
+}
+@media (max-width: 480px) {
+  .brand-mark {
+    width: 28px;
+    height: 33px;
+  }
+  .brand-name {
+    font-size: var(--fs-lg);
+  }
 }

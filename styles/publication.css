@@ -1,0 +1,80 @@
+/* ---------- New publication ----------
+   Book cover on the left, the story on the right, on the light ground. */
+.pub {
+  padding-block: var(--space-section);
+  background: var(--bg);
+}
+.pub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.pub-cover {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 4 / 5;
+  background: var(--bg-3);
+}
+.pub-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pub-sub {
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  color: var(--text);
+}
+.pub-text .text-lead {
+  margin-top: 20px;
+  max-width: 52ch;
+}
+.pub-authors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--divider);
+}
+.pub-authors dt {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+.pub-authors dd {
+  margin: 4px 0 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--text-2);
+}
+.pub-note {
+  margin-top: 24px;
+  max-width: 56ch;
+  color: var(--text-2);
+}
+@media (max-width: 880px) {
+  .pub-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .pub-cover {
+    max-width: 440px;
+  }
+}
+@media (max-width: 480px) {
+  .pub-authors {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+.pub-review {
+  margin-top: 16px;
+  max-width: 56ch;
+  color: var(--text-2);
+}

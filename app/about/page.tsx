@@ -33,7 +33,9 @@ export default async function AboutPage() {
     <>
       <SiteHeader current="/about" />
       <main id="main">
-        <section className="story on-dark">
+        <section className="story has-photo on-dark">
+          <img className="story-bg" src="/images/site/foundation-groundworks-panorama.webp" alt="" decoding="async" />
+          <div className="story-shade" aria-hidden="true" />
           <div className="container story-grid">
             <figure className="story-card reveal">
               <img
@@ -50,7 +52,6 @@ export default async function AboutPage() {
               </figcaption>
             </figure>
             <div className="story-text">
-              <p className="eyebrow reveal">About us</p>
               <h1 className="story-title reveal d1">
                 {`${intro.title} `}
                 <span className="accent">{intro.accent}</span>
@@ -93,6 +94,17 @@ export default async function AboutPage() {
               ))}
             </div>
           </div>
+        </section>
+
+        <section className="ab-band" aria-label="FutureARCH on site">
+          {[
+            "/images/site/man-hivis-completed-housing-street.webp",
+            "/images/site/foundation-groundworks-jcb-workers.webp",
+            "/images/site/tile-hung-gable-scaffold-trees.webp",
+            "/images/site/house-row-timber-door-canopies-roller.webp",
+          ].map((src) => (
+            <img key={src} src={src} alt="" loading="lazy" decoding="async" />
+          ))}
         </section>
 
         <section className="ab ab-tint" id="mission">

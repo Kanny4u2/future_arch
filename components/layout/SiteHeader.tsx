@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Logo from "@/components/ui/Logo";
 import WithArrow from "@/components/ui/WithArrow";
 import { spaced } from "@/components/ui/spaced";
 import { useScrolled } from "@/hooks/useScrolled";
@@ -16,14 +17,7 @@ export default function SiteHeader({ current = "/" }: { current?: string }) {
     <header className={cx("nav on-dark", scrolled && "scrolled")} id="nav">
       <div className="nav-inner">
         <a className="logo" href="/">
-          <img
-            decoding="async"
-            className="logo-img"
-            src="/images/futurearch-logo-on-dark.png"
-            alt="FutureARCH"
-            width="688"
-            height="480"
-          />
+          <Logo />
         </a>
         <nav
           className={cx("nav-menu", menuOpen && "open")}

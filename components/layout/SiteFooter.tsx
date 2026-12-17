@@ -1,4 +1,5 @@
-import { GlobeIcon, MailIcon } from "@/components/icons/ui";
+import { MailIcon } from "@/components/icons/ui";
+import Logo from "@/components/ui/Logo";
 import { SOCIAL_ICONS } from "@/components/icons/social";
 import { cx, reveal } from "@/lib/classnames";
 import { telHref } from "@/lib/maps";
@@ -17,14 +18,7 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
         <div className="footer-grid">
           <div className="foot-brand reveal">
             <a className="logo" href="/" aria-label="FutureARCH home">
-              <img
-                decoding="async"
-                className="logo-img"
-                src="/images/futurearch-logo-on-dark.png"
-                alt="FutureARCH"
-                width="688"
-                height="480"
-              />
+              <Logo className="brand-lg" />
             </a>
             <p className="foot-about">{settings.footerAbout}</p>
             {SOCIAL_LINKS.length > 0 && (
@@ -54,10 +48,6 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
             <a className="fl ic-line" href={`mailto:${CONTACT.email}`}>
               <MailIcon />
               {CONTACT.email}
-            </a>
-            <a className="fl ic-line" href={CONTACT.website.href} target="_blank" rel="noopener">
-              <GlobeIcon />
-              {CONTACT.website.label}
             </a>
             {CONTACT.phones.map((p) => (
               <a key={p.country} className="fl fl-phone" href={telHref(p.number)}>

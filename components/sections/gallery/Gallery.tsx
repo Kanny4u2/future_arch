@@ -63,7 +63,7 @@ export default function Gallery() {
               Our work, <span className="accent">in pictures.</span>
             </>
           }
-          description="Forums, dialogues and the people turning commitments into action."
+          description="From live building sites to global forums: the homes and people behind the work."
         />
         <div className="gal-filters reveal d2" role="group" aria-label="Filter gallery">
           {GALLERY_FILTERS.map((f) => (

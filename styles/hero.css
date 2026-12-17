@@ -1,45 +1,129 @@
-/* ---------- Hero ---------- */
+/* ---------- Hero ----------
+   Desktop: copy on the left over deep green, the tower photo in a panel on the
+   right that fades into the ground colour. Phones: photo on top, copy below. */
 .hero {
   position: relative;
-  background: var(--dark-warm);
-  color: var(--white);
   display: flex;
+  align-items: stretch;
+  min-height: min(100svh, 1000px);
   overflow: hidden;
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-  background-blend-mode: normal !important;
-  align-items: center;
-  height: 100svh;
-  min-height: 0;
-  max-height: 100svh;
+  color: var(--white);
+  background:
+    var(--dark-warm);
 }
-.hero-grid {
-  max-width: var(--content);
-  margin-inline: auto;
-  padding: 104px var(--gutter) 64px;
+
+/* photo panel: right ~62% of the screen, so the 1200px source is never upscaled */
+.hero-media {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 62%;
+  z-index: 0;
+  overflow: hidden; /* the slow zoom must never spill past the panel */
+}
+.hero-media picture,
+.hero-media img {
+  display: block;
   width: 100%;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
-  align-items: center;
-  padding-top: clamp(104px, 14vh, 140px);
-  /* always clears the fixed nav */
-  padding-bottom: clamp(56px, 9vh, 96px);
+  height: 100%;
 }
-.hero-copy {
+.hero-media img {
+  object-fit: cover;
+  object-position: 50% 28%;
+  transform-origin: 50% 30%;
+  animation: hero-drift 24s ease-out both;
+}
+@keyframes hero-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+/* fade the photo into the ground on the left, a soft vignette at top and bottom */
+.hero-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--dark-warm) 0%, rgba(var(--dark-rgb), 0.75) 18%, rgba(var(--dark-rgb), 0.15) 45%, transparent 70%),
+    linear-gradient(180deg, rgba(var(--dark-rgb), 0.55) 0%, transparent 22%, transparent 70%, rgba(var(--dark-rgb), 0.7) 100%);
+}
+
+.hero-caption {
+  position: absolute;
+  max-width: calc(100% - 2 * var(--gutter));
+  white-space: nowrap;
+  right: var(--gutter);
+  bottom: clamp(28px, 5vh, 44px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 7px 12px;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-medium);
+  color: rgba(var(--white-rgb), 0.92);
+  background: rgba(var(--dark-rgb), 0.78);
+  border: 1px solid rgba(var(--white-rgb), 0.14);
+  border-radius: 999px;
+}
+.hero-caption-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2, var(--brand));
+}
+
+/* copy column */
+.hero-grid {
   position: relative;
   z-index: 2;
-  max-width: 1080px;
-  /* wide enough for "Climate-resilient housing," on one line */
+  width: 100%;
+  max-width: var(--content);
   margin-inline: auto;
-  text-align: center;
+  padding: clamp(112px, 15vh, 150px) var(--gutter) clamp(32px, 5vh, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+.hero-copy {
+  max-width: min(640px, 52%);
+  margin-block: auto;
+}
+.hero-eyebrow {
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: rgba(var(--white-rgb), 0.72);
+}
+.hero-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand);
+  flex: none;
 }
 .hero .heading-display {
-  /* shrink on short screens so the hero always fits one viewport */
-  font-size: min(var(--fs-display), 9vh);
+  font-size: min(var(--fs-display), 8.2vh, 5.4vw);
+  text-wrap: balance;
 }
 .hero .accent {
-  display: block;
+  display: inline;
+}
+.hero .text-lead {
+  max-width: 44ch;
+  margin-top: 20px;
+  color: rgba(var(--white-rgb), 0.78);
 }
 .hero-actions {
   display: flex;
@@ -47,144 +131,168 @@
   align-items: center;
   gap: 12px;
   margin-top: 36px;
-  justify-content: center;
 }
-/* full-bleed cinematic background — kept bright, dark only on the text side */
-.hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
+
+/* the four focus areas along the bottom of the copy column */
+.hero-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 0;
+  padding: 20px 0 0;
+  list-style: none;
+  max-width: 60%;
+  border-top: 1px solid rgba(var(--white-rgb), 0.14);
 }
-.hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 45%;
-  filter: brightness(1) contrast(1.03) saturate(1.04);
+.hero-focus li {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
 }
-/* ONE subtle black overlay across the ENTIRE hero — no top/side/bottom strips */
-.hero-media::before {
-  position: absolute;
-  inset: 0;
-  display: block !important;
-  content: "" !important;
-  background: var(--black) !important;
-  opacity: 0.5;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  z-index: 1;
+.hfo-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--white);
 }
+.hfo-title::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-soft, var(--brand));
+  flex: none;
+}
+
+/* scroll hint: a quiet arrow that nudges down */
 .scroll-cue {
   position: absolute;
-  font-size: var(--fs-3xs);
-  text-transform: uppercase;
-  color: rgba(var(--white-rgb), 0.5);
-  display: flex;
-  align-items: center;
-  z-index: 3;
-  font-family: var(--font-heading);
-  letter-spacing: 0.2em;
   left: 50%;
-  right: auto;
-  bottom: 28px;
-  transform: translateX(-50%);
-  writing-mode: horizontal-tb;
-  flex-direction: column;
-  gap: 10px;
-}
-.scroll-cue::after {
-  content: "";
-  width: 1px;
-  background: rgba(var(--white-rgb), 0.4);
+  bottom: clamp(20px, 4vh, 36px);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
   height: 40px;
+  margin-left: -20px;
+  border-radius: 50%;
+  color: rgba(var(--white-rgb), 0.75);
+  border: 1px solid rgba(var(--white-rgb), 0.2);
+  transition:
+    color 0.3s,
+    border-color 0.3s,
+    transform 0.3s var(--ease, ease-out);
 }
-@media (max-width: 920px) {
-  .hero-grid {
-    align-items: flex-end;
-    min-height: auto;
-    padding-top: clamp(96px, 16vh, 160px);
+.scroll-cue:hover {
+  transform: translateY(2px);
+  color: var(--white);
+  border-color: rgba(var(--white-rgb), 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-media img {
+    animation: none;
+  }
+}
+
+/* ---------- tablets: copy takes more room, facts wrap ---------- */
+@media (max-width: 1100px) {
+  .hero-media {
+    width: 70%;
+  }
+  .hero-copy {
+    max-width: 62%;
+  }
+  .hero-focus {
+    max-width: 66%;
   }
   .scroll-cue {
     display: none;
   }
 }
-/* hero starts immediately under the header, no top spacing */
-.hero img,
-.hero-media img {
-  margin-top: 0 !important;
-}
-/* the ONE permitted overlay, across the entire hero image */
-/* ---------- Hero refresh: sentence case, calmer hierarchy ---------- */
-.hero-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: 12px;
-  font-family: var(--font-heading);
-  font-weight: var(--fw-medium);
-  font-size: var(--fs-body);
-  color: var(--white);
-  border-bottom: 1px solid rgba(var(--white-rgb), 0.35);
-  padding-block: 4px;
-  transition: border-color 0.3s;
-}
-.hero-link svg {
-  width: 15px;
-  height: 15px;
-  transition: transform 0.3s;
-}
-.hero-link:hover {
-  border-color: var(--white);
-}
-.hero-link:hover svg {
-  transform: translateX(4px);
-}
-@media (max-width: 920px) {
-  .hero-link {
-    margin: 8px 0 0;
-    flex-basis: 100%;
-    justify-content: center;
-    border-bottom: 0;
-    margin-top: 4px;
-  }
-}
-/* centred hero copy */
-/* hero is exactly one screen tall — never taller than the viewport */
-/* reference overlay: 50% black (::before) + bottom fade to 70% black (::after) */
-.hero-media::after {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  background: linear-gradient(180deg, rgba(var(--black-rgb), 0) 0%, rgba(var(--black-rgb), 0.7) 100%);
-}
-/* ---------- phones and small tablets: compact hero, headline on two lines ---------- */
+
+/* ---------- phones: photo on top, copy beneath ---------- */
 @media (max-width: 767px) {
   .hero {
-    height: auto;
-    max-height: none;
     min-height: 0;
+    flex-direction: column;
+  }
+  .hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 58svh;
+    min-height: 360px;
+  }
+  .hero-media img {
+    object-position: 50% 22%;
+  }
+  .hero-media::before {
+    background: linear-gradient(
+      180deg,
+      rgba(var(--dark-rgb), 0.6) 0%,
+      transparent 26%,
+      transparent 55%,
+      var(--dark-warm) 100%
+    );
+  }
+  .hero-caption {
+    right: auto;
+    left: 16px;
+    bottom: 64px;
   }
   .hero-grid {
-    padding: 124px 16px 64px;
+    margin-top: -48px;
+    padding: 0 16px 44px;
+    gap: 32px;
+  }
+  .hero-copy,
+  .hero-focus {
+    max-width: none;
+  }
+  /* the logo already spells out the name; the caption carries the context */
+  .hero-eyebrow {
+    display: none;
   }
   .hero .heading-display {
     font-size: var(--fs-hero-fit);
-    text-wrap: wrap; /* each phrase is a .nowrap span: line 1 "Climate-resilient", line 2 "housing, delivered." */
-  }
-  .hero .accent {
-    display: inline;
+    text-wrap: wrap;
   }
   .hero .text-lead {
-    max-width: 36ch;
+    margin-top: 14px;
   }
   .hero-actions {
-    margin-top: 28px;
+    margin-top: 24px;
+    gap: 10px;
+  }
+  .hero-actions {
+    flex-wrap: nowrap;
+  }
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 14px;
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+  }
+  .hero-focus {
+    gap: 10px 24px;
+  }
+}
+@media (max-width: 767px) {
+  /* flat ground so the photo's fade meets it without a seam */
+  .hero {
+    background: var(--dark-warm);
+  }
+}
+/* very narrow phones: let the buttons stack rather than touch the edge */
+@media (max-width: 379px) {
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+  .hero-actions .btn {
+    flex-basis: 100%;
   }
 }

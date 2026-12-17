@@ -83,7 +83,7 @@ export const FALLBACK_HOME: HomeContent = {
   hero: {
     title: "Climate-resilient housing,",
     accent: "delivered.",
-    text: "We turn global climate and housing commitments into practical, affordable action for communities.",
+    text: "Safe, affordable homes for low-income communities, built to withstand climate shocks and water scarcity.",
     primary: "Our work in practice",
     secondary: "IC-ARCH 2027",
   },

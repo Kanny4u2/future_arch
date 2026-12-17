@@ -92,7 +92,7 @@
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
-  --fw-heading: var(--fw-bold);
+  --fw-heading: var(--fw-semibold);
   /* every heading */
   /* line heights */
   --lh-none: 1;

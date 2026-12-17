@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   description: "FutureARCH dialogues, forums and keynotes on resilient housing and sustainable communities.",
 };
 
+const EVENT_PHOTOS = ["/images/gallery/working-session.webp", "/images/site/world-urban-forum-baku-podium-speaker.webp"];
+
 const TODAY = new Date().toISOString().slice(0, 10);
 
 export default async function EventsPage() {
@@ -20,7 +22,9 @@ export default async function EventsPage() {
     <>
       <SiteHeader current="/events" />
       <main id="main">
-        <section className="work-hero on-dark">
+        <section className="work-hero has-photo on-dark">
+          <img className="hero-bg hero-bg-top" src="/images/site/world-urban-forum-baku-podium-speaker.webp" alt="" decoding="async" />
+          <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
               as="h1"
@@ -43,7 +47,10 @@ export default async function EventsPage() {
               {EVENTS.map((e, i) => {
                 const [day, ...rest] = e.date.split(" ");
                 return (
-                  <li key={e.title} className={cx("event-card", reveal(i))}>
+                  <li key={e.title} className={cx("event-card has-photo", reveal(i))}>
+                    <div className="event-photo">
+                      <img src={EVENT_PHOTOS[i % EVENT_PHOTOS.length]} alt="" loading="lazy" decoding="async" />
+                    </div>
                     <div className="event-date" aria-label={e.date}>
                       <span className="event-day">{day}</span>
                       <span className="event-month">{rest[0]}</span>

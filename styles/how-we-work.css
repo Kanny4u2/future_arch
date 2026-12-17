@@ -1,7 +1,7 @@
 /* ========== HOW WE WORK ========== */
 .why {
   position: relative;
-  background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(var(--brand-rgb), 0.08), transparent 70%), var(--bg-3);
+  background: var(--bg-3);
   padding-block: var(--space-section);
   overflow: hidden;
 }
@@ -59,7 +59,7 @@
   font-variant-numeric: tabular-nums;
   font-weight: var(--fw-bold);
   font-size: var(--fs-2xs);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   color: var(--brand);
   margin-bottom: 7px;
 }
@@ -115,3 +115,33 @@
   }
 }
 /* 12 culture */
+
+/* ---------- photo-led cards ---------- */
+.why-card.has-photo {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.why-card.has-photo > :not(.wc-photo) {
+  margin-inline: var(--card-pad);
+}
+.why-card.has-photo .wc-num {
+  margin-top: 22px;
+}
+.why-card.has-photo p {
+  margin-bottom: var(--card-pad);
+}
+.wc-photo {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.wc-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.why-card.has-photo:hover .wc-photo img {
+  transform: scale(1.02);
+}

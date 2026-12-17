@@ -20,14 +20,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       "Policy and finance",
       "Informal settlement upgrading",
     ],
-    image: { src: "/images/wwd-design.jpg", alt: "Residential development exterior" },
+    image: { src: "/images/site/gable-house-mobile-tower-scaffold.webp", alt: "New brick homes being finished on a housing site" },
     link: "Read the housing brief",
   },
   {
     title: "Urban Planning & Governance",
     icon: "engineering",
     services: ["Strategic spatial planning", "Land use", "Mobility", "Institutional strengthening", "Inclusive cities"],
-    image: { src: "/images/wwd-engineering.jpg", alt: "Technical planning and coordination model" },
+    image: { src: "/images/site/aerial-site-overview-triconnex-van.webp", alt: "Overview of a housing site laid out for development" },
     link: "See what we do",
   },
   {
@@ -40,14 +40,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       "Water-stressed regions",
       "Arid-region housing",
     ],
-    image: { src: "/images/wwd-delivery.jpg", alt: "Completed urban development" },
+    image: { src: "/images/site/brick-paving-being-laid.webp", alt: "Paving being laid across a new housing site" },
     link: "MENA water-smart housing",
   },
   {
     title: "SDG Localisation",
     icon: "quality",
     services: ["Global frameworks to local action", "Training", "Research", "Partnerships"],
-    image: { src: "/images/wwd-quality.jpg", alt: "Engineers reviewing works on site" },
+    image: { src: "/images/theme/cop31-sign-antalya.webp", alt: "At the COP31 climate conference in Antalya" },
     link: "Desert-city SDG gaps",
   },
 ];

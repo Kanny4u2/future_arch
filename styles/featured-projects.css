@@ -5,7 +5,7 @@
   position: relative;
   overflow: hidden;
   padding-block: var(--space-section);
-  background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(var(--brand-rgb), 0.08), transparent 70%), var(--bg-3);
+  background: var(--bg-3);
 }
 /* faint blueprint grid in the top-right corner */
 .fp > .container {
@@ -87,7 +87,7 @@
 }
 .fp-featured:hover > img,
 .fp-card:hover > img {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 /* shared text on photos */
 .fp-featured h3,
@@ -167,8 +167,7 @@
   z-index: 1;
   padding: 5px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(var(--ink-rgb), 0.7);
-  backdrop-filter: blur(6px);
+  background: rgba(var(--ink-rgb), 0.85);
   font-size: var(--fs-2xs);
   font-weight: var(--fw-medium);
   color: rgba(var(--white-rgb), 0.9);
@@ -248,8 +247,7 @@
   max-width: 540px;
   border: 1px solid rgba(var(--white-rgb), 0.12);
   border-radius: var(--radius-md);
-  background: rgba(var(--ink-rgb), 0.58);
-  backdrop-filter: blur(12px) saturate(1.2);
+  background: rgba(var(--ink-rgb), 0.86);
 }
 .fp-featured h3 {
   margin-top: 0;
@@ -268,7 +266,7 @@
 }
 .fp-card h3,
 .fp-card .fp-loc {
-  text-shadow: 0 1px 12px rgba(var(--ink-rgb), 0.6);
+  text-shadow: 0 1px 12px rgba(var(--ink-rgb), 0.85);
 }
 .fpf {
   transition:

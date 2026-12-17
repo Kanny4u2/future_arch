@@ -32,8 +32,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="preload"
           as="image"
           type="image/webp"
-          imageSrcSet="/images/hero_img-m.webp 960w, /images/hero_img.webp 1920w"
-          imageSizes="100vw"
+          imageSrcSet="/images/hero-tower-m.webp 800w, /images/hero-tower.webp 1200w"
+          imageSizes="(max-width: 767px) 100vw, 62vw"
           fetchPriority="high"
         />
       </head>

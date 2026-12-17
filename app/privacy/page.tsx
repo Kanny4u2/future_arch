@@ -17,7 +17,9 @@ export default async function PrivacyPage() {
     <>
       <SiteHeader current="/privacy" />
       <main id="main">
-        <section className="work-hero on-dark">
+        <section className="work-hero has-photo on-dark">
+          <img className="hero-bg" src="/images/site/aerial-site-overview-triconnex-van.webp" alt="" decoding="async" />
+          <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
               as="h1"

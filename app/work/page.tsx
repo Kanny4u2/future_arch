@@ -21,7 +21,9 @@ export default async function WorkPage() {
     <>
       <SiteHeader current="/work" />
       <main id="main">
-        <section className="work-hero on-dark">
+        <section className="work-hero has-photo on-dark">
+          <img className="hero-bg" src="/images/site/red-steel-frame-wide-view.webp" alt="" decoding="async" />
+          <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
               as="h1"
@@ -43,6 +45,9 @@ export default async function WorkPage() {
             {themes.map((t, i) =>
               t.dark ? (
                 <article key={t.title} id={t.anchor} className={cx("work-card work-finance on-dark", reveal(i % 3))}>
+                  <div className="work-photo">
+                    <img src="/images/site/plot-3-house-for-sale.webp" alt="A finished family home" loading="lazy" width="1600" height="1200" />
+                  </div>
                   <div className="work-body">
                     <span className="work-num">{pad(i)}</span>
                     <span className="cat-ic">{CATEGORY_ICONS[t.icon]}</span>

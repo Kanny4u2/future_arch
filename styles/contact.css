@@ -113,25 +113,8 @@
   background: var(--brand-deep);
   color: rgba(var(--white-rgb), 0.72);
 }
-.contact-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--brand);
-  font-family: var(--font-heading);
-  font-weight: var(--fw-semibold);
-  color: var(--white);
-}
-.contact-badge i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--white);
-}
 .contact-info h1 {
-  margin: 24px 0 12px;
+  margin: 0 0 12px;
   font-family: var(--font-heading);
   font-size: var(--fs-h3);
   font-weight: var(--fw-heading);
@@ -419,4 +402,48 @@
   padding-left: 20px;
   border-left: 3px solid var(--brand);
   color: var(--text);
+}
+
+/* event cards lead with a photo */
+.event-card.has-photo {
+  padding: 0 var(--card-pad) var(--card-pad);
+  overflow: hidden;
+}
+.event-photo {
+  grid-column: 1 / -1;
+  margin-inline: calc(var(--card-pad) * -1);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.event-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.event-card.has-photo:hover .event-photo img {
+  transform: scale(1.02);
+}
+
+/* site photo in the dark band behind the top of the contact panel */
+.contact.has-photo {
+  position: relative;
+  isolation: isolate;
+}
+.contact-bg,
+.contact-shade {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 360px;
+}
+.contact-bg {
+  object-fit: cover;
+  object-position: center 45%;
+  z-index: -2;
+}
+.contact-shade {
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(var(--dark-rgb), 0.7), rgba(var(--dark-rgb), 0.85));
 }

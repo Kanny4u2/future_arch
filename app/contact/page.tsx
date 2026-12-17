@@ -18,14 +18,12 @@ export default async function ContactPage() {
     <>
       <SiteHeader current="/contact" />
       <main id="main">
-        <section className="contact" id="get-involved">
+        <section className="contact has-photo" id="get-involved">
+          <img className="contact-bg" src="/images/site/brick-semis-scaffolding-sunny.webp" alt="" decoding="async" />
+          <div className="contact-shade" aria-hidden="true" />
           <div className="container">
             <div className="contact-panel reveal">
               <aside className="contact-info">
-                <span className="contact-badge">
-                  <i aria-hidden="true" />
-                  Contact
-                </span>
                 <h1>Get in touch</h1>
                 <p>Questions, collaborations or membership. Send a note and we’ll reply as soon as we can.</p>
                 <dl>

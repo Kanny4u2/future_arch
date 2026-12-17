@@ -19,7 +19,9 @@ export default async function BlogPage() {
     <>
       <SiteHeader current="/blog" />
       <main id="main">
-        <section className="work-hero on-dark">
+        <section className="work-hero has-photo on-dark">
+          <img className="hero-bg" src="/images/site/house-row-timber-door-canopies-roller.webp" alt="" decoding="async" />
+          <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
               as="h1"
