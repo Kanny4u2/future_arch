@@ -13,8 +13,7 @@ const STEPS = [
 ];
 
 /**
- * Phones only: a short story right after the hero.
- * A human line first, then a swipeable sequence from bare ground to a finished street.
+ * Phones only, right after the hero: a swipeable sequence from bare ground to a finished street.
  */
 export default function MobileStory() {
   const track = useRef<HTMLOListElement>(null);
@@ -43,11 +42,9 @@ export default function MobileStory() {
     <section className="mstory" aria-labelledby="mstory-title">
       <div className="container">
         <h2 id="mstory-title" className="mstory-title">
-          Every safe home starts with <span className="accent">someone on the ground.</span>
+          From bare ground <span className="accent">to a finished home</span>
         </h2>
-        <p className="mstory-hint">
-          From mud to home <span aria-hidden="true">· swipe</span>
-        </p>
+        <p className="mstory-hint">Swipe through the build</p>
       </div>
 
       <ol ref={track} className="mstory-track" aria-label="From mud to home, in five steps">
