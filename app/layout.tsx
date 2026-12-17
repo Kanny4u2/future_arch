@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import FloatingActions from "@/components/layout/FloatingActions";
 import "@/styles/index.css";
 
 const FONTS =
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        <FloatingActions />
       </body>
     </html>
   );

@@ -239,7 +239,7 @@
   }
   .hero-grid {
     margin-top: -48px;
-    padding: 0 16px 44px;
+    padding: 0 var(--gutter) 44px;
     gap: 32px;
   }
   .hero-copy,
@@ -332,5 +332,70 @@
   .hfo-ic svg {
     width: 16px;
     height: 16px;
+  }
+}
+
+/* ---------- headline: as large as possible while staying on exactly two lines ---------- */
+@media (min-width: 768px) {
+  .hero .heading-block h1 {
+    /* wider than the copy column: it can run into the dark fade beside the photo */
+    width: min(56vw, 880px);
+    /* "housing, delivered." is 8.69em wide; /8.9 keeps a small margin */
+    font-size: var(--fs-hero-wide);
+    line-height: 1.04;
+  }
+}
+
+/* ---------- focus areas: static row on desktop, edge-to-edge marquee on phones ---------- */
+.hero-focus-dup {
+  display: none;
+}
+@media (max-width: 767px) {
+  .hero-focus-wrap {
+    /* full bleed: no side spacing */
+    margin-inline: calc(-1 * var(--gutter));
+    overflow: hidden;
+    padding-block: 16px;
+    border-top: 1px solid rgba(var(--white-rgb), 0.12);
+    border-bottom: 1px solid rgba(var(--white-rgb), 0.12);
+  }
+  .hero-focus-track {
+    display: flex;
+    width: max-content;
+    animation: hero-marquee 18s linear infinite;
+  }
+  .hero-focus,
+  .hero-focus-dup {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 28px;
+    max-width: none;
+    margin: 0;
+    padding: 0 14px;
+    border-top: 0;
+  }
+  .hero-focus .hfo-title {
+    white-space: nowrap;
+    font-size: var(--fs-sm);
+  }
+}
+@keyframes hero-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .hero-focus-track {
+    animation: none;
+    width: auto;
+  }
+  .hero-focus {
+    flex-wrap: wrap;
+  }
+  .hero-focus-dup {
+    display: none;
   }
 }

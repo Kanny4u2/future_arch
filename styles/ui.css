@@ -394,3 +394,107 @@ nav {
     padding-block: 8px;
   }
 }
+
+/* ---------- phones: closing banner, primary full width, secondary as a link below ---------- */
+@media (max-width: 767px) {
+  section.closing .closing-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+  section.closing .closing-actions .btn-primary {
+    flex: none;
+    width: 100%;
+    font-size: var(--fs-sm);
+  }
+  section.closing .closing-actions .btn-outline {
+    flex: none;
+    align-self: center;
+    min-height: 40px;
+    font-size: var(--fs-sm);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(var(--white-rgb), 0.4);
+  }
+  section.closing .closing-actions .btn-outline::before {
+    display: none;
+  }
+}
+
+/* ---------- floating buttons: WhatsApp right, back to top left ---------- */
+.fab {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(var(--black-rgb), 0.22);
+  transition:
+    transform 0.3s var(--ease),
+    opacity 0.3s,
+    background-color 0.3s;
+}
+.fab svg {
+  width: 24px;
+  height: 24px;
+}
+.fab:hover {
+  transform: translateY(-2px);
+}
+.fab:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+.fab-whatsapp {
+  right: 20px;
+  color: var(--white);
+  background: #25d366;
+}
+.fab-whatsapp:hover {
+  background: #1ebe5b;
+}
+.fab-top {
+  left: 20px;
+  color: var(--white);
+  background: var(--dark);
+  border: 1px solid rgba(var(--white-rgb), 0.16);
+  /* hidden until the visitor scrolls down */
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+.fab-top.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.fab-top.is-visible:hover {
+  transform: translateY(-2px);
+}
+@media (max-width: 480px) {
+  .fab {
+    width: 48px;
+    height: 48px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .fab-whatsapp {
+    right: 14px;
+  }
+  .fab-top {
+    left: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fab,
+  .fab-top {
+    transition: none;
+  }
+}

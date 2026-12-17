@@ -69,14 +69,26 @@ export default function Hero({ content = FALLBACK_HOME.hero }: Props) {
           </div>
         </div>
 
-        <ul className="hero-focus reveal d3" aria-label="What we work on">
-          {HERO_FOCUS.map((f) => (
-            <li key={f.label} className="hfo-title">
-              <span className="hfo-ic">{f.icon}</span>
-              {f.label}
-            </li>
-          ))}
-        </ul>
+        {/* on phones the list scrolls edge to edge as a marquee; the copy is for the seamless loop */}
+        <div className="hero-focus-wrap reveal d3">
+          <div className="hero-focus-track">
+            {[0, 1].map((copy) => (
+              <ul
+                key={copy}
+                className={copy ? "hero-focus hero-focus-dup" : "hero-focus"}
+                aria-label={copy ? undefined : "What we work on"}
+                aria-hidden={copy ? true : undefined}
+              >
+                {HERO_FOCUS.map((f) => (
+                  <li key={f.label} className="hfo-title">
+                    <span className="hfo-ic">{f.icon}</span>
+                    {f.label}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
       </div>
 
     </section>

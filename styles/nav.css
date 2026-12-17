@@ -187,7 +187,7 @@
 @media (max-width: 480px) {
   .nav-inner {
     gap: 12px;
-    padding-inline: 16px;
+    padding-inline: var(--gutter);
   }
   .nav .logo-img {
     height: 36px;

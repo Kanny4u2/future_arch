@@ -94,3 +94,37 @@
     transform: none !important;
   }
 }
+
+/* ---------- authors: always side by side in dotted boxes; small disclosure on phones ---------- */
+.pub-authors,
+.pub-authors {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 0;
+  border-top: 0;
+}
+.pub-authors > div {
+  padding: 14px 16px;
+  border: 1.5px dotted rgba(var(--brand-rgb), 0.45);
+  border-radius: var(--radius-md);
+}
+@media (max-width: 480px) {
+  .pub-authors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pub-authors > div {
+    padding: 12px;
+  }
+  .pub-authors dt {
+    font-size: var(--fs-2xs);
+  }
+  .pub-authors dd {
+    font-size: var(--fs-3xs);
+  }
+  .pub-note {
+    margin-top: 16px;
+    font-size: var(--fs-3xs);
+    line-height: 1.5;
+  }
+}
