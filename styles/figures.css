@@ -96,3 +96,50 @@
     font-size: var(--fs-h3);
   }
 }
+
+/* ---------- phones: one tidy list, value on the left, label and note on the right ---------- */
+@media (max-width: 600px) {
+  .figures-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .figure {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    grid-template-areas:
+      "val label"
+      "val sub";
+    column-gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-top: 1px solid rgba(var(--white-rgb), 0.14);
+  }
+  .figure:last-child {
+    border-bottom: 1px solid rgba(var(--white-rgb), 0.14);
+  }
+  .fig-val,
+  .fig-val.fig-text {
+    grid-area: val;
+    min-height: 0;
+    align-self: center;
+    padding: 0;
+    font-size: var(--fs-h3);
+    line-height: 1;
+    white-space: normal;
+  }
+  /* words ("SDG 1, 6, 11, 13", "Since 2022") one step smaller than digits */
+  .fig-val.fig-text {
+    font-size: var(--fs-sm);
+    line-height: 1.25;
+  }
+  .fig-label {
+    grid-area: label;
+    margin: 0;
+    align-self: end;
+  }
+  .fig-sub {
+    grid-area: sub;
+    margin-top: 2px;
+    align-self: start;
+  }
+}

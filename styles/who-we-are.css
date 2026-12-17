@@ -87,3 +87,25 @@
     gap: 10px;
   }
 }
+
+/* ---------- phones: captions stay on one line and clear of text inside the photos ---------- */
+@media (max-width: 600px) {
+  .who-photo figcaption {
+    left: 8px;
+    bottom: 8px;
+    max-width: calc(100% - 16px);
+    padding: 5px 10px;
+    font-size: var(--fs-3xs);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* the COP31 tile: caption at the top so it never sits on the sign's own lettering */
+  .who-photo.wp-3 figcaption {
+    top: 8px;
+    bottom: auto;
+  }
+  .who-photo.wp-3 img {
+    object-position: center 70%;
+  }
+}

@@ -13,7 +13,7 @@ const WHO_PHOTOS = [
   {
     src: "/images/site/brick-semis-scaffolding-sunny.webp",
     alt: "New brick homes nearing completion",
-    caption: "Homes nearing completion",
+    caption: "New homes",
   },
   {
     src: "/images/theme/cop31-sign-antalya.webp",

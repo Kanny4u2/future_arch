@@ -105,3 +105,62 @@
     font-size: var(--fs-sm);
   }
 }
+
+/* ---------- audience tiles ---------- */
+.aud-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin: clamp(32px, 4vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.aud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 16px;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color 0.3s,
+    transform 0.3s var(--ease);
+}
+.aud:hover {
+  border-color: rgba(var(--brand-rgb), 0.35);
+  transform: translateY(-2px);
+}
+.aud-ic {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.aud-ic svg {
+  width: 24px;
+  height: 24px;
+}
+.aud-name {
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  color: var(--text);
+}
+@media (max-width: 1000px) {
+  .aud-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .aud-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

@@ -1,7 +1,9 @@
 import SectionHeading from "@/components/ui/SectionHeading";
-import ClientMarquee from "./ClientMarquee";
+import { AUDIENCE_ICONS } from "@/components/icons/services";
+import { CLIENTS } from "@/content/clients";
+import { cx, reveal } from "@/lib/classnames";
 
-/** "Who we work with": infinite marquee of collaborator types. */
+/** "Who we work with": six audience tiles, each with its own icon. */
 export default function Clients() {
   return (
     <section className="clients">
@@ -16,11 +18,14 @@ export default function Clients() {
             </>
           }
         />
-      </div>
-      <div className="cmarquee reveal d2" id="cmarq" aria-label="Who we work with">
-        <div className="cmarquee-track" id="cmarqTrack">
-          <ClientMarquee />
-        </div>
+        <ul className="aud-grid" aria-label="Who we work with">
+          {CLIENTS.map((c, i) => (
+            <li key={c.name} className={cx("aud", reveal(i % 3))}>
+              <span className="aud-ic">{AUDIENCE_ICONS[c.icon]}</span>
+              <span className="aud-name">{c.name}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

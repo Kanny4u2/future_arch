@@ -74,3 +74,51 @@ export const FOCUS_ICONS = {
 };
 
 export type CategoryIconName = keyof typeof CATEGORY_ICONS;
+
+/** "Who we work with": one icon per audience, same outline style. */
+export const AUDIENCE_ICONS = {
+  /** governments & ministries: a civic building */
+  government: (
+    <Icon>
+      <path d="M3.5 9.5 12 4l8.5 5.5" />
+      <path d="M5 9.5h14M6.5 9.5v8M10 9.5v8M14 9.5v8M17.5 9.5v8M4 20h16" />
+    </Icon>
+  ),
+  /** municipalities: a small city skyline */
+  municipality: (
+    <Icon>
+      <path d="M3.5 20V10l5-3v13M8.5 20V5.5l7 2V20M15.5 20v-8l5 2v6M2.5 20h19" />
+      <path d="M11 10.5h2M11 13.5h2M11 16.5h2" />
+    </Icon>
+  ),
+  /** universities & NGOs: a graduation cap */
+  university: (
+    <Icon>
+      <path d="M2.5 9.5 12 5l9.5 4.5L12 14z" />
+      <path d="M6.5 11.5v4c1.5 1.5 3.4 2.25 5.5 2.25s4-.75 5.5-2.25v-4M21.5 9.5v5" />
+    </Icon>
+  ),
+  /** policymakers: a policy document */
+  policy: (
+    <Icon>
+      <path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z" />
+      <path d="M14 3.5V8h4.5M9 12h6M9 15.5h6" />
+    </Icon>
+  ),
+  /** researchers: a magnifying glass over data */
+  research: (
+    <Icon>
+      <circle cx="10.5" cy="10.5" r="6" />
+      <path d="M15 15l5.5 5.5M8 12.5v-2M10.5 12.5v-4M13 12.5V11" />
+    </Icon>
+  ),
+  /** communities: people together */
+  community: (
+    <Icon>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 19.5c0-3 2.5-5.25 5.5-5.25s5.5 2.25 5.5 5.25" />
+      <circle cx="16.5" cy="9" r="2.5" />
+      <path d="M15.5 14.4c2.9-.4 5 1.7 5 4.6" />
+    </Icon>
+  ),
+};
