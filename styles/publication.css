@@ -131,7 +131,10 @@
 
 /* lighter subtitle: it is the book's full title, not a second headline */
 .pub-sub {
-  font-size: var(--fs-body);
+  /* body font like all other body text; the book's full title, read as a detail line */
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
+  line-height: 1.5;
   color: var(--text-2);
 }
