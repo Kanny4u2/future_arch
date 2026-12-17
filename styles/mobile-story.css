@@ -157,3 +157,112 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Guided journey (phones, motion allowed): the section pins to the screen and
+   scrolling down moves through the cards one by one.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .mstory.is-guided {
+    /* one screen, plus a stretch of scrolling for every card after the first */
+    height: calc(100svh + (var(--steps) - 1) * 70svh);
+    padding-block: 0;
+  }
+  .mstory.is-guided .mstory-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* clear the fixed header */
+    padding-top: 72px;
+    padding-bottom: 12px;
+    overflow: hidden;
+  }
+  .mstory.is-guided .mstory-hint {
+    margin-bottom: 16px;
+  }
+  .mstory.is-guided .mstory-viewport {
+    overflow: hidden;
+  }
+  .mstory.is-guided .mstory-track {
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 16px;
+    /* move one card per step: a card is 84% of the content width, plus the 12px gap */
+    transform: translateX(calc(var(--active) * -1 * ((100vw - 2 * var(--gutter)) * 0.84 + 12px)));
+    transition: transform 0.6s var(--ease);
+    will-change: transform;
+  }
+  .mstory.is-guided .mstory-card {
+    aspect-ratio: auto;
+    /* 4:5 when there is room, shorter on small screens so everything fits */
+    height: min(calc((100vw - 2 * var(--gutter)) * 0.84 * 1.25), calc(100svh - 300px));
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+  }
+  /* the current card leads; the next one waits, softer */
+  .mstory.is-guided .mstory-card:not(.is-current) {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+
+  /* while the journey is in focus, everything else fades back. Opacity only:
+     the phone's GPU handles it, so scrolling stays smooth */
+  main > section:not(.mstory),
+  .footer {
+    transition: opacity 0.5s var(--ease);
+  }
+  html.story-focus main > section:not(.mstory),
+  html.story-focus .footer {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- in focus: the background goes dull grey, only the current card stays in colour ---------- */
+@media (max-width: 767px) {
+  .mstory.is-guided {
+    transition: background-color 0.6s var(--ease);
+  }
+  .mstory.is-guided .mstory-title,
+  .mstory.is-guided .mstory-title .accent,
+  .mstory.is-guided .mstory-hint {
+    transition: color 0.6s var(--ease);
+  }
+  html.story-focus .mstory.is-guided {
+    background-color: #3a3f3c;
+  }
+  html.story-focus .mstory.is-guided .mstory-title {
+    color: rgba(var(--white-rgb), 0.82);
+  }
+  html.story-focus .mstory.is-guided .mstory-title .accent {
+    color: rgba(var(--brand-soft-rgb), 0.85);
+  }
+  html.story-focus .mstory.is-guided .mstory-hint {
+    color: rgba(var(--white-rgb), 0.55);
+  }
+  html.story-focus .mstory.is-guided .mstory-dots button {
+    background: rgba(var(--white-rgb), 0.25);
+  }
+  html.story-focus .mstory.is-guided .mstory-dots button.is-active {
+    background: var(--brand-soft);
+  }
+  /* waiting cards go grey; the current card is the only thing in full colour */
+  .mstory.is-guided .mstory-card {
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease),
+      filter 0.5s var(--ease),
+      box-shadow 0.5s var(--ease);
+  }
+  html.story-focus .mstory.is-guided .mstory-card:not(.is-current) {
+    filter: grayscale(1) brightness(0.7);
+  }
+  html.story-focus .mstory.is-guided .mstory-card.is-current {
+    box-shadow:
+      0 0 0 2px rgba(var(--brand-soft-rgb), 0.55),
+      0 18px 40px rgba(var(--black-rgb), 0.45);
+  }
+}
