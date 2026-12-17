@@ -11,6 +11,7 @@ describe("HomePage", () => {
     expect(order).toEqual([
       "nav",
       "hero",
+      "mstory",
       "who",
       "figures",
       "presence",

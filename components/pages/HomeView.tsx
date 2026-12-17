@@ -1,6 +1,7 @@
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Hero from "@/components/sections/Hero";
+import MobileStory from "@/components/sections/MobileStory";
 import WhoWeAre from "@/components/sections/WhoWeAre";
 import Figures from "@/components/sections/Figures";
 import Presence from "@/components/sections/presence/Presence";
@@ -24,6 +25,7 @@ export default function HomeView({ home, themes, settings }: Props) {
       <SiteHeader />
       <main id="main">
         <Hero content={home?.hero} />
+        <MobileStory />
         <WhoWeAre content={home?.who} />
         <Figures />
         <Presence />

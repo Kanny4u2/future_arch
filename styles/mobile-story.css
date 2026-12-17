@@ -1,0 +1,157 @@
+/* ---------- Phones only: "From mud to home" story after the hero ---------- */
+.mstory {
+  display: none;
+}
+@media (max-width: 767px) {
+  .mstory {
+    display: block;
+    padding-block: 40px 36px;
+    color: var(--white);
+    background: var(--dark-warm);
+  }
+  .mstory-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-heading);
+    line-height: 1.15;
+    letter-spacing: var(--ls-heading);
+    color: var(--white);
+  }
+  .mstory-title .accent {
+    color: var(--brand-soft);
+  }
+  .mstory-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 20px;
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-medium);
+    color: rgba(var(--white-rgb), 0.6);
+  }
+  .mstory-hint::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-soft);
+  }
+
+  /* swipe track: one card nearly full width, the next peeking in */
+  .mstory-track {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 0 var(--gutter);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .mstory-track::-webkit-scrollbar {
+    display: none;
+  }
+  .mstory-card {
+    position: relative;
+    flex: 0 0 84%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    scroll-snap-align: start;
+    background: var(--surface-dark);
+  }
+  .mstory-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* soft dark fade at the bottom for the line of text */
+  .mstory-card::after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(180deg, transparent, rgba(var(--dark-rgb), 0.88));
+    pointer-events: none;
+  }
+  .mstory-cap {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    padding: 18px;
+  }
+  .mstory-step {
+    font-size: var(--fs-3xs);
+    font-weight: var(--fw-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-soft);
+  }
+  .mstory-cap p {
+    margin: 6px 0 0;
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-semibold);
+    line-height: 1.25;
+    color: var(--white);
+  }
+  .mstory-card.is-end .mstory-cap p {
+    font-size: var(--fs-h4);
+  }
+  .mstory-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    margin-top: 10px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--white);
+    background: var(--brand);
+  }
+  .mstory-link svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* progress dots */
+  .mstory-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .mstory-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(var(--white-rgb), 0.3);
+    cursor: pointer;
+    transition:
+      width 0.3s var(--ease),
+      background-color 0.3s;
+  }
+  /* a larger invisible tap area around each dot */
+  .mstory-dots button {
+    position: relative;
+  }
+  .mstory-dots button::before {
+    content: "";
+    position: absolute;
+    inset: -10px -6px;
+  }
+  .mstory-dots button.is-active {
+    width: 24px;
+    background: var(--brand-soft);
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .mstory-dots button {
+    transition: none;
+  }
+}
