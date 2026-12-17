@@ -1,5 +1,7 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import WithArrow from "@/components/ui/WithArrow";
+import { ArrowRightIcon } from "@/components/icons/ui";
+import { FOCUS_ICONS } from "@/components/icons/services";
 import { FALLBACK_HOME, type HomeContent, type Post } from "@/content/defaults";
 
 /** Keeps the last word of the headline on one line with the green part, as the design expects. */
@@ -10,7 +12,12 @@ function splitLast(title: string) {
 }
 
 /** The four areas the work is about, named on the first screen. */
-const HERO_FOCUS = ["Affordable housing", "Climate resilience", "Sustainability", "Water security"];
+const HERO_FOCUS = [
+  { label: "Affordable housing", icon: FOCUS_ICONS.housing },
+  { label: "Climate resilience", icon: FOCUS_ICONS.resilience },
+  { label: "Sustainability", icon: FOCUS_ICONS.sustainability },
+  { label: "Water security", icon: FOCUS_ICONS.water },
+];
 
 type Props = { content?: HomeContent["hero"]; latest?: Post };
 
@@ -37,7 +44,8 @@ export default function Hero({ content = FALLBACK_HOME.hero, latest }: Props) {
               <span className="hl-tag">Latest · {latest.date}</span>
               <span className="hl-title">{latest.title}</span>
               <span className="hl-more">
-                Read <span aria-hidden="true">→</span>
+                Read the post
+                <ArrowRightIcon />
               </span>
             </span>
           </a>
@@ -77,8 +85,9 @@ export default function Hero({ content = FALLBACK_HOME.hero, latest }: Props) {
 
         <ul className="hero-focus reveal d3" aria-label="What we work on">
           {HERO_FOCUS.map((f) => (
-            <li key={f} className="hfo-title">
-              {f}
+            <li key={f.label} className="hfo-title">
+              <span className="hfo-ic">{f.icon}</span>
+              {f.label}
             </li>
           ))}
         </ul>

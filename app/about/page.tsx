@@ -106,14 +106,19 @@ export default async function AboutPage() {
         </section>
 
         <section className="ab-band" aria-label="FutureARCH on site">
-          {[
-            "/images/site/man-hivis-completed-housing-street.webp",
-            "/images/site/foundation-groundworks-jcb-workers.webp",
-            "/images/site/tile-hung-gable-scaffold-trees.webp",
-            "/images/site/house-row-timber-door-canopies-roller.webp",
-          ].map((src) => (
-            <img key={src} src={src} alt="" loading="lazy" decoding="async" />
-          ))}
+          <div className="container ab-band-grid">
+            {[
+              { src: "/images/site/man-hivis-completed-housing-street.webp", alt: "FutureARCH team member on a completed housing street", caption: "Completed homes" },
+              { src: "/images/site/foundation-groundworks-jcb-workers.webp", alt: "Groundworks and foundations on a housing site", caption: "Foundations" },
+              { src: "/images/site/tile-hung-gable-scaffold-trees.webp", alt: "A new home under scaffolding", caption: "Under construction" },
+              { src: "/images/site/house-row-timber-door-canopies-roller.webp", alt: "A row of new homes taking shape", caption: "New streets" },
+            ].map((p, i) => (
+              <figure key={p.src} className={`ab-shot reveal d${i}`}>
+                <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+                <figcaption>{p.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         <section className="ab ab-tint" id="mission">

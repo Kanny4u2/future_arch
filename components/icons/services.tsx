@@ -1,42 +1,76 @@
 import { Icon } from "./Icon";
 
+/**
+ * Theme icons: one outline style (24px grid, 1.6 stroke, round caps and joins),
+ * each drawn for what the theme is about. The keys stay the same because
+ * WordPress stores them.
+ */
 export const CATEGORY_ICONS = {
+  /** Climate-Resilient Housing: a home inside a protective shield */
   design: (
     <Icon>
-      <path d="M4 20h16M6 20V9M10 20V9M14 20V9M18 20V9M4 9h16L12 3 4 9z" />
+      <path d="M12 3l7.5 2.8v5.6c0 4.6-3.2 8-7.5 9.6-4.3-1.6-7.5-5-7.5-9.6V5.8z" />
+      <path d="M8.75 12.5 12 9.75l3.25 2.75V16.5h-6.5z" />
+      <path d="M11 16.5v-2.25h2v2.25" />
     </Icon>
   ),
+  /** Urban Planning & Governance: a folded plan */
   engineering: (
     <Icon>
-      <circle cx="12" cy="12" r="3" />
-      <path d="M19.4 13a7.8 7.8 0 000-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 00-1.7-1l-.3-2.6H10.9l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 000 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.8 1.7 1l.3 2.6h4.2l.3-2.6c.6-.2 1.2-.6 1.7-1l2.3 1 2-3.4z" />
+      <path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z" />
+      <path d="M9 4v13.5M15 6.5V20" />
     </Icon>
   ),
+  /** Water-Sensitive Infrastructure: a water drop */
   delivery: (
     <Icon>
-      <rect x="5" y="4" width="14" height="17" rx="2" />
-      <path d="M9 4V3a3 3 0 016 0v1M9 12l1.5 1.5L14 10M9 17h5" />
+      <path d="M12 3.2s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z" />
+      <path d="M9.25 14.75a2.75 2.75 0 0 0 2.75 2.75" />
     </Icon>
   ),
+  /** SDG Localisation: the globe, from global frameworks to local action */
   quality: (
     <Icon>
-      <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
-      <path d="M9 12l2 2 4-4" />
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17" />
+      <path d="M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5z" />
     </Icon>
   ),
+  /** Housing Finance: a home with a coin */
   finance: (
     <Icon>
-      <path d="M3 10h18M5 10V8l7-4 7 4v2M6 10v8M10 10v8M14 10v8M18 10v8M4 20h16" />
+      <path d="M3.5 11 11 4.5l7.5 6.5" />
+      <path d="M5.5 9.5V19h6" />
+      <circle cx="16.75" cy="16.25" r="3.75" />
+      <path d="M16.75 14.75v3" />
     </Icon>
   ),
+  /** kept for WordPress content that still names it */
   ai: (
     <Icon>
       <rect x="7" y="7" width="10" height="10" rx="2" />
-      <path d="M10 10h4v4h-4z M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2" />
+      <path d="M10 10h4v4h-4zM9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2" />
     </Icon>
   ),
 };
 
-/** Metrics bar icons (What We Do). */
+/** The four focus areas named in the hero, in the same style. */
+export const FOCUS_ICONS = {
+  housing: (
+    <Icon>
+      <path d="M3.5 10.5 12 3.5l8.5 7" />
+      <path d="M5.5 9v11h13V9" />
+      <path d="M10 20v-5.5h4V20" />
+    </Icon>
+  ),
+  resilience: CATEGORY_ICONS.design,
+  sustainability: (
+    <Icon>
+      <path d="M5 19c0-7.5 5-13 15-14-.5 9.5-5.5 15-13 14" />
+      <path d="M5 19c2.5-4 5.5-7 9-9" />
+    </Icon>
+  ),
+  water: CATEGORY_ICONS.delivery,
+};
 
 export type CategoryIconName = keyof typeof CATEGORY_ICONS;

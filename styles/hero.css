@@ -158,14 +158,6 @@
   font-weight: var(--fw-semibold);
   color: var(--white);
 }
-.hfo-title::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--brand-soft, var(--brand));
-  flex: none;
-}
 
 /* scroll hint: a quiet arrow that nudges down */
 .scroll-cue {
@@ -364,4 +356,37 @@
   .hero-latest {
     display: none;
   }
+}
+
+/* focus areas: a small line icon in a soft tile replaces the dot */
+.hero-focus .hfo-title {
+  gap: 10px;
+}
+.hfo-ic {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  color: var(--brand-soft);
+  background: rgba(var(--brand-soft-rgb), 0.12);
+  border: 1px solid rgba(var(--brand-soft-rgb), 0.22);
+}
+.hfo-ic svg {
+  width: 18px;
+  height: 18px;
+}
+.hl-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hl-more svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s var(--ease);
+}
+.hero-latest:hover .hl-more svg {
+  transform: translateX(3px);
 }
