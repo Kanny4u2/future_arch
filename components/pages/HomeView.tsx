@@ -13,17 +13,17 @@ import Aiser from "@/components/sections/aiser/Aiser";
 import Closing from "@/components/sections/Closing";
 import Clients from "@/components/sections/clients/Clients";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
-import type { HomeContent, SiteSettings, WorkTheme } from "@/content/defaults";
+import type { HomeContent, Post, SiteSettings, WorkTheme } from "@/content/defaults";
 
-type Props = { home?: HomeContent; themes?: WorkTheme[]; settings?: SiteSettings };
+type Props = { home?: HomeContent; themes?: WorkTheme[]; settings?: SiteSettings; latest?: Post };
 
 /** The homepage, given its editable content (app/page.tsx loads it from WordPress). */
-export default function HomeView({ home, themes, settings }: Props) {
+export default function HomeView({ home, themes, settings, latest }: Props) {
   return (
     <>
       <SiteHeader />
       <main id="main">
-        <Hero content={home?.hero} />
+        <Hero content={home?.hero} latest={latest} />
         <WhoWeAre content={home?.who} />
         <Figures />
         <Presence />

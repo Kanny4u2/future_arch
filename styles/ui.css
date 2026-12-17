@@ -346,3 +346,8 @@ nav {
     font-size: var(--fs-lg);
   }
 }
+
+/* text links: at least a 32px tap target, underline unchanged */
+.txtlink {
+  min-height: 32px;
+}

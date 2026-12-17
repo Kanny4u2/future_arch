@@ -1,4 +1,4 @@
-import { MailIcon } from "@/components/icons/ui";
+import { MailIcon, PhoneIcon } from "@/components/icons/ui";
 import Logo from "@/components/ui/Logo";
 import { SOCIAL_ICONS } from "@/components/icons/social";
 import { cx, reveal } from "@/lib/classnames";
@@ -50,8 +50,8 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
               {CONTACT.email}
             </a>
             {CONTACT.phones.map((p) => (
-              <a key={p.country} className="fl fl-phone" href={telHref(p.number)}>
-                <span className="ph-c">{p.country}</span>
+              <a key={p.country} className="fl ic-line fl-phone" href={telHref(p.number)}>
+                <PhoneIcon />
                 <span className="ph-n">{p.number}</span>
               </a>
             ))}

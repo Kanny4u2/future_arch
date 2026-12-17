@@ -36,5 +36,15 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(var(--dark-rgb), 0.72), rgba(var(--dark-rgb), 0.9));
+  /* extra depth right behind the text so busy parts of the photo never compete with it */
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(var(--dark-rgb), 0.55), transparent 75%),
+    linear-gradient(180deg, rgba(var(--dark-rgb), 0.72), rgba(var(--dark-rgb), 0.9));
+}
+@media (max-width: 600px) {
+  .closing-shade {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 50%, rgba(var(--dark-rgb), 0.7), transparent 80%),
+      linear-gradient(180deg, rgba(var(--dark-rgb), 0.8), rgba(var(--dark-rgb), 0.92));
+  }
 }

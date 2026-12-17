@@ -117,9 +117,6 @@
   color: var(--brand-soft);
 }
 .footer .fl-phone {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
   font-variant-numeric: tabular-nums;
 }
 .footer .fl-phone .ph-c {

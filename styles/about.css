@@ -292,21 +292,29 @@
 
 /* full-bleed photo band between vision and mission */
 .ab-band {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  height: clamp(220px, 28vw, 420px);
+  display: flex;
+  /* a full-bleed strip: no section padding above or below the photos */
+  padding-block: 0;
+  line-height: 0;
+  background: var(--dark);
 }
+/* each photo gets the strip height itself, so the strip is always exactly full */
 .ab-band img {
-  width: 100%;
-  height: 100%;
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 25%;
+  height: clamp(220px, 24vw, 460px);
   object-fit: cover;
 }
 @media (max-width: 700px) {
   .ab-band {
-    grid-template-columns: 1fr 1fr;
-    height: auto;
+    flex-wrap: wrap;
   }
   .ab-band img {
+    flex: 0 0 50%;
+    width: 50%;
+    height: auto;
     aspect-ratio: 1;
   }
 }

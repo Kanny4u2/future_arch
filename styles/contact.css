@@ -464,3 +464,9 @@
   font-size: var(--fs-2xs);
   color: var(--text-2);
 }
+
+/* comfortable tap targets for the email and phone links */
+.contact-info dd a {
+  display: inline-block;
+  padding-block: 6px;
+}
