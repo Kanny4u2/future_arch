@@ -34,7 +34,7 @@ export default async function AboutPage() {
       <SiteHeader current="/about" />
       <main id="main">
         <section className="work-hero has-photo on-dark">
-          <img className="hero-bg" src="/images/site/foundation-groundworks-panorama.webp" alt="" decoding="async" />
+          <img className="hero-bg" src="/images/site/detached-house-rear-excavator-muddy-plot.webp" alt="" decoding="async" />
           <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading

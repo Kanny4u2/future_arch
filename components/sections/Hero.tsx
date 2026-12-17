@@ -1,8 +1,7 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import WithArrow from "@/components/ui/WithArrow";
-import { ArrowRightIcon } from "@/components/icons/ui";
 import { FOCUS_ICONS } from "@/components/icons/services";
-import { FALLBACK_HOME, type HomeContent, type Post } from "@/content/defaults";
+import { FALLBACK_HOME, type HomeContent } from "@/content/defaults";
 
 /** Keeps the last word of the headline on one line with the green part, as the design expects. */
 function splitLast(title: string) {
@@ -19,9 +18,9 @@ const HERO_FOCUS = [
   { label: "Water security", icon: FOCUS_ICONS.water },
 ];
 
-type Props = { content?: HomeContent["hero"]; latest?: Post };
+type Props = { content?: HomeContent["hero"] };
 
-export default function Hero({ content = FALLBACK_HOME.hero, latest }: Props) {
+export default function Hero({ content = FALLBACK_HOME.hero }: Props) {
   const { lead, last } = splitLast(content.title);
   return (
     <section className="hero">
@@ -37,19 +36,6 @@ export default function Hero({ content = FALLBACK_HOME.hero, latest }: Props) {
             fetchPriority="high"
           />
         </picture>
-        {latest && (
-          <a className="hero-latest" href={`/blog/${latest.slug}`}>
-            {latest.image && <img src={latest.image.src} alt="" width="96" height="96" loading="lazy" decoding="async" />}
-            <span className="hl-text">
-              <span className="hl-tag">Latest · {latest.date}</span>
-              <span className="hl-title">{latest.title}</span>
-              <span className="hl-more">
-                Read the post
-                <ArrowRightIcon />
-              </span>
-            </span>
-          </a>
-        )}
         <p className="hero-caption">
           <span className="hero-caption-dot" aria-hidden="true" />
           Antalya, Türkiye · COP31, November 2026
