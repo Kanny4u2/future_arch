@@ -2,6 +2,8 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import WithArrow from "@/components/ui/WithArrow";
 import { FOCUS_ICONS } from "@/components/icons/services";
 import { FALLBACK_HOME, type HomeContent } from "@/content/defaults";
+import HeroSlides from "@/components/sections/HeroSlides";
+import { CHARITY } from "@/content/site";
 
 /** Keeps the last word of the headline on one line with the green part, as the design expects. */
 function splitLast(title: string) {
@@ -18,6 +20,12 @@ const HERO_FOCUS = [
   { label: "Water security", icon: FOCUS_ICONS.water },
 ];
 
+/** The Antalya tower first, then climate-impact photos, cross-fading in the hero panel. */
+const HERO_SLIDES = [
+  { src: "/images/hero-tower.webp", caption: "Antalya, Türkiye · COP31, November 2026" },
+  ...["reservoir-drought", "flood-rescue", "thames-flood", "coastal-erosion"].map((n) => ({ src: `/images/donate/${n}.webp` })),
+];
+
 type Props = { content?: HomeContent["hero"] };
 
 export default function Hero({ content = FALLBACK_HOME.hero }: Props) {
@@ -25,21 +33,7 @@ export default function Hero({ content = FALLBACK_HOME.hero }: Props) {
   return (
     <section className="hero">
       <div className="hero-media">
-        <picture>
-          <source type="image/webp" srcSet="/images/hero-tower-m.webp 800w, /images/hero-tower.webp 1200w" sizes="(max-width: 767px) 100vw, 62vw" />
-          <img
-            decoding="async"
-            src="/images/hero-tower.jpg"
-            alt="The Expo tower in Antalya, venue of the COP31 climate conference"
-            width="1200"
-            height="1600"
-            fetchPriority="high"
-          />
-        </picture>
-        <p className="hero-caption">
-          <span className="hero-caption-dot" aria-hidden="true" />
-          Antalya, Türkiye · COP31, November 2026
-        </p>
+        <HeroSlides slides={HERO_SLIDES} captionClass="hero-caption" />
       </div>
 
       <div className="hero-grid">
@@ -48,6 +42,7 @@ export default function Hero({ content = FALLBACK_HOME.hero }: Props) {
             as="h1"
             size="display"
             tone="dark"
+            eyebrow={CHARITY.label}
             title={
               <>
                 {lead && <span className="nowrap">{lead}</span>}{" "}

@@ -4,7 +4,7 @@ import { SOCIAL_ICONS } from "@/components/icons/social";
 import { cx, reveal } from "@/lib/classnames";
 import { telHref } from "@/lib/maps";
 import type { Link } from "@/content/types";
-import { MAIN_NAV } from "@/content/site";
+import { CHARITY, MAIN_NAV } from "@/content/site";
 import { FALLBACK_SITE, type SiteSettings } from "@/content/defaults";
 
 const COLUMNS: { title: string; links: Link[] }[] = [{ title: "Menu", links: MAIN_NAV }];
@@ -21,6 +21,11 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
               <Logo className="logo-lg" />
             </a>
             <p className="foot-about">{settings.footerAbout}</p>
+            <p className="foot-charity">
+              {CHARITY.statement}
+              {CHARITY.number && ` Registered charity no. ${CHARITY.number}.`}{" "}
+              <a href="/donate">Donate</a>
+            </p>
             {SOCIAL_LINKS.length > 0 && (
               <div className="socials">
                 {SOCIAL_LINKS.map((s) => (

@@ -461,6 +461,16 @@ nav {
 .fab-whatsapp:hover {
   background: #1ebe5b;
 }
+/* Donate: a heart, stacked above WhatsApp */
+.fab-donate {
+  right: 20px;
+  bottom: calc(20px + 52px + 12px + env(safe-area-inset-bottom, 0px));
+  color: var(--white);
+  background: var(--brand);
+}
+.fab-donate:hover {
+  background: var(--brand-hover);
+}
 .fab-top {
   left: 20px;
   color: var(--white);
@@ -487,6 +497,10 @@ nav {
   }
   .fab-whatsapp {
     right: 14px;
+  }
+  .fab-donate {
+    right: 14px;
+    bottom: calc(16px + 48px + 10px + env(safe-area-inset-bottom, 0px));
   }
   .fab-top {
     left: 14px;

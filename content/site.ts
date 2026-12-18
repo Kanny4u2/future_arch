@@ -13,10 +13,23 @@ export const MAIN_NAV: Link[] = [
   { label: "Events", href: "/events" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
+  { label: "Donate", href: "/donate" },
 ];
 
 /** Every menu link. */
 export const MAIN_NAV_LINKS: Link[] = MAIN_NAV;
+
+/**
+ * Charity status. Set NEXT_PUBLIC_CHARITY_NUMBER to show the registration number site-wide, and
+ * NEXT_PUBLIC_DONATE_URL to send the Donate button to a real payment page (JustGiving, Stripe, GoCardless…).
+ * Until then, gifts are arranged by email.
+ */
+export const CHARITY = {
+  label: "A charity for resilient homes",
+  statement: "FutureARCH is a charity building safe, climate-resilient homes.",
+  number: process.env.NEXT_PUBLIC_CHARITY_NUMBER ?? "",
+  donateUrl: process.env.NEXT_PUBLIC_DONATE_URL ?? "",
+};
 
 export const GET_INVOLVED = "/contact#get-involved";
 

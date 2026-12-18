@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { CONTACT } from "@/content/site";
 
 /** WhatsApp number in international form, digits only: "+44 74403 26461" -> "447440326461" */
 const WHATSAPP = CONTACT.phones[0]?.number.replace(/\D/g, "") ?? "";
 
 /**
- * Two floating buttons on every page:
- * WhatsApp on the right (always there), back to top on the left (after scrolling).
+ * Floating buttons on every page:
+ * Donate above WhatsApp on the right (hidden on the donate page itself), back to top on the left (after scrolling).
  */
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
+  const onDonatePage = usePathname() === "/donate";
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 600);
@@ -38,6 +40,14 @@ export default function FloatingActions() {
           <path d="M12 19V5M6 11l6-6 6 6" />
         </svg>
       </button>
+
+      {!onDonatePage && (
+        <a className="fab fab-donate" href="/donate" aria-label="Donate to FutureARCH, a charity" title="Donate">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21s-7.5-4.6-9.7-9.3C.8 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z" />
+          </svg>
+        </a>
+      )}
 
       {WHATSAPP && (
         <a
