@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Closing from "@/components/sections/Closing";
+import Publication from "@/components/sections/Publication";
 import SectionHeading from "@/components/ui/SectionHeading";
 import WithArrow from "@/components/ui/WithArrow";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
@@ -9,8 +10,8 @@ import { cx, reveal } from "@/lib/classnames";
 import { getHome, getPosts, getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
-  title: "Blog — FutureARCH",
-  description: "News, reflections and research notes from FutureARCH.",
+  title: "Blog | FutureARCH",
+  description: "News from FutureARCH.",
 };
 
 export default async function BlogPage() {
@@ -20,7 +21,7 @@ export default async function BlogPage() {
       <SiteHeader current="/blog" />
       <main id="main">
         <section className="work-hero has-photo on-dark">
-          <img className="hero-bg" src="/images/site/house-row-timber-door-canopies-roller.webp" alt="" decoding="async" />
+          <img className="hero-bg hero-bg-faces" src="/images/theme/cop31-expo-tower.webp" alt="" decoding="async" />
           <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
@@ -29,11 +30,10 @@ export default async function BlogPage() {
               tone="dark"
               title={
                 <>
-                  {"News and "}
-                  <span className="accent">insights</span>
+                  Our <span className="accent">blog</span>
                 </>
               }
-              description="Reflections, research notes and updates from FutureARCH."
+              description="What we have been doing and what we have learned."
             />
           </div>
         </section>
@@ -54,7 +54,7 @@ export default async function BlogPage() {
                       )}
                       <div className="blog-body">
                         <time className="blog-date" dateTime={p.iso}>
-                          {p.date}
+                          {`Posted ${p.date}`}
                         </time>
                         <h2 className="heading-card">{p.title}</h2>
                         {p.excerpt && <p className="text-body">{p.excerpt}</p>}
@@ -69,6 +69,7 @@ export default async function BlogPage() {
             )}
           </div>
         </section>
+        <Publication />
         <Closing content={home.closing} />
       </main>
       <SiteFooter settings={settings} />

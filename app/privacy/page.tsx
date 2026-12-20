@@ -6,7 +6,7 @@ import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { getPrivacy, getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
-  title: "Privacy Notice — FutureARCH",
+  title: "Privacy Notice | FutureARCH",
   description: "How FutureARCH handles the information you send us.",
 };
 

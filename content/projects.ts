@@ -2,10 +2,10 @@ import type { Link } from "./types";
 
 /** Category chips: link to the matching theme on the work page, or to the events page. */
 export const PROJECT_FILTERS: Link[] = [
-  { label: "All themes", href: "/work" },
-  { label: "Housing", href: "/work#housing" },
-  { label: "Climate", href: "/work#water" },
-  { label: "Cities", href: "/work#planning" },
+  { label: "All topics", href: "/work" },
+  { label: "Homes", href: "/work#housing" },
+  { label: "Water", href: "/work#water" },
+  { label: "Towns", href: "/work#planning" },
   { label: "Events", href: "/events" },
 ];
 
@@ -23,21 +23,21 @@ type Image = { src: string; alt: string; width: number; height: number };
 
 export const FEATURED_PROJECT = {
   slug: "affordable-housing",
-  name: "Affordable Housing",
-  category: "Housing",
+  name: "Affordable homes",
+  category: "Homes",
   dataCat: "housing",
-  location: "Finance, policy and delivery",
+  location: "Advice on money, rules and planning",
   image: {
-    src: "/images/site/scaffolded-brick-houses-yellow-barriers.webp",
-    alt: "Affordable brick homes under construction",
-    width: 1600,
-    height: 1200,
+    src: "/images/site/man-hivis-completed-housing-street.webp",
+    alt: "A completed street of new brick homes",
+    width: 1200,
+    height: 1600,
   } satisfies Image,
   stats: [
-    { value: "SDG 1", label: "Poverty Reduction" },
-    { value: "SDG 11", label: "Sustainable Cities" },
-    { value: "SDG 6", label: "Water" },
-    { value: "SDG 13", label: "Climate Action" },
+    { value: "Less poverty", label: "UN goal 1" },
+    { value: "Better cities", label: "UN goal 11" },
+    { value: "Clean water", label: "UN goal 6" },
+    { value: "Climate", label: "UN goal 13" },
   ] satisfies { value: string; label: string }[],
 };
 
@@ -54,34 +54,34 @@ export type ProjectCard = {
 export const PROJECT_CARDS: ProjectCard[] = [
   {
     slug: "climate-adaptation",
-    name: "Climate Adaptation",
-    category: "Climate",
+    name: "Floods, heat and drought",
+    category: "Water",
     dataCat: "climate",
-    location: "Design, infrastructure and preparedness",
-    image: { src: "/images/site/red-steel-frame-cherry-pickers.webp", alt: "Steel frame of a new building on site", width: 1200, height: 1600 },
+    location: "How homes and towns can get ready",
+    image: { src: "/images/donate/coastal-erosion.webp", alt: "Homes close to the edge of an eroding coastal cliff", width: 1200, height: 1600 },
   },
   {
     slug: "sustainable-development",
-    name: "Sustainable Development",
-    category: "Cities",
+    name: "UN goals",
+    category: "Training",
     dataCat: "cities",
-    location: "SDG 1, 6, 11 and 13",
-    image: { src: "/images/site/tile-hung-gable-scaffold-trees.webp", alt: "New homes going up among mature trees", width: 1200, height: 1600 },
+    location: "Poverty, water, cities and climate",
+    image: { src: "/images/theme/cop31-expo-tower.webp", alt: "The Expo tower in Antalya, venue of COP31", width: 1200, height: 1600 },
   },
   {
     slug: "global-dialogues",
-    name: "Global dialogues",
+    name: "Talks and events",
     category: "Events",
     dataCat: "events",
-    location: "Evidence-led conversations",
+    location: "Online and in person",
     image: { src: "/images/gallery/wuf13-partners.webp", alt: "FutureARCH partners at the World Urban Forum", width: 1600, height: 1200 },
   },
   {
     slug: "technical-visits",
-    name: "Technical visits",
+    name: "Site visits",
     category: "Events",
     dataCat: "events",
-    location: "Lessons governments can adopt",
+    location: "Seeing how homes are really built",
     image: {
       src: "/images/site/site-access-road-telehandler-roof-truss.webp",
       alt: "Roof trusses arriving on a live housing site",

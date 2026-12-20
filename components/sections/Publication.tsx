@@ -23,8 +23,8 @@ export default function Publication() {
             COP28–COP30 and the Implementation Challenge: Finance, Power and National Pathways for Climate Action
           </p>
           <p className="text-lead reveal d2">
-            Why climate pledges from COP28 to COP30 stall before they reach the ground, and what finance and national
-            pathways can change.
+            Countries make big climate promises at UN summits. This book looks at why so many get stuck, and how money
+            and national plans could help.
           </p>
 
           <dl className="pub-authors reveal d2">
@@ -39,7 +39,7 @@ export default function Publication() {
           </dl>
 
           <p className="text-small pub-note reveal d3">
-            Disclosure: Dr Ayesha Batool is FutureARCH&apos;s Senior Sustainability Consultant and Certifications Lead.
+            Please note: Dr Ayesha Batool, who co-wrote this book, is FutureARCH&apos;s Senior Sustainability Consultant and Certifications Lead.
           </p>
         </div>
       </div>

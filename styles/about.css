@@ -439,3 +439,7 @@
     width: 140px;
   }
 }
+
+.work-finance .ab-more summary {
+  color: var(--brand-soft);
+}

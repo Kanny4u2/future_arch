@@ -9,21 +9,15 @@ export default function Aiser() {
       <div className="container aiser-grid">
         <div className="aiser-intro">
           <SectionHeading
-            title={
-              <>
-                Our work
-                <br />
-                <span className="accent">in practice.</span>
-              </>
-            }
-            description="Every event is recorded the same way: purpose, participants, issues, outcomes and next steps."
+            title="All our events"
+            description="What we have done so far, and what we hope to do next."
           />
           <div className="aiser-actions reveal d3">
-            <a href="/events" className="btn btn-primary">
-              <WithArrow>Read the record</WithArrow>
+            <a href="/blog" className="btn btn-primary">
+              <WithArrow>Read about them</WithArrow>
             </a>{" "}
-            <a href="/events" className="btn btn-outline">
-              <WithArrow>See events</WithArrow>
+            <a href="/contact" className="btn btn-outline">
+              <WithArrow>Ask us about an event</WithArrow>
             </a>
           </div>
         </div>

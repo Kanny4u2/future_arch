@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Closing from "@/components/sections/Closing";
+import FeaturedProjects from "@/components/sections/featured-projects/FeaturedProjects";
+import HowWeWork from "@/components/sections/how-we-work/HowWeWork";
+import Gallery from "@/components/sections/gallery/Gallery";
+import MobileStory from "@/components/sections/MobileStory";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { CATEGORY_ICONS } from "@/components/icons/services";
@@ -9,8 +13,8 @@ import { cx, reveal } from "@/lib/classnames";
 import { getHome, getSiteSettings, getThemes } from "@/lib/wp";
 
 export const metadata: Metadata = {
-  title: "Our Work — FutureARCH",
-  description: "Five themes where FutureARCH connects research, policy and practice.",
+  title: "Our Work | FutureARCH",
+  description: "The five things FutureARCH studies and gives advice on.",
 };
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
@@ -22,7 +26,7 @@ export default async function WorkPage() {
       <SiteHeader current="/work" />
       <main id="main">
         <section className="work-hero has-photo on-dark">
-          <img className="hero-bg" src="/images/site/red-steel-frame-wide-view.webp" alt="" decoding="async" />
+          <img className="hero-bg" src="/images/gallery/working-session.webp" alt="" decoding="async" />
           <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
@@ -35,10 +39,12 @@ export default async function WorkPage() {
                   <span className="accent">work</span>
                 </>
               }
-              description="Five themes where research, policy and practice meet, from climate-resilient housing to the finance that makes it affordable."
+              description="We study five things and give advice on them. We do not build homes."
             />
           </div>
         </section>
+
+        <MobileStory />
 
         <section className="work">
           <div className="container work-grid">
@@ -52,11 +58,18 @@ export default async function WorkPage() {
                     <span className="work-num">{pad(i)}</span>
                     <span className="cat-ic">{CATEGORY_ICONS[t.icon]}</span>
                     <h2 className="heading-card">{t.title}</h2>
-                    <ul className="work-list">
+                    {t.text && <p className="text-body">{t.text}</p>}
+                    <details className="ab-more">
+                      <summary>
+                        <span className="ab-open">See the details</span>
+                        <span className="ab-close">Show less</span>
+                      </summary>
+                      <ul className="work-list">
                       {t.focusAreas.map((s) => (
                         <li key={s}>{s}</li>
                       ))}
                     </ul>
+                    </details>
                   </div>
                 </article>
               ) : (
@@ -71,17 +84,29 @@ export default async function WorkPage() {
                     {!t.image && <span className="work-num">{pad(i)}</span>}
                     <span className="cat-ic">{CATEGORY_ICONS[t.icon]}</span>
                     <h2 className="heading-card">{t.title}</h2>
-                    <ul className="work-list">
+                    {t.text && <p className="text-body">{t.text}</p>}
+                    <details className="ab-more">
+                      <summary>
+                        <span className="ab-open">See the details</span>
+                        <span className="ab-close">Show less</span>
+                      </summary>
+                      <ul className="work-list">
                       {t.focusAreas.map((s) => (
                         <li key={s}>{s}</li>
                       ))}
                     </ul>
+                    </details>
                   </div>
                 </article>
               ),
             )}
           </div>
         </section>
+
+        <HowWeWork />
+        <FeaturedProjects />
+        <Gallery />
+
         <Closing content={home.closing} />
       </main>
       <SiteFooter settings={settings} />

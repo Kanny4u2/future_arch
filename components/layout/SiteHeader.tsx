@@ -6,7 +6,7 @@ import WithArrow from "@/components/ui/WithArrow";
 import { spaced } from "@/components/ui/spaced";
 import { useScrolled } from "@/hooks/useScrolled";
 import { cx } from "@/lib/classnames";
-import { MAIN_NAV, GET_INVOLVED } from "@/content/site";
+import { MAIN_NAV } from "@/content/site";
 
 /** Fixed top bar: logo, main menu (burger on small screens), and CTA. */
 export default function SiteHeader({ current = "/" }: { current?: string }) {
@@ -39,8 +39,8 @@ export default function SiteHeader({ current = "/" }: { current?: string }) {
           )}
         </nav>
         <div className="nav-right">
-          <a className="btn btn-primary btn-sm nav-cta-btn" href={GET_INVOLVED}>
-            <WithArrow>Get involved</WithArrow>
+          <a className="btn btn-primary btn-sm nav-cta-btn" href="/donate">
+            <WithArrow>Donate</WithArrow>
           </a>
           <button
             className={cx("burger", menuOpen && "open")}

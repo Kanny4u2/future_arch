@@ -10,7 +10,7 @@ export default function AiserDashboard() {
     <div className="dash reveal from-right d1">
       <dl className="dash-stats">
         <div>
-          <dt>Completed events</dt>
+          <dt>Events done</dt>
           <dd>
             <CountUp className="kpi-num" to={count("Completed")} />
           </dd>
@@ -22,7 +22,7 @@ export default function AiserDashboard() {
           </dd>
         </div>
         <div>
-          <dt>Next conference</dt>
+          <dt>Proposed dates</dt>
           <dd>2–3 April 2027</dd>
         </div>
       </dl>

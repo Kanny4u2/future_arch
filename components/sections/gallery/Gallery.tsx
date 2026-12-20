@@ -60,10 +60,10 @@ export default function Gallery() {
           tone="dark"
           title={
             <>
-              Our work, <span className="accent">in pictures.</span>
+              Photos <span className="accent">and posters</span>
             </>
           }
-          description="From live building sites to global forums: the homes and people behind the work."
+          description="Events we went to and building sites we visited."
         />
         <div className="gal-filters reveal d2" role="group" aria-label="Filter gallery">
           {GALLERY_FILTERS.map((f) => (

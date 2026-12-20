@@ -4,13 +4,15 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Closing from "@/components/sections/Closing";
+import Countries from "@/components/sections/presence/Countries";
+import Clients from "@/components/sections/clients/Clients";
 import WithArrow from "@/components/ui/WithArrow";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { getAbout, getEvents, getHome, getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
-  title: "About Us — FutureARCH",
-  description: "Dr Asad Jalal Sindhu, Founder and Chair of FutureARCH.",
+  title: "About Us | FutureARCH",
+  description: "Who we are, what we want, and who runs FutureARCH.",
 };
 
 function More({ children }: { children: ReactNode }) {
@@ -34,7 +36,7 @@ export default async function AboutPage() {
       <SiteHeader current="/about" />
       <main id="main">
         <section className="work-hero has-photo on-dark">
-          <img className="hero-bg" src="/images/site/detached-house-rear-excavator-muddy-plot.webp" alt="" decoding="async" />
+          <img className="hero-bg hero-bg-faces" src="/images/gallery/wuf13-partners.webp" alt="" decoding="async" />
           <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
@@ -59,8 +61,8 @@ export default async function AboutPage() {
                 align="center"
                 title={
                   <>
-                    {"Our "}
-                    <span className="accent">vision</span>
+                    {"What we "}
+                    <span className="accent">want</span>
                   </>
                 }
                 description={VISION.lead}
@@ -72,13 +74,15 @@ export default async function AboutPage() {
                   <span className="ab-num">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="heading-card">{v.title}</h3>
                   <p className="text-body">{v.paras[0]}</p>
-                  <More>
-                    {v.paras.slice(1).map((t) => (
-                      <p key={t} className="text-body">
-                        {t}
-                      </p>
-                    ))}
-                  </More>
+                  {v.paras.length > 1 && (
+                    <More>
+                      {v.paras.slice(1).map((t) => (
+                        <p key={t} className="text-body">
+                          {t}
+                        </p>
+                      ))}
+                    </More>
+                  )}
                 </article>
               ))}
             </div>
@@ -92,8 +96,8 @@ export default async function AboutPage() {
             </figure>
             <div className="ab-founder-text">
               <h2 id="founder-title" className="heading-section reveal">
-                {"About the "}
-                <span className="accent">founder</span>
+                {"Who runs "}
+                <span className="accent">FutureARCH</span>
               </h2>
               <p className="ab-founder-name reveal d1">
                 <strong>{intro.name}</strong>
@@ -105,13 +109,13 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        <section className="ab-band" aria-label="FutureARCH on site">
+        <section className="ab-band" aria-label="FutureARCH at events">
           <div className="container ab-band-grid">
             {[
-              { src: "/images/site/man-hivis-completed-housing-street.webp", alt: "FutureARCH team member on a completed housing street", caption: "Completed homes" },
-              { src: "/images/site/foundation-groundworks-jcb-workers.webp", alt: "Groundworks and foundations on a housing site", caption: "Foundations" },
-              { src: "/images/site/tile-hung-gable-scaffold-trees.webp", alt: "A new home under scaffolding", caption: "Under construction" },
-              { src: "/images/site/house-row-timber-door-canopies-roller.webp", alt: "A row of new homes taking shape", caption: "New streets" },
+              { src: "/images/gallery/working-session.webp", alt: "People in a working session around a meeting table", caption: "Working session" },
+              { src: "/images/gallery/wuf13-delegation.webp", alt: "FutureARCH delegation at the World Urban Forum", caption: "World Urban Forum, Baku" },
+              { src: "/images/theme/cop31-venue-hall.webp", alt: "Inside the COP31 venue", caption: "Inside COP31" },
+              { src: "/images/theme/cop31-expo-tower.webp", alt: "The Expo tower at the COP31 venue in Antalya", caption: "COP31, Antalya" },
             ].map((p, i) => (
               <figure key={p.src} className={`ab-shot reveal d${i}`}>
                 <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
@@ -128,23 +132,26 @@ export default async function AboutPage() {
                 align="center"
                 title={
                   <>
-                    {"Our "}
-                    <span className="accent">mission</span>
+                    {"How we "}
+                    <span className="accent">help</span>
                   </>
                 }
               />
             </div>
             <ol className="ab-cards">
               {MISSION.map((m, i) => {
-                const [first, ...rest] = m.text.split(/(?<=\.)\s+/);
+                // short texts show in full; long ones from WordPress fold after the first sentence
+                const [first, ...rest] = m.text.length > 160 ? m.text.split(/(?<=\.)\s+/) : [m.text];
                 return (
                   <li key={m.title} className="ab-card reveal">
                     <span className="ab-num">{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="heading-card">{m.title}</h3>
                     <p className="text-body">{first}</p>
-                    <More>
-                      <p className="text-body">{rest.join(" ")}</p>
-                    </More>
+                    {rest.length > 0 && (
+                      <More>
+                        <p className="text-body">{rest.join(" ")}</p>
+                      </More>
+                    )}
                   </li>
                 );
               })}
@@ -152,14 +159,14 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        <section className="ab" id="founder">
+        <section className="ab" id="founder-details">
           <div className="container ab-stack">
             <div className="ab-label">
               <SectionHeading
                 title={
                   <>
-                    {"Founder & "}
-                    <span className="accent">Chair</span>
+                    {"More about "}
+                    <span className="accent">Dr Sindhu</span>
                   </>
                 }
                 kicker={founder.credentials}
@@ -178,19 +185,19 @@ export default async function AboutPage() {
                 </dd>
               </div>
               <div className="ab-card reveal">
-                <dt className="heading-card">Professional experience</dt>
+                <dt className="heading-card">Work experience</dt>
                 <dd>
                   <p className="text-small">{founder.experience}</p>
                 </dd>
               </div>
               <div className="ab-card reveal">
-                <dt className="heading-card">Policy contributions</dt>
+                <dt className="heading-card">Public speaking</dt>
                 <dd>
                   <p className="text-small">{founder.policy}</p>
                 </dd>
               </div>
               <div className="ab-card reveal">
-                <dt className="heading-card">Research and publications</dt>
+                <dt className="heading-card">Writing</dt>
                 <dd>
                   <p className="text-body">{RESEARCH.intro}</p>
                   {RESEARCH.publications.map((p) => (
@@ -202,27 +209,27 @@ export default async function AboutPage() {
                 </dd>
               </div>
               <div className="ab-card ab-wide reveal">
-                <dt className="heading-card">International engagements</dt>
+                <dt className="heading-card">Events we have been part of</dt>
                 <dd>
                   <ul className="ab-events">
                     {events.map((e) => (
                       <li key={e.title}>
-                        <span className="ab-date">{`${e.date} (${e.format.toLowerCase()})`}</span>
+                        <span className="ab-date">{`${e.date} (${e.format === "Online" ? "online" : e.format})`}</span>
                         <strong>{e.title}</strong>
                         <span className="text-body">
-                          {[e.role && `${e.role}:`, e.text, e.host].filter(Boolean).join(" ")}
+                          {e.text}
                         </span>
                       </li>
                     ))}
                   </ul>
                   {founder.engagementsNote && <p className="text-small">{founder.engagementsNote}</p>}
                   <a href="/events" className="txtlink">
-                    <WithArrow>See event records</WithArrow>
+                    <WithArrow>See all events</WithArrow>
                   </a>
                 </dd>
               </div>
               <div className="ab-card reveal">
-                <dt className="heading-card">Leadership and advisory network</dt>
+                <dt className="heading-card">Our team</dt>
                 <dd>
                   <p className="text-small">{founder.network}</p>
                 </dd>
@@ -232,13 +239,16 @@ export default async function AboutPage() {
                 <dd>
                   <p className="text-body">{founder.contactText}</p>
                   <a href="/contact" className="txtlink">
-                    <WithArrow>Contact FutureARCH</WithArrow>
+                    <WithArrow>Get a free consultation</WithArrow>
                   </a>
                 </dd>
               </div>
             </dl>
           </div>
         </section>
+
+        <Countries />
+        <Clients />
 
         <Closing content={home.closing} />
       </main>

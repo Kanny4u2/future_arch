@@ -7,8 +7,8 @@ import { telHref } from "@/lib/maps";
 import { getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
-  title: "Contact — FutureARCH",
-  description: "Questions, collaborations or membership. Send FutureARCH a note.",
+  title: "Free consultation | FutureARCH",
+  description: "Get a free consultation with FutureARCH. Email, call or send a message.",
 };
 
 export default async function ContactPage() {
@@ -24,8 +24,8 @@ export default async function ContactPage() {
           <div className="container">
             <div className="contact-panel reveal">
               <aside className="contact-info">
-                <h1>Get in touch</h1>
-                <p>Questions, collaborations or membership. Send a note and we’ll reply as soon as we can.</p>
+                <h1>Free consultation</h1>
+                <p>Tell us what you need help with. It is free. We’ll reply as soon as we can.</p>
                 <dl>
                   <div>
                     <dt>Email</dt>

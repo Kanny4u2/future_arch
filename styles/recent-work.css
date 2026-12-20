@@ -1,0 +1,18 @@
+/* phones: less empty space between the short homepage sections */
+@media (max-width: 767px) {
+  .who,
+  .wwd {
+    padding-block: 56px;
+  }
+}
+/* page-top photos with people in them: keep the faces in frame */
+.work-hero .hero-bg.hero-bg-faces {
+  object-position: center 30%;
+}
+.event-day.is-range {
+  font-size: var(--fs-lg);
+  white-space: nowrap;
+}
+.event-photo img {
+  object-position: top;
+}

@@ -7,29 +7,15 @@ export default function WhatWeDo({ themes = FALLBACK_THEMES }: { themes?: WorkTh
   return (
     <section className="wwd" id="services">
       <div className="container">
-        <div className="wwd-top">
-          <div className="wwd-intro">
-            <SectionHeading
-              align="center"
-              title={
-                <>
-                  Six themes, <span className="accent">one urban agenda.</span>
-                </>
-              }
-              description="No single organisation can solve the housing and climate crises alone."
-            />
-          </div>
-        </div>
+        <SectionHeading title="What we do" description="Our advice covers five things that make homes and towns safer." />
         <div className="wwd-cards">
-          {themes.map((t, i) => (
-            <CategoryCard key={t.title} theme={t} delay={i} />
+          {themes.map((t) => (
+            <CategoryCard key={t.title} theme={t} />
           ))}
         </div>
-        <div className="wwd-cta-wrap">
-          <a href="/work" className="txtlink reveal">
-            <WithArrow>See what we do</WithArrow>
-          </a>
-        </div>
+        <a href="/work" className="txtlink">
+          <WithArrow>See our work in full</WithArrow>
+        </a>
       </div>
     </section>
   );

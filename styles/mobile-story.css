@@ -18,7 +18,6 @@
   }
   .mstory-title .accent {
     display: block;
-    color: var(--brand);
   }
   .mstory-hint {
     display: inline-flex;
@@ -236,9 +235,6 @@
   }
   html.story-focus .mstory.is-guided .mstory-title {
     color: rgba(var(--white-rgb), 0.82);
-  }
-  html.story-focus .mstory.is-guided .mstory-title .accent {
-    color: rgba(var(--brand-soft-rgb), 0.85);
   }
   html.story-focus .mstory.is-guided .mstory-hint {
     color: rgba(var(--white-rgb), 0.55);

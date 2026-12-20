@@ -1,33 +1,40 @@
 import { cx } from "@/lib/classnames";
 
 /**
- * FutureARCH logo, redrawn from the original artwork so every element reads at
- * small sizes: the asymmetric house outline, the leaf rising inside it, and the
- * growing community (homes along a rising ground line). Each part has its own space.
- * The wordmark is live text: "Future" in white, "ARCH" in green, set in Anton,
- * close to the original's tall condensed lettering.
+ * The FutureARCH symbol: a home standing safe between the two climate forces it is built for,
+ * sun (heat) above and water (flood) below. Three bold shapes, so it still reads at 16px.
+ * `house` is white on dark backgrounds; pass a dark colour for light backgrounds.
+ * public/favicon.svg draws the same paths.
+ */
+export function LogoMark({ className, house = "#fff" }: { className?: string; house?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      {/* sun: five rays fanning out above the roof */}
+      <g stroke="var(--logo-sun, #ef6a3a)" strokeWidth="7" strokeLinecap="round">
+        <path d="M50 4 V13" />
+        <path d="M27.5 11 L32.5 18.5" />
+        <path d="M72.5 11 L67.5 18.5" />
+        <path d="M12 25.5 L20 30" />
+        <path d="M88 25.5 L80 30" />
+      </g>
+      {/* the home: a strong, open outline */}
+      <path d="M21 76 V48 L50 24 L79 48 V76" fill="none" stroke={house} strokeWidth="11" strokeLinejoin="miter" />
+      {/* the water it rides out */}
+      <path
+        d="M4 90 C18 74 38 70 56 78 C68 83 82 82 96 72 C90 88 74 96 58 93 C40 89 22 86 4 90 Z"
+        fill="var(--logo-green, #3db454)"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Symbol + wordmark. The wordmark is live text: "Future" in white, "ARCH" in green, set in Anton.
  */
 export default function Logo({ className }: { className?: string }) {
   return (
     <span className={cx("logo-lockup", className)}>
-      <svg className="logo-mark" viewBox="0 0 290 432" aria-hidden="true" focusable="false">
-        {/* house outline: peak off-centre to the right, as in the original */}
-        <path d="M16 422 V150 L205 16 L274 84 V422 Z" fill="none" stroke="#fff" strokeWidth="13" strokeLinejoin="round" />
-        {/* the leaf, growing up from where the ground line starts */}
-        <path
-          d="M50 390 C26 300 56 176 212 80 C224 176 186 226 104 256 C84 296 66 340 50 390 Z"
-          fill="var(--logo-green)"
-        />
-        <path d="M52 382 C70 300 116 196 198 108" fill="none" stroke="#0f1a14" strokeWidth="8" strokeLinecap="round" />
-        {/* rising ground line with the community on it */}
-        <path d="M44 404 L258 254" stroke="#fff" strokeWidth="13" strokeLinecap="round" />
-        <path d="M146 322 V292 L170 268 L194 292 V322 Z" fill="#fff" />
-        <path d="M140 294 L170 263 L200 294" fill="none" stroke="#e0533a" strokeWidth="11" strokeLinejoin="round" strokeLinecap="round" />
-        <rect x="163" y="304" width="14" height="18" fill="#0f1a14" />
-        <path d="M206 280 V254 L227 233 L248 254 V280 Z" fill="#fff" />
-        <path d="M201 256 L227 229 L253 256" fill="none" stroke="#e0533a" strokeWidth="10" strokeLinejoin="round" strokeLinecap="round" />
-        <rect x="221" y="264" width="12" height="16" fill="#0f1a14" />
-      </svg>
+      <LogoMark className="logo-mark" />
       <span className="logo-word">
         Future<span className="logo-arch">ARCH</span>
       </span>

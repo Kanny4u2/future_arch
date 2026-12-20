@@ -1,41 +1,44 @@
 import SectionHeading from "@/components/ui/SectionHeading";
+import WithArrow from "@/components/ui/WithArrow";
+import { RECENT_WORK } from "@/content/recent-work";
 import { REGIONS } from "@/content/regions";
-import { cx, reveal } from "@/lib/classnames";
 import RegionsGlobe from "./RegionsGlobe";
 
-/** "Where we work": intro and figures beside the map, then an index of countries. */
+/** Homepage: the globe beside what FutureARCH did this year, with the countries named underneath. */
 export default function Presence() {
   return (
-    <section className="presence" id="regions">
+    <section className="presence" id="projects">
       <div className="container">
         <div className="presence-top">
           <div className="presence-intro">
-            <SectionHeading
-              tone="dark"
-              title={
-                <>
-                  {"Six countries, "}
-                  <span className="accent">three regions</span>
-                </>
-              }
-              description="We convene and deliver across the UK, the Gulf, South Asia and a growing set of global forums."
-            />
+            <SectionHeading tone="dark" title="Where we have been" description="What we did in 2026." />
+            <ul className="been">
+              {RECENT_WORK.map((w) => (
+                <li key={w.title}>
+                  <a href={w.href}>
+                    <img src={w.image.src} alt={w.image.alt} loading="lazy" decoding="async" />
+                    <span>
+                      <span className="been-date">{w.date}</span>
+                      <strong>{w.title}</strong>
+                      <span className="been-text">{w.text}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href="/events" className="txtlink">
+              <WithArrow>See all events</WithArrow>
+            </a>
           </div>
-          <div className="presence-globe reveal zoom d2">
+          <div className="presence-globe">
             <RegionsGlobe />
           </div>
         </div>
-
-        <ol className="region-cards">
-          {REGIONS.map((r, i) => (
-            <li key={r.id} className={cx("region-card", reveal((i % 3) + 1))}>
-              <span className="region-num">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="region-country">{r.country}</h3>
-              <p className="region-role">{r.role}</p>
-              <p className="region-places">{r.places}</p>
-            </li>
+        <ul className="been-countries" aria-label="Countries where we work or join events">
+          {REGIONS.map((r) => (
+            <li key={r.id}>{r.country}</li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

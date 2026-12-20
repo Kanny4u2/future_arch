@@ -46,7 +46,7 @@
   transition: transform 0.8s var(--ease);
 }
 .who-photo.wp-1 img {
-  object-position: center 40%;
+  object-position: 72% 40%;
 }
 .who-photo:hover img {
   transform: scale(1.02);
@@ -110,10 +110,26 @@
   }
 }
 
-/* heading: "From understanding risk" / "to affordable action." as two clean phrases */
-.who-intro .heading-section .accent {
-  display: block;
-}
 .who-intro .heading-section {
   text-wrap: balance;
+}
+
+/* plain facts a visitor can check */
+.who-facts {
+  margin: 0 0 32px;
+  border-top: 1px solid var(--divider);
+}
+.who-facts div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--divider);
+}
+.who-facts dt {
+  color: var(--text-2);
+}
+.who-facts dd {
+  margin: 0;
+  color: var(--text);
 }

@@ -14,15 +14,8 @@ export default function FeaturedProjects() {
         <div className="fp-head">
           <div className="fp-intro">
             <SectionHeading
-              title={
-                <>
-                  Affordable housing,
-                  <br />
-                  {"climate and "}
-                  <span className="accent">sustainable cities.</span>
-                </>
-              }
-              description="Research, dialogue and policy, turned into city action."
+              title="Find out more"
+              description="Pick a topic."
             />
           </div>
         </div>
@@ -46,9 +39,6 @@ export default function FeaturedProjects() {
             ),
             (p) => p.slug,
           )}
-        </div>
-        <div className="fp-statement reveal">
-          From global commitments to delivery.<span className="fp-line"></span>
         </div>
       </div>
     </section>

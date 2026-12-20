@@ -3,16 +3,16 @@
 import { useState } from "react";
 import { cx } from "@/lib/classnames";
 
-const AMOUNTS = [25, 50, 100, 250];
+const AMOUNTS = [1, 5, 10, 25, 50, 100];
 
 /** Pick an amount, then continue to the payment page (or an email if none is set up yet). */
 export default function DonateForm({ email, donateUrl }: { email: string; donateUrl: string }) {
-  const [amount, setAmount] = useState<number | "other">(50);
+  const [amount, setAmount] = useState<number | "other">(5);
   const [custom, setCustom] = useState("");
   const [monthly, setMonthly] = useState(false);
 
   const value = amount === "other" ? Number(custom) : amount;
-  const valid = Number.isFinite(value) && value > 0;
+  const valid = Number.isFinite(value) && value >= 1;
   const summary = valid ? `£${value}${monthly ? " a month" : ""}` : "your gift";
 
   function go() {
@@ -51,7 +51,7 @@ export default function DonateForm({ email, donateUrl }: { email: string; donate
       {amount === "other" && (
         <label className="dn-other">
           <span>Amount (£)</span>
-          <input type="number" min={1} inputMode="decimal" value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="e.g. 75" autoFocus />
+          <input type="number" min={1} inputMode="decimal" value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="Minimum £1" autoFocus />
         </label>
       )}
       <button type="button" className="btn btn-primary dn-go" disabled={!valid} onClick={go}>

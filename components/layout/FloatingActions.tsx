@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CONTACT } from "@/content/site";
+import { cx } from "@/lib/classnames";
 
 /** WhatsApp number in international form, digits only: "+44 74403 26461" -> "447440326461" */
 const WHATSAPP = CONTACT.phones[0]?.number.replace(/\D/g, "") ?? "";
@@ -10,13 +11,23 @@ const WHATSAPP = CONTACT.phones[0]?.number.replace(/\D/g, "") ?? "";
 /**
  * Floating buttons on every page:
  * Donate above WhatsApp on the right (hidden on the donate page itself), back to top on the left (after scrolling).
+ * On phones they cover content, so they only show after scrolling back up.
  */
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
+  const [away, setAway] = useState(true);
   const onDonatePage = usePathname() === "/donate";
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 600);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setShowTop(y > 600);
+      if (y <= 600) setAway(true);
+      else if (Math.abs(y - lastY) > 8) setAway(y > lastY);
+      else return;
+      lastY = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -31,7 +42,7 @@ export default function FloatingActions() {
     <>
       <button
         type="button"
-        className={`fab fab-top${showTop ? " is-visible" : ""}`}
+        className={cx("fab fab-top", showTop && "is-visible", away && "is-away")}
         onClick={toTop}
         aria-label="Back to top"
         tabIndex={showTop ? 0 : -1}
@@ -42,16 +53,17 @@ export default function FloatingActions() {
       </button>
 
       {!onDonatePage && (
-        <a className="fab fab-donate" href="/donate" aria-label="Donate to FutureARCH, a charity" title="Donate">
+        <a className={cx("fab fab-donate", away && "is-away")} href="/donate">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 21s-7.5-4.6-9.7-9.3C.8 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z" />
           </svg>
+          Donate
         </a>
       )}
 
       {WHATSAPP && (
         <a
-          className="fab fab-whatsapp"
+          className={cx("fab fab-whatsapp", away && "is-away")}
           href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello FutureARCH, ")}`}
           target="_blank"
           rel="noopener"

@@ -1,10 +1,13 @@
-import type { Figure } from "./types";
+import { EVENTS } from "./events";
+import { REGIONS } from "./regions";
 
-export const WHO_METRICS: (Figure & { label: string; sub: string })[] = [
-  { count: 4, label: "Strategic pillars", sub: "Research · policy · dialogue · capacity" },
-  { count: 3, label: "Core regions served", sub: "UK · South Asia · Gulf & MENA" },
-  { count: 5, label: "Delivery disciplines", sub: "Housing, water, governance, finance, SDGs" },
-  { count: 6, label: "Collaboration pathways", sub: "Labs, dialogues, visits, academy" },
-  { text: "SDG 1, 6, 11, 13", label: "Goals we advance", sub: "Poverty, water, cities, climate" },
-  { text: "Since 2022", label: "Founded in London", sub: "International knowledge exchange" },
+const STARTED = 2022;
+/** year of the newest event (the list is newest first) */
+const LATEST = Number(EVENTS[0].iso.slice(0, 4));
+
+/** Three big numbers on the homepage, counted from the lists so they always match. No years: a date does not read as a figure. */
+export const WHO_METRICS: { value: number; label: string }[] = [
+  { value: LATEST - STARTED, label: "years of work" },
+  { value: REGIONS.length, label: "countries" },
+  { value: EVENTS.filter((e) => e.iso.startsWith(String(LATEST))).length, label: `events in ${LATEST}` },
 ];

@@ -11,49 +11,78 @@ export type ServiceCategory = {
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
-    title: "Climate-Resilient Housing",
+    title: "Safer homes",
     icon: "design",
     services: [
-      "Affordable housing systems",
-      "Climate-adaptive housing",
-      "Socially inclusive housing",
-      "Policy and finance",
-      "Informal settlement upgrading",
+      "Homes people can afford",
+      "Homes that cope with heat and floods",
+      "Homes that leave no one out",
+      "Housing rules and funding",
+      "Improving homes in slums and informal areas",
     ],
-    image: { src: "/images/site/gable-house-mobile-tower-scaffold.webp", alt: "New brick homes being finished on a housing site" },
+    image: { src: "/images/donate/morpeth-flood.webp", alt: "A flooded residential street with a rescue boat beside brick homes" },
     link: "Read the housing brief",
   },
   {
-    title: "Urban Planning & Governance",
+    title: "Better towns",
     icon: "engineering",
-    services: ["Strategic spatial planning", "Land use", "Mobility", "Institutional strengthening", "Inclusive cities"],
-    image: { src: "/images/site/aerial-site-overview-triconnex-van.webp", alt: "Overview of a housing site laid out for development" },
+    services: ["Planning where homes go", "How land is used", "Getting around", "Stronger local councils", "Towns for everyone"],
+    image: { src: "/images/site/aerial-site-overview-triconnex-van.webp", alt: "Land laid out for new homes" },
     link: "See what we do",
   },
   {
-    title: "Water-Sensitive Infrastructure",
+    title: "Water",
     icon: "delivery",
     services: [
-      "Integrated water management",
-      "Blue-green infrastructure",
-      "Flood resilience",
-      "Water-stressed regions",
-      "Arid-region housing",
+      "Using water well",
+      "Parks and ponds that soak up rain",
+      "Protecting homes from floods",
+      "Places short of water",
+      "Homes in very dry places",
     ],
-    image: { src: "/images/site/brick-paving-being-laid.webp", alt: "Paving being laid across a new housing site" },
+    image: { src: "/images/donate/reservoir-drought.webp", alt: "Cracked earth in a reservoir dried out by drought" },
     link: "MENA water-smart housing",
   },
   {
-    title: "SDG Localisation",
+    title: "Research and training",
     icon: "quality",
-    services: ["Global frameworks to local action", "Training", "Research", "Partnerships"],
-    image: { src: "/images/theme/cop31-sign-antalya.webp", alt: "At the COP31 climate conference in Antalya" },
+    services: ["Turning UN goals into local action", "Training", "Research", "Working with partners"],
+    image: { src: "/images/gallery/working-session.webp", alt: "People in a working session around a meeting table" },
     link: "Desert-city SDG gaps",
   },
 ];
 
 /** The dark card that closes the category grid. */
 export const FINANCE_CATEGORY = {
-  title: "Housing Finance",
-  services: ["Green mortgages", "Retrofit microfinance", "Blended finance", "Insurance-linked models"],
+  title: "Paying for homes",
+  services: ["How cheaper loans can support energy-saving homes", "How small loans can pay for repairs", "Mixing public and private money", "Insurance against floods and storms"],
+};
+
+/** Plain-language version of each theme for the homepage, by theme anchor. The full lists are on the work page. */
+export const PLAIN_THEMES: Record<string, { title: string; text: string; image: { src: string; alt: string } }> = {
+  housing: {
+    title: "Safer homes",
+    text: "How to build and repair homes so floods and heat do less damage.",
+    image: { src: "/images/donate/morpeth-flood.webp", alt: "A flooded street with a rescue boat beside brick homes" },
+  },
+  planning: {
+    title: "Better towns",
+    text: "Where homes, roads and services should go.",
+    image: { src: "/images/site/aerial-site-overview-triconnex-van.webp", alt: "Land laid out for new homes" },
+  },
+  water: {
+    title: "Water",
+    text: "What to do when there is too much of it, or too little.",
+    image: { src: "/images/donate/reservoir-drought.webp", alt: "Cracked earth in a dried-out reservoir" },
+  },
+  sdg: {
+    title: "Research and training",
+    text: "We find out what works and share it, so towns can use it.",
+    image: { src: "/images/gallery/working-session.webp", alt: "People in a working session around a meeting table" },
+  },
+  finance: {
+    title: "Paying for homes",
+    text: "We advise on ways to pay for low-cost homes and repairs. We do not lend money.",
+    image: { src: "/images/site/plot-3-house-for-sale.webp", alt: "A new brick home with a For sale sign" },
+  },
 };

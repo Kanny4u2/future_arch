@@ -1,203 +1,48 @@
-/* ---------- FutureARCH in figures ----------
-   A bright site photo on the left, six figures in a 3×2 grid on the right. */
+/* ---------- FutureARCH in numbers: three very large numbers on solid green ---------- */
 .figures {
-  padding-block: var(--space-section);
+  padding-block: clamp(56px, 6vw, 88px);
   color: var(--white);
-  background: var(--dark);
+  background: var(--brand);
 }
-.figures-split {
+.figures-row {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(40px, 5vw, 80px);
-  align-items: center;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px clamp(32px, 5vw, 80px);
+  margin-block: 0;
 }
-.figures-photo {
-  margin: 0;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  aspect-ratio: 4 / 5;
-}
-.figures-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 40% center;
-}
-.figures-title {
-  margin: 0 0 clamp(32px, 4vw, 48px);
-  font-family: var(--font-heading);
-  font-size: var(--fs-h2);
-  font-weight: var(--fw-heading);
-  line-height: 1.05;
-  letter-spacing: var(--ls-heading);
-  color: var(--white);
-}
-.figures-title .accent {
-  color: var(--brand-soft);
-}
-.figures-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 32px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.figure {
-  padding-top: 20px;
-  border-top: 1px solid rgba(var(--white-rgb), 0.16);
-}
-/* every value sits on the same baseline, numbers and text alike */
-.fig-val {
+.figures-row > div {
   display: flex;
-  align-items: flex-end;
-  min-height: 56px;
-  font-family: var(--font-heading);
-  font-size: var(--fs-h2);
-  font-weight: var(--fw-heading);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: var(--ls-heading);
-  color: var(--white);
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 16px;
 }
-.fig-val.fig-text {
-  font-size: var(--fs-lg);
-  line-height: 1.2;
-  padding-bottom: 4px;
-}
-.fig-label {
-  margin-top: 14px;
+.figures-row dd {
   font-family: var(--font-heading);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-figure);
+  font-weight: var(--fw-bold);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  /* line the digit up with the label under it */
+  margin: 0 0 0 -0.04em;
+}
+.figures-row dt {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
   font-weight: var(--fw-semibold);
-  color: var(--white);
+  line-height: var(--lh-tight);
 }
-.fig-sub {
-  margin-top: 6px;
-  font-size: var(--fs-2xs);
-  line-height: var(--lh-normal);
-  color: rgba(var(--white-rgb), 0.62);
-}
-@media (max-width: 960px) {
-  .figures-split {
+/* phones: one number per line, its label beside it */
+@media (max-width: 767px) {
+  .figures-row {
     grid-template-columns: 1fr;
-  }
-  .figures-photo {
-    aspect-ratio: 16 / 9;
-  }
-}
-@media (max-width: 600px) {
-  .figures-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 20px;
-  }
-  .fig-val {
-    min-height: 44px;
-    font-size: var(--fs-h3);
-  }
-}
-
-/* ---------- phones: one tidy list, value on the left, label and note on the right ---------- */
-@media (max-width: 600px) {
-  .figures-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .figure {
-    display: grid;
-    grid-template-columns: 124px minmax(0, 1fr);
-    grid-template-areas:
-      "val label"
-      "val sub";
-    column-gap: 16px;
-    align-items: center;
-    padding: 16px 0;
-    border-top: 1px solid rgba(var(--white-rgb), 0.14);
-  }
-  .figure:last-child {
-    border-bottom: 1px solid rgba(var(--white-rgb), 0.14);
-  }
-  .fig-val,
-  .fig-val.fig-text {
-    grid-area: val;
-    min-height: 0;
-    align-self: center;
-    padding: 0;
-    font-size: var(--fs-h3);
-    line-height: 1;
-    white-space: normal;
-  }
-  /* words ("SDG 1, 6, 11, 13", "Since 2022") one step smaller than digits */
-  .fig-val.fig-text {
-    font-size: var(--fs-sm);
-    line-height: 1.25;
-  }
-  .fig-label {
-    grid-area: label;
-    margin: 0;
-    align-self: end;
-  }
-  .fig-sub {
-    grid-area: sub;
-    margin-top: 2px;
-    align-self: start;
-  }
-}
-
-/* ---------- phones: compact 2×3 grid, value and label only ---------- */
-@media (max-width: 600px) {
-  .figures {
-    padding-block: 56px;
-  }
-  .figures-split {
     gap: 28px;
   }
-  .figures-photo {
-    aspect-ratio: 16 / 7;
-  }
-  .figures-title {
-    margin-bottom: 24px;
-    font-size: var(--fs-h2);
-  }
-  .figures-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
-    border-top: 1px solid rgba(var(--white-rgb), 0.14);
-  }
-  .figure,
-  .figure:last-child {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 16px 0;
-    border-top: 0;
-    border-bottom: 1px solid rgba(var(--white-rgb), 0.14);
-  }
-  .figure:nth-child(odd) {
-    padding-right: 16px;
-    border-right: 1px solid rgba(var(--white-rgb), 0.14);
-  }
-  .figure:nth-child(even) {
-    padding-left: 16px;
-  }
-  .fig-val,
-  .fig-val.fig-text {
-    display: flex;
+  .figures-row > div {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
     align-items: flex-end;
-    min-height: 32px;
-    font-size: var(--fs-h3);
-    line-height: 1;
   }
-  .fig-val.fig-text {
-    font-size: var(--fs-body);
-    white-space: nowrap;
-  }
-  .fig-label {
-    margin: 0;
-    font-size: var(--fs-2xs);
-  }
-  /* notes are on the desktop view; on phones the figure and its label carry it */
-  .fig-sub {
-    display: none;
+  .figures-row dd {
+    min-width: 0.72em;
   }
 }

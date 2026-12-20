@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
+import Aiser from "@/components/sections/aiser/Aiser";
 import Closing from "@/components/sections/Closing";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
@@ -8,11 +9,11 @@ import { cx, reveal } from "@/lib/classnames";
 import { getEvents, getHome, getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
-  title: "Events — FutureARCH",
-  description: "FutureARCH dialogues, forums and keynotes on resilient housing and sustainable communities.",
+  title: "Events | FutureARCH",
+  description: "Talks and events FutureARCH has held or joined.",
 };
 
-const EVENT_PHOTOS = ["/images/gallery/working-session.webp", "/images/site/world-urban-forum-baku-podium-speaker.webp"];
+const EVENT_PHOTOS = ["/images/gallery/working-session.webp", "/images/gallery/wuf13-partners.webp"];
 
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -23,7 +24,7 @@ export default async function EventsPage() {
       <SiteHeader current="/events" />
       <main id="main">
         <section className="work-hero has-photo on-dark">
-          <img className="hero-bg hero-bg-top" src="/images/site/world-urban-forum-baku-podium-speaker.webp" alt="" decoding="async" />
+          <img className="hero-bg hero-bg-faces" src="/images/gallery/wuf13-delegation.webp" alt="" decoding="async" />
           <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
@@ -32,11 +33,11 @@ export default async function EventsPage() {
               tone="dark"
               title={
                 <>
-                  {"FutureARCH "}
+                  {"Our "}
                   <span className="accent">events</span>
                 </>
               }
-              description="Dialogues, forums and keynotes where housing, finance and climate action meet."
+              description="Talks we have held and events we have joined."
             />
           </div>
         </section>
@@ -45,21 +46,22 @@ export default async function EventsPage() {
           <div className="container">
             <ol className="events-list">
               {EVENTS.map((e, i) => {
-                const [day, ...rest] = e.date.split(" ");
+                // "8 August 2026", "17–22 May 2026", or just "November 2026"
+                const [day, ...rest] = /^\d/.test(e.date) ? e.date.split(" ") : ["", ...e.date.split(" ")];
                 return (
                   <li key={e.title} className={cx("event-card has-photo", reveal(i))}>
                     <div className="event-photo">
-                      <img src={EVENT_PHOTOS[i % EVENT_PHOTOS.length]} alt="" loading="lazy" decoding="async" />
+                      <img src={e.image ?? EVENT_PHOTOS[i % EVENT_PHOTOS.length]} alt="" loading="lazy" decoding="async" />
                     </div>
                     <div className="event-date" aria-label={e.date}>
-                      <span className="event-day">{day}</span>
+                      {day && <span className={cx("event-day", day.length > 2 && "is-range")}>{day}</span>}
                       <span className="event-month">{rest[0]}</span>
                       <span className="event-month">{rest[1]}</span>
                     </div>
                     <div className="event-body">
                       <span className="event-meta">{`${e.format} · ${e.iso < TODAY ? "Past event" : "Upcoming"}`}</span>
                       <h2 className="heading-card">{e.title}</h2>
-                      <p className="event-role">{e.role}</p>
+                      {e.role && <p className="event-role">{e.role}</p>}
                       <p className="text-body">{e.text}</p>
                       {e.host && <p className="text-small">{e.host}</p>}
                     </div>
@@ -69,6 +71,7 @@ export default async function EventsPage() {
             </ol>
           </div>
         </section>
+        <Aiser />
         <Closing content={home.closing} />
       </main>
       <SiteFooter settings={settings} />

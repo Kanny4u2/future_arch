@@ -8,13 +8,12 @@ import { CHARITY } from "@/content/site";
 import { getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
-  title: "Donate — FutureARCH",
-  description: "FutureARCH is a charity. Your gift helps deliver safe, affordable, climate-resilient homes.",
+  title: "Donate | FutureARCH",
+  description: "FutureARCH is a charity. Your gift helps us study safer homes and give advice on them.",
 };
 
 const USES = [
-  { title: "Resilient homes", text: "Affordable homes that stand up to floods.", img: "/images/donate/flood-rescue.webp" },
-  { title: "Community capacity", text: "Skills and training that stay with local people.", img: "/images/theme/group-photo-unlabelled.webp" },
+  { title: "Research and advice", text: "We study how homes can cope with floods, heat and drought, and share what we learn. We do not build homes.", img: "/images/donate/flood-rescue.webp" },
 ];
 
 export default async function DonatePage() {
@@ -31,11 +30,10 @@ export default async function DonatePage() {
               as="h1"
               size="display"
               tone="dark"
-              eyebrow={CHARITY.label}
               title={
                 <>
-                  {"Help build "}
-                  <span className="accent">safe homes</span>
+                  {"Donate to "}
+                  <span className="accent">FutureARCH</span>
                 </>
               }
               description={CHARITY.statement}
@@ -45,7 +43,7 @@ export default async function DonatePage() {
 
         <section className="dn" id="give">
           <div className="container">
-            <h2 className="heading-section dn-title reveal">Where your gift goes</h2>
+            <h2 className="heading-section dn-title reveal">What your money helps with</h2>
             <div className="dn-grid">
               {USES.map((u, i) => (
                 <article key={u.title} className={`dn-use reveal d${i + 1}`}>
@@ -56,8 +54,9 @@ export default async function DonatePage() {
                   </div>
                 </article>
               ))}
-              <div className="dn-card reveal d3">
+              <div className="dn-card reveal d2">
                 <h3 className="heading-card">Make a donation</h3>
+                <p className="dn-lead">You can give £1 or more.</p>
                 <DonateForm email={settings.contact.email} donateUrl={CHARITY.donateUrl} />
               </div>
             </div>

@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const post = await getPost((await params).slug);
-  return post ? { title: `${post.title} — FutureARCH`, description: post.excerpt } : {};
+  return post ? { title: `${post.title} | FutureARCH`, description: post.excerpt } : {};
 }
 
 export default function PostPage({ params }: PageProps<"/blog/[slug]">) {
@@ -45,7 +45,7 @@ async function PostContent({ params }: Pick<PageProps<"/blog/[slug]">, "params">
             ← All posts
           </a>
           <time className="post-date" dateTime={post.iso}>
-            {post.date}
+            {`Posted ${post.date}`}
           </time>
           <h1 className="heading-section">{post.title}</h1>
         </div>

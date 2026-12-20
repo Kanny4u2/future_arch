@@ -13,6 +13,7 @@ export default function FeaturedProjectCard() {
         alt={p.image.alt}
         width={p.image.width}
         height={p.image.height}
+        style={{ objectPosition: "center 33%" }}
       />
       <span className="fp-pill">{p.category}</span>
       <div className="fp-feat-body">
@@ -27,7 +28,7 @@ export default function FeaturedProjectCard() {
           ))}
         </dl>
         <a href={projectHref(p.slug)} className="btn btn-primary fp-feat-btn">
-          <WithArrow>Explore</WithArrow>
+          <WithArrow>Read more</WithArrow>
         </a>
       </div>
     </article>

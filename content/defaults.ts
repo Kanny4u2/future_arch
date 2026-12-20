@@ -2,7 +2,7 @@ import type { CategoryIconName } from "@/components/icons/services";
 import type { SocialIconName } from "@/components/icons/social";
 import * as about from "./about";
 import { CONTACT, COPYRIGHT, SOCIAL_LINKS } from "./site";
-import { FINANCE_CATEGORY, SERVICE_CATEGORIES } from "./what-we-do";
+import { FINANCE_CATEGORY, PLAIN_THEMES, SERVICE_CATEGORIES } from "./what-we-do";
 
 /**
  * Shapes of the editable content, and the built-in values used when WordPress is off (see lib/wp.ts).
@@ -50,6 +50,8 @@ export type AboutContent = {
 
 export type WorkTheme = {
   title: string;
+  /** one plain sentence (built-in themes only) */
+  text?: string;
   focusAreas: string[];
   icon: CategoryIconName;
   anchor: string;
@@ -75,35 +77,35 @@ export type PrivacyContent = { updated: string; sections: { title: string; paras
 export const FALLBACK_SITE: SiteSettings = {
   contact: CONTACT,
   social: SOCIAL_LINKS,
-  footerAbout: "Research, policy and practice for resilient housing and sustainable communities.",
+  footerAbout: "We give advice. We do not build homes.",
   copyright: COPYRIGHT,
 };
 
 export const FALLBACK_HOME: HomeContent = {
   hero: {
-    title: "Climate-resilient housing,",
-    accent: "delivered.",
-    text: "Safe, affordable homes for low-income communities, built to withstand climate shocks and water scarcity.",
-    primary: "Our work in practice",
-    secondary: "IC-ARCH 2027",
+    title: "We help plan safer homes",
+    accent: "for families on low incomes",
+    text: "FutureARCH is a charity. We advise governments, councils and NGOs on homes that can stand up to floods, heat and drought.",
+    primary: "Free consultation",
+    secondary: "What we do",
   },
   who: {
-    title: "From understanding risk",
-    accent: "to affordable action.",
-    text: "FutureARCH brings research, policy and practice together to deliver resilient housing and sustainable communities.",
+    title: "Who",
+    accent: "we are",
+    text: "We give advice. We do not build homes. Floods, heat and drought hurt poor families the most. We study how to protect their homes and share what we learn.",
   },
   closing: {
-    title: "Build future",
-    accent: "capacity",
-    titleEnd: "with us.",
-    text: "Partner with us, share expertise, speak at an event or support our research.",
+    title: "Get a free",
+    accent: "consultation",
+    titleEnd: "",
+    text: "Planning homes for people on low incomes? Tell us what you need. It is free. Email, call or send a message.",
   },
 };
 
 export const FALLBACK_ABOUT: AboutContent = {
   intro: {
-    title: "One question.",
-    accent: "How resilient housing gets delivered in practice.",
+    title: "We are a charity that gives advice on safer homes.",
+    accent: "We started in London in 2022.",
     intro: about.FOUNDER.intro,
     profile: about.FOUNDER.profile,
     portrait: "/images/founder-strategist.webp",
@@ -128,6 +130,7 @@ export const THEME_ANCHORS = ["housing", "planning", "water", "sdg"];
 export const FALLBACK_THEMES: WorkTheme[] = [
   ...SERVICE_CATEGORIES.map((c, i) => ({
     title: c.title,
+    text: PLAIN_THEMES[THEME_ANCHORS[i]].text,
     focusAreas: c.services,
     icon: c.icon,
     anchor: THEME_ANCHORS[i],
@@ -136,6 +139,7 @@ export const FALLBACK_THEMES: WorkTheme[] = [
   })),
   {
     title: FINANCE_CATEGORY.title,
+    text: PLAIN_THEMES.finance.text,
     focusAreas: FINANCE_CATEGORY.services,
     icon: "finance",
     anchor: "finance",

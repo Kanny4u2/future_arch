@@ -301,3 +301,83 @@
     white-space: nowrap;
   }
 }
+
+/* ---------- homepage: this year's events beside the globe, countries underneath ---------- */
+.been {
+  margin: 32px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.been li {
+  border-top: 1px solid rgba(var(--white-rgb), 0.14);
+}
+.been li:last-child {
+  border-bottom: 1px solid rgba(var(--white-rgb), 0.14);
+}
+.been a {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding-block: 16px;
+  color: var(--white);
+  text-decoration: none;
+}
+.been img {
+  display: block;
+  width: 112px;
+  height: 84px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius-sm);
+}
+.been strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-heading);
+  line-height: var(--lh-snug);
+}
+.been a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.been-date,
+.been-text {
+  display: block;
+  font-size: var(--fs-2xs);
+  color: rgba(var(--white-rgb), 0.72);
+}
+.presence .txtlink {
+  color: var(--brand-soft);
+}
+.been-countries {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 40px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid rgba(var(--white-rgb), 0.14);
+  list-style: none;
+  font-family: var(--font-heading);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+@media (max-width: 767px) {
+  .presence {
+    padding-block: 56px;
+  }
+  .been a {
+    grid-template-columns: 88px 1fr;
+    gap: 16px;
+  }
+  .been img {
+    width: 88px;
+    height: 72px;
+  }
+  .been-countries {
+    justify-content: flex-start;
+    margin-top: 24px;
+  }
+}

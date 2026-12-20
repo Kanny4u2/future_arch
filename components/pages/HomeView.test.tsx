@@ -11,17 +11,11 @@ describe("HomePage", () => {
     expect(order).toEqual([
       "nav",
       "hero",
-      "mstory",
       "who",
+      "wwd",
       "figures",
       "presence",
       "why",
-      "wwd",
-      "fp",
-      "pub",
-      "gallery",
-      "aiser",
-      "clients",
       "closing",
       "footer",
     ]);
@@ -38,8 +32,8 @@ describe("HomePage", () => {
     expect(missing).toHaveLength(0);
   });
 
-  it("anchors the in-page links (#evidence, #services, #projects) to real sections", () => {
+  it("anchors the in-page links (#services, #projects) to real sections", () => {
     const { container } = render(<HomePage />);
-    for (const id of ["evidence", "services", "projects"]) expect(container.querySelector(`#${id}`)).not.toBeNull();
+    for (const id of ["services", "projects"]) expect(container.querySelector(`#${id}`)).not.toBeNull();
   });
 });

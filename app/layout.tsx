@@ -6,9 +6,9 @@ const FONTS =
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Anton&display=swap";
 
 export const metadata: Metadata = {
-  title: "FutureARCH — Climate-resilient housing, delivered",
+  title: "FutureARCH: advice on safer homes",
   description:
-    "FutureARCH turns global housing and climate commitments into practical, affordable action for communities.",
+    "FutureARCH is a charity. We give advice on safer homes for people on low incomes.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -33,8 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="preload"
           as="image"
           type="image/webp"
-          imageSrcSet="/images/hero-tower-m.webp 800w, /images/hero-tower.webp 1200w"
-          imageSizes="(max-width: 767px) 100vw, 62vw"
+          href="/images/gallery/wuf13-partners.webp"
           fetchPriority="high"
         />
       </head>

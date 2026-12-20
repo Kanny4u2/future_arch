@@ -72,10 +72,6 @@
 }
 .btn-primary::before {
   background-color: var(--brand);
-  background-image: linear-gradient(180deg, rgba(var(--white-rgb), 0.14), rgba(var(--white-rgb), 0));
-  box-shadow:
-    inset 0 1px 0 rgba(var(--white-rgb), 0.22),
-    0 1px 2px rgba(var(--black-rgb), 0.2);
 }
 .btn-primary:hover::before {
   background-color: var(--brand-hover);
@@ -313,24 +309,23 @@ nav {
   background: var(--brand-soft, var(--brand));
 }
 
-/* ---------- Logo: house mark + wordmark ---------- */
+/* ---------- Logo: sun / home / water symbol + wordmark ---------- */
 .logo-lockup {
-  /* one green for the leaf and "ARCH" */
+  /* one green for the water and "ARCH"; orange for the sun */
   --logo-green: #3db454;
+  --logo-sun: #ef6a3a;
   display: inline-flex;
-  align-items: flex-end;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
   line-height: 1;
 }
 .logo-mark {
   display: block;
   width: auto;
-  height: 60px;
+  height: 52px;
   flex: none;
 }
 .logo-word {
-  /* the wordmark sits exactly on the house's baseline, as in the original */
-  margin-bottom: -1px;
   line-height: 0.86;
   font-family: "Anton", "Oswald", "Arial Narrow", sans-serif;
   font-size: var(--fs-h4);
@@ -342,14 +337,14 @@ nav {
   color: var(--logo-green);
 }
 .logo-lg .logo-mark {
-  height: 84px;
+  height: 72px;
 }
 .logo-lg .logo-word {
   font-size: var(--fs-h3);
 }
 @media (max-width: 480px) {
   .logo-mark {
-    height: 50px;
+    height: 44px;
   }
   .logo-word {
     font-size: var(--fs-lg);
@@ -465,6 +460,15 @@ nav {
 .fab-donate {
   right: 20px;
   bottom: calc(20px + 52px + 12px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  padding-inline: 16px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
   color: var(--white);
   background: var(--brand);
 }
@@ -489,6 +493,12 @@ nav {
 .fab-top.is-visible:hover {
   transform: translateY(-2px);
 }
+/* hidden while reading down the page, so they never cover text; back when scrolling up */
+.fab.is-away:not(:focus-visible) {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
 @media (max-width: 480px) {
   .fab {
     width: 48px;
@@ -499,6 +509,7 @@ nav {
     right: 14px;
   }
   .fab-donate {
+    width: auto;
     right: 14px;
     bottom: calc(16px + 48px + 10px + env(safe-area-inset-bottom, 0px));
   }

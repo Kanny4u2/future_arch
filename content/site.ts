@@ -12,7 +12,7 @@ export const MAIN_NAV: Link[] = [
   { label: "Our Work", href: "/work" },
   { label: "Events", href: "/events" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Free consultation", href: "/contact" },
   { label: "Donate", href: "/donate" },
 ];
 
@@ -25,13 +25,12 @@ export const MAIN_NAV_LINKS: Link[] = MAIN_NAV;
  * Until then, gifts are arranged by email.
  */
 export const CHARITY = {
-  label: "A charity for resilient homes",
-  statement: "FutureARCH is a charity building safe, climate-resilient homes.",
+  label: "Charity",
+  statement:
+    "FutureARCH is a charity. We give advice on safer homes for people on low incomes.",
   number: process.env.NEXT_PUBLIC_CHARITY_NUMBER ?? "",
   donateUrl: process.env.NEXT_PUBLIC_DONATE_URL ?? "",
 };
-
-export const GET_INVOLVED = "/contact#get-involved";
 
 export const CONTACT = {
   email: "contact@futurearch.org",
@@ -49,4 +48,4 @@ export const SOCIAL_LINKS: { label: string; href: string; icon: SocialIconName }
   { label: "YouTube", href: "https://www.youtube.com/", icon: "youtube" },
 ];
 
-export const COPYRIGHT = "© 2026 FutureARCH. Affordable housing, climate adaptation and sustainable cities.";
+export const COPYRIGHT = "© 2026 FutureARCH";

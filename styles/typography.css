@@ -64,8 +64,9 @@
 .text-small {
   font-size: var(--fs-sm);
 }
+/* headings are one colour */
 .accent {
-  color: var(--brand);
+  color: inherit;
 }
 /* title + description stack */
 .heading-block > * + * {
@@ -83,9 +84,6 @@
 /* dark backgrounds */
 .on-dark :is(.heading-display, .heading-section, .heading-sub, .heading-card, .text-kicker) {
   color: var(--white);
-}
-.on-dark .accent {
-  color: var(--brand-soft);
 }
 .on-dark :is(.text-lead, .text-body, .text-small) {
   color: rgba(var(--white-rgb), 0.72);

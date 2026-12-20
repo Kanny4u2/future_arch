@@ -5,11 +5,11 @@ import { ArrowRightIcon } from "@/components/icons/ui";
 
 /** "From bare ground to a finished home": one home, step by step. Real site photos only. */
 const STEPS = [
-  { src: "/images/site/concrete-slab-foundation-landscape.webp", alt: "A bare plot with a concrete slab ready", line: "It starts with bare ground." },
-  { src: "/images/site/foundation-groundworks-jcb-workers.webp", alt: "Workers and an excavator laying foundations", line: "Foundations go in, built to last." },
-  { src: "/images/site/brick-shell-scaffold-heras-fence.webp", alt: "Brick walls rising inside scaffolding", line: "Walls rise, brick by brick." },
-  { src: "/images/site/plot-3-house-for-sale.webp", alt: "A finished family home", line: "Until a family has a safe home." },
-  { src: "/images/site/man-hivis-completed-housing-street.webp", alt: "A FutureARCH team member on a finished housing street", line: "This is what we work for.", end: true },
+  { src: "/images/site/concrete-slab-foundation-landscape.webp", alt: "A bare plot with a concrete slab ready", line: "First, the ground is made ready." },
+  { src: "/images/site/foundation-groundworks-jcb-workers.webp", alt: "Workers and an excavator laying foundations", line: "Then the foundations go in." },
+  { src: "/images/site/brick-shell-scaffold-heras-fence.webp", alt: "Brick walls rising inside scaffolding", line: "The walls go up." },
+  { src: "/images/site/plot-3-house-for-sale.webp", alt: "A finished family home", line: "Then the home is finished." },
+  { src: "/images/site/man-hivis-completed-housing-street.webp", alt: "A FutureARCH team member on a finished housing street", line: "We do not build homes. We advise on how to make them safer.", end: true },
 ];
 
 /**
@@ -92,13 +92,13 @@ export default function MobileStory() {
       <div className="mstory-pin">
         <div className="container">
           <h2 id="mstory-title" className="heading-section mstory-title">
-            From bare ground <span className="accent">to a finished home</span>
+            How a home <span className="accent">gets built</span>
           </h2>
           <p className="mstory-hint">{guided ? "Keep scrolling through the build" : "Swipe through the build"}</p>
         </div>
 
         <div className="mstory-viewport">
-          <ol className="mstory-track" aria-label="From bare ground to a finished home, in five steps">
+          <ol className="mstory-track" aria-label="How a home gets built, in five steps">
             {STEPS.map((s, i) => (
               <li
                 key={s.src}
@@ -112,8 +112,8 @@ export default function MobileStory() {
                   </span>
                   <p>{s.line}</p>
                   {s.end && (
-                    <a href="/work" className="mstory-link">
-                      See our work
+                    <a href="#housing" className="mstory-link">
+                      See what we advise on
                       <ArrowRightIcon />
                     </a>
                   )}

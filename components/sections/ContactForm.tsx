@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { SendIcon } from "@/components/icons/ui";
 
-const TOPICS = ["General enquiry", "Collaboration", "Membership", "Speaking and events", "Research and publications"];
+const TOPICS = ["Free consultation", "I have a question", "Working together", "Membership", "Speaking and events", "Research"];
 
 /** Opens the visitor's email app with the message ready to send. */
 export default function ContactForm({ email }: { email: string }) {
@@ -23,7 +23,7 @@ export default function ContactForm({ email }: { email: string }) {
     ]
       .filter((l) => l !== "")
       .join("\n");
-    const subject = `${f.get("topic")} — ${f.get("name")}`;
+    const subject = `${f.get("topic")}: ${f.get("name")}`;
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setDraft(body);
     setSent(true);
@@ -44,7 +44,7 @@ export default function ContactForm({ email }: { email: string }) {
         <input name="phone" type="tel" placeholder="+44…" autoComplete="tel" />
       </label>
       <label className="cf-field cf-full">
-        <span>Topic</span>
+        <span>What is it about?</span>
         <select name="topic" defaultValue={TOPICS[0]}>
           {TOPICS.map((t) => (
             <option key={t}>{t}</option>
