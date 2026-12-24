@@ -25,7 +25,17 @@ export default function WorkWithUsPage() {
         <Programmes />
       </Section>
 
-      <Section id="who" tone="tint" eyebrow="Who we work with" title="Four kinds of partner">
+      <Section
+        id="who"
+        tone="tint"
+        eyebrow="Who we work with"
+        title="Four kinds of partner"
+        photo={{
+          src: "/images/site/man-hivis-completed-housing-street.webp",
+          alt: "A site manager in hi-vis on a street of newly built homes",
+        }}
+        photoSide="left"
+      >
         <Cards
           cols={4}
           items={[

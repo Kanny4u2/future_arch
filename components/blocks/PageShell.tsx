@@ -10,7 +10,9 @@ export default async function PageShell({ current, children }: { current: string
   return (
     <>
       <SiteHeader current={current} />
-      <main id="main">{children}</main>
+      <main id="main" className="bp-page">
+        {children}
+      </main>
       <SiteFooter settings={settings} />
       <RevealOnScroll />
     </>

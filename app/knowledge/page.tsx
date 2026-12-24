@@ -20,7 +20,12 @@ export default async function KnowledgePage() {
         lead="Research papers, policy briefs, working papers and accessible perspectives on sustainable development."
       />
 
-      <Section id="types" eyebrow="Browse by type" title="What you will find here">
+      <Section
+        id="types"
+        eyebrow="Browse by type"
+        title="What you will find here"
+        photo={{ src: "/images/theme/book-from-ambition-to-action.webp", alt: "The book From Ambition to Action" }}
+      >
         <Cards cols={4} items={RESOURCE_TYPES} />
       </Section>
 

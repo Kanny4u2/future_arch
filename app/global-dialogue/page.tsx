@@ -43,7 +43,17 @@ export default function GlobalDialoguePage() {
         />
       </Section>
 
-      <Section id="structure" tone="tint" eyebrow="Event page structure" title="Before, during and after">
+      <Section
+        id="structure"
+        tone="tint"
+        eyebrow="Event page structure"
+        title="Before, during and after"
+        photo={{
+          src: "/images/theme/cop31-sign-antalya.webp",
+          alt: "The COP31 sign at the climate conference in Antalya",
+        }}
+        photoSide="left"
+      >
         <Flow
           label="What each event page shows"
           steps={[

@@ -18,7 +18,12 @@ export default function GlobalEngagementPage() {
         photo={{ src: "/images/gallery/wuf13-partners.webp", position: "50% 30%" }}
       />
 
-      <Section id="regions" eyebrow="Where we work" title="Four regions, one conversation">
+      <Section
+        id="regions"
+        eyebrow="Where we work"
+        title="Four regions, one conversation"
+        photo={{ src: "/images/theme/cop31-expo-tower.webp", alt: "The Expo tower at the COP31 venue in Antalya" }}
+      >
         <Cards
           cols={4}
           items={[

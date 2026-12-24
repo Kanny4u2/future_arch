@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { cx } from "@/lib/classnames";
 import WithArrow from "@/components/ui/WithArrow";
+import { ArrowRightIcon } from "@/components/icons/ui";
 import { METHOD_STAGES, PILLARS, PROGRAMMES, pillarHref } from "@/content/focus";
 
 /**
@@ -59,20 +60,20 @@ export function PillarHub() {
 /** Seven tappable topic cards (under the hub, and on the homepage). */
 export function PillarCards() {
   return (
-    <ul className="bp-pillars">
+    <ol className="bp-pillars" aria-label="Contents: the seven pillars">
       {PILLARS.map((p, i) => (
         <li key={p.slug} className={cx("reveal", `d${(i % 4) + 1}`)}>
           <a href={pillarHref(p)}>
             <span className="bp-num">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="heading-card">{p.name}</h3>
-            <p className="text-small">{p.title}</p>
-            <span className="txtlink">
-              <WithArrow>Explore</WithArrow>
+            <span className="bp-pillar-text">
+              <h3 className="heading-card">{p.name}</h3>
+              <span className="text-small">{p.title}</span>
             </span>
+            <ArrowRightIcon />
           </a>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }
 

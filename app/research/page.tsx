@@ -17,7 +17,16 @@ export default function ResearchPage() {
         lead="Explore research questions, published contributions and emerging programmes."
       />
 
-      <Section id="evidence" eyebrow="Featured evidence" title={FEATURED_EVIDENCE.title} lead={FEATURED_EVIDENCE.lead}>
+      <Section
+        id="evidence"
+        eyebrow="Featured evidence"
+        title={FEATURED_EVIDENCE.title}
+        lead={FEATURED_EVIDENCE.lead}
+        photo={{
+          src: "/images/donate/flood-rescue.webp",
+          alt: "Rescue workers wading through a flooded residential street",
+        }}
+      >
         <Bars {...FEATURED_EVIDENCE.chart} />
       </Section>
 

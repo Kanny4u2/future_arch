@@ -3,6 +3,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import WithArrow from "@/components/ui/WithArrow";
 import { cx } from "@/lib/classnames";
 import type { Step } from "@/content/focus";
+import { PHOTO_CAPTIONS } from "@/content/photos";
 import { SDG_DISCLAIMER, SDG_LINKS, SDG_NAMES, sdgIcon } from "@/content/sdg";
 
 /*
@@ -74,7 +75,14 @@ type SectionProps = {
   align?: "left" | "center";
   children?: ReactNode;
   className?: string;
+  /** a photo beside the text: heading and content on one side, the photo on the other */
+  photo?: SidePhoto;
+  photoSide?: "left" | "right";
+  /** content shown under the photo */
+  aside?: ReactNode;
 };
+
+export type SidePhoto = { src: string; alt: string; caption?: string; position?: string };
 
 /** A page section with an optional heading. */
 export function Section({
@@ -86,22 +94,51 @@ export function Section({
   align = "left",
   children,
   className,
+  photo,
+  photoSide = "right",
+  aside,
 }: SectionProps) {
+  const heading = (title || eyebrow) && (
+    <SectionHeading
+      className="bp-head"
+      eyebrow={eyebrow}
+      title={title ?? ""}
+      description={lead}
+      align={photo ? "left" : align}
+      tone={tone === "navy" ? "dark" : "light"}
+    />
+  );
   return (
     <section id={id} className={cx("bp-sec", `bp-${tone}`, tone === "navy" && "on-dark", className)}>
-      <div className="container">
-        {(title || eyebrow) && (
-          <SectionHeading
-            className="bp-head"
-            eyebrow={eyebrow}
-            title={title ?? ""}
-            description={lead}
-            align={align}
-            tone={tone === "navy" ? "dark" : "light"}
-          />
-        )}
-        {children}
-      </div>
+      {photo ? (
+        <div className={cx("container bp-with-photo", photoSide === "left" && "is-left")}>
+          <div className="bp-with-photo-text">
+            {heading}
+            {children}
+          </div>
+          <div className="bp-with-photo-side">
+            <figure className="bp-side-photo reveal d2">
+              { }
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+                style={photo.position ? { objectPosition: photo.position } : undefined}
+              />
+              {(photo.caption ?? PHOTO_CAPTIONS[photo.src]) && (
+                <figcaption>{photo.caption ?? PHOTO_CAPTIONS[photo.src]}</figcaption>
+              )}
+            </figure>
+            {aside}
+          </div>
+        </div>
+      ) : (
+        <div className="container">
+          {heading}
+          {children}
+        </div>
+      )}
     </section>
   );
 }
@@ -121,13 +158,12 @@ export function Cards({
   className?: string;
 }) {
   return (
-    <ul className={cx("bp-cards", `bp-cols-${cols}`, className)}>
+    <ul className={cx("bp-cards", `bp-cols-${cols}`, numbered && "is-numbered", className)}>
       {items.map((c, i) => {
         const body = (
           <>
             {c.img && <img className="bp-card-img" src={c.img.src} alt={c.img.alt} loading="lazy" decoding="async" />}
             <div className="bp-card-body">
-              {numbered && <span className="bp-num">{String(i + 1).padStart(2, "0")}</span>}
               {c.tag && <span className="bp-tag">{c.tag}</span>}
               <h3 className="heading-card">{c.title}</h3>
               <p className="text-small">{c.text}</p>
@@ -268,6 +304,7 @@ export function ThemeLine({ children }: { children: string }) {
       <div className="container">
         <blockquote className="reveal">
           <p>{children}</p>
+          <footer>The fundamental theme of FutureARCH</footer>
         </blockquote>
       </div>
     </section>

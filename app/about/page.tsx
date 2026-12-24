@@ -203,7 +203,16 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        <Section id="contribute" eyebrow="What we contribute" title="Research, policy and cooperation">
+        <Section
+          id="contribute"
+          eyebrow="What we contribute"
+          title="Research, policy and cooperation"
+          photo={{
+            src: "/images/theme/group-photo-unlabelled.webp",
+            alt: "A large group of delegates together outside a conference venue",
+          }}
+          photoSide="left"
+        >
           <Cards
             items={[
               { title: "Research", text: "Evidence and comparative learning" },

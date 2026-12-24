@@ -35,7 +35,15 @@ export default function AcademyPage() {
         lead="Proposed learning opportunities for professionals, researchers and institutions working towards resilient development."
       />
 
-      <Section id="learning" eyebrow="Learning" title="Three ways to learn with us">
+      <Section
+        id="learning"
+        eyebrow="Learning"
+        title="Three ways to learn with us"
+        photo={{
+          src: "/images/gallery/working-session.webp",
+          alt: "Professionals in a working session around a meeting table",
+        }}
+      >
         <Cards
           items={[
             { title: "Professional learning", text: "Construction, building safety, sustainability" },

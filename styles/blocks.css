@@ -137,11 +137,12 @@
   translate: -8px 0;
 }
 
-/* ---------- cards ---------- */
+/* ---------- cards: ruled index entries, like a report's contents, no boxes ---------- */
 .bp-cards {
   list-style: none;
   display: grid;
-  gap: clamp(14px, 1.4vw, 20px);
+  column-gap: clamp(24px, 3vw, 48px);
+  row-gap: 40px;
 }
 .bp-cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -162,40 +163,65 @@
   .bp-cols-3,
   .bp-cols-4 {
     grid-template-columns: 1fr;
+    row-gap: 32px;
   }
 }
 .bp-card {
+  counter-increment: bp-card;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  background: var(--white);
-  border: var(--border);
-  border-radius: var(--radius-lg);
-  transition: border-color 0.2s var(--ease);
+  gap: 20px;
 }
 .bp-card > a {
   display: flex;
   flex-direction: column;
+  gap: 20px;
   flex: 1;
-}
-.bp-card.is-link:hover {
-  border-color: var(--grey-300);
 }
 .bp-card-img {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  border-radius: var(--radius-md);
 }
 .bp-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-content: start;
+  column-gap: 8px;
+  row-gap: 8px;
   flex: 1;
-  padding: var(--card-pad);
+  padding-top: 20px;
+  border-top: 1px solid var(--text);
+}
+.bp-card-body::before {
+  content: counter(bp-card, decimal-leading-zero);
+  grid-row: 1 / span 4;
+  font-family: var(--font-heading);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.9;
+  color: var(--brand);
+}
+.bp-card-body > * {
+  grid-column: 2;
+}
+.bp-card-body .text-small {
+  max-width: 40ch;
 }
 .bp-card-body .txtlink {
-  margin-top: auto;
-  padding-top: 8px;
+  margin-top: 4px;
+}
+.bp-card.is-link .heading-card {
+  transition: color 0.2s var(--ease);
+}
+.bp-card.is-link a:hover .heading-card {
+  color: var(--brand);
+}
+.bp-card.is-link a:hover .bp-card-body {
+  border-top-color: var(--brand);
 }
 .bp-num {
   font-family: var(--font-heading);
@@ -209,9 +235,8 @@
   font-variant-numeric: tabular-nums;
   color: var(--text-2);
 }
-.bp-navy .bp-card {
-  background: rgba(var(--white-rgb), 0.05);
-  border-color: rgba(var(--white-rgb), 0.12);
+.bp-navy .bp-card-body {
+  border-top-color: rgba(var(--white-rgb), 0.3);
 }
 
 /* ---------- status labels ---------- */
@@ -239,23 +264,39 @@
   box-shadow: inset 0 0 0 1.5px var(--grey-500);
 }
 
-/* ---------- flow: steps joined by arrows ---------- */
+/* ---------- flow: steps on one rail, the logo's green square marks each step ---------- */
 .bp-flow {
   list-style: none;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: 24px;
 }
 .bp-flow-step {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 24px;
-  border: var(--border);
-  border-radius: var(--radius-md);
+  padding: 32px 32px 0 0;
+  border-top: 2px solid var(--divider);
+}
+.bp-flow-step::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
   background: var(--white);
+  box-shadow: inset 0 0 0 2px var(--grey-500);
+}
+/* the last step is where the work lands: the rail turns green and the node fills */
+.bp-flow-step:last-child {
+  border-top-color: var(--brand);
+}
+.bp-flow-step:last-child::after {
+  background: var(--brand);
+  box-shadow: 16px -6px 0 -3px var(--brand-soft);
 }
 .bp-flow-step strong {
   display: flex;
@@ -268,6 +309,7 @@
   color: var(--text);
 }
 .bp-flow-step > span {
+  max-width: 36ch;
   font-size: var(--fs-sm);
   color: var(--text-2);
 }
@@ -278,30 +320,29 @@
   font-variant-numeric: tabular-nums;
   color: var(--brand) !important;
 }
-/* the last step is where the work lands: the one accent */
-.bp-flow-step:last-child {
-  border-color: rgba(var(--brand-rgb), 0.35);
-  box-shadow: inset 0 3px 0 var(--brand);
+.bp-tint .bp-flow-step::after {
+  background: var(--bg-3);
 }
-.bp-flow-step + .bp-flow-step::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: -18px;
-  width: 12px;
-  height: 1px;
-  background: var(--grey-300);
+.bp-tint .bp-flow-step:last-child::after {
+  background: var(--brand);
 }
+/* downwards: beside a photo and on phones */
 @media (max-width: 760px) {
   .bp-flow {
     grid-auto-flow: row;
-    gap: 24px;
   }
-  .bp-flow-step + .bp-flow-step::before {
-    top: -18px;
-    left: 32px;
-    width: 1px;
-    height: 12px;
+  .bp-flow-step {
+    padding: 0 0 32px 32px;
+    border-top: 0;
+    border-left: 2px solid var(--divider);
+  }
+  .bp-flow-step:last-child {
+    padding-bottom: 0;
+    border-left-color: var(--brand);
+  }
+  .bp-flow-step::after {
+    top: 6px;
+    left: -7px;
   }
 }
 
@@ -480,39 +521,63 @@
     display: none;
   }
 }
-/* ---------- pillar cards ---------- */
+/* ---------- pillars: a contents page, number, name, title, arrow ---------- */
 .bp-pillars {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.4vw, 20px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 80px);
+  border-bottom: 1px solid var(--divider);
 }
-@media (max-width: 1100px) {
-  .bp-pillars {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 560px) {
+@media (max-width: 860px) {
   .bp-pillars {
     grid-template-columns: 1fr;
   }
 }
+.bp-pillars li {
+  border-top: 1px solid var(--divider);
+}
+.bp-pillars li:nth-child(-n + 2) {
+  border-top-color: var(--text);
+}
+@media (max-width: 860px) {
+  .bp-pillars li:nth-child(2) {
+    border-top-color: var(--divider);
+  }
+}
 .bp-pillars a {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 16px;
+  padding-block: 24px;
+}
+.bp-pillars .bp-num {
+  align-self: start;
+  line-height: 1.9;
+}
+.bp-pillar-text {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  height: 100%;
-  padding: var(--card-pad);
-  border: var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--white);
-  transition: border-color 0.2s var(--ease);
+  gap: 4px;
 }
-.bp-pillars a:hover {
-  border-color: var(--grey-300);
+.bp-pillars svg {
+  width: 18px;
+  height: 18px;
+  color: var(--text-2);
+  transition:
+    transform 0.2s var(--ease),
+    color 0.2s var(--ease);
 }
-.bp-pillars .txtlink {
-  margin-top: auto;
+.bp-pillars .heading-card {
+  transition: color 0.2s var(--ease);
+}
+.bp-pillars a:hover .heading-card,
+.bp-pillars a:hover svg {
+  color: var(--brand);
+}
+.bp-pillars a:hover svg {
+  transform: translateX(4px);
 }
 
 /* ---------- programmes (collaboration, summer school) ---------- */
@@ -871,4 +936,139 @@
   .bp-goals .bp-sdgs img {
     width: 100%;
   }
+}
+
+/* ---------- section with a photo beside the text ---------- */
+.bp-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: stretch;
+}
+.bp-with-photo.is-left {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+.bp-with-photo.is-left .bp-with-photo-side {
+  order: -1;
+}
+.bp-with-photo-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.bp-side-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  margin: 0;
+  counter-increment: bp-fig;
+}
+.bp-side-photo img {
+  flex: 1;
+  width: 100%;
+  min-height: 360px;
+  max-height: 720px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--bg-2);
+}
+.bp-side-photo figcaption {
+  display: flex;
+  gap: 12px;
+  font-size: var(--fs-2xs);
+  color: var(--text-2);
+}
+.bp-side-photo figcaption::before {
+  content: "Fig. " counter(bp-fig);
+  flex: none;
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+/* content beside a photo is narrower: cards stack, four-up grids become two-up, flows run downwards */
+.bp-with-photo .bp-cols-3,
+.bp-with-photo .bp-cols-2 {
+  grid-template-columns: 1fr;
+}
+.bp-with-photo .bp-cols-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.bp-with-photo .bp-flow {
+  grid-auto-flow: row;
+}
+.bp-with-photo .bp-flow-step {
+  padding: 0 0 32px 32px;
+  border-top: 0;
+  border-left: 2px solid var(--divider);
+}
+.bp-with-photo .bp-flow-step:last-child {
+  padding-bottom: 0;
+  border-left-color: var(--brand);
+}
+.bp-with-photo .bp-flow-step::after {
+  top: 6px;
+  left: -7px;
+}
+.bp-with-photo .bp-split {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 899px) {
+  .bp-with-photo,
+  .bp-with-photo.is-left {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .bp-with-photo.is-left .bp-with-photo-side {
+    order: 0;
+  }
+  .bp-side-photo img {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (max-width: 560px) {
+  .bp-with-photo .bp-cols-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- chapter heads: each new section opens like a report chapter ---------- */
+main {
+  counter-reset: bp-chapter bp-fig;
+}
+/* card numbers run on through a section, even across two lists */
+.bp-sec {
+  counter-reset: bp-card;
+}
+/* chapter rules and numbers only on the all-new pages (PageShell); mixed pages keep the site's label style */
+.bp-page .bp-sec .bp-head:has(.eyebrow) {
+  counter-increment: bp-chapter;
+  padding-top: 20px;
+  border-top: 1px solid var(--text);
+}
+.bp-page .bp-sec .bp-head .eyebrow::before {
+  content: counter(bp-chapter, decimal-leading-zero);
+  width: auto;
+  height: auto;
+  margin-right: 4px;
+  border-radius: 0;
+  background: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+.bp-page .bp-navy .bp-head:has(.eyebrow) {
+  border-top-color: rgba(var(--white-rgb), 0.3);
+}
+.bp-page .bp-navy .bp-head .eyebrow::before {
+  color: rgba(var(--white-rgb), 0.6);
+}
+.bp-head.is-center {
+  border-top: 0;
+}
+.bp-theme blockquote footer {
+  margin-top: 24px;
+  font-size: var(--fs-2xs);
+  color: var(--text-2);
 }

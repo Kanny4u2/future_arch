@@ -47,7 +47,12 @@ export default async function DonatePage() {
           </div>
         </section>
 
-        <Section id="ways" eyebrow="Ways to support" title="Funding, sponsorship and collaboration">
+        <Section
+          id="ways"
+          eyebrow="Ways to support"
+          title="Funding, sponsorship and collaboration"
+          photo={{ src: "/images/site/plot-3-house-for-sale.webp", alt: "A newly built brick family home" }}
+        >
           <Cards
             items={[
               {

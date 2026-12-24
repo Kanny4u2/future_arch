@@ -47,10 +47,23 @@ export default function HomeView({ home, themes, settings }: Props) {
       <SiteHeader />
       <main id="main">
         <Hero content={hero} />
+
         <ThemeLine>{THEME_LINE}</ThemeLine>
+
         <WhoWeAre content={home?.who} />
 
-        <Section id="focus" eyebrow="Our focus" title="People, places and planet">
+        <Figures />
+
+        <Section
+          id="focus"
+          eyebrow="Our focus"
+          title="People, places and planet"
+          photo={{
+            src: "/images/places/chandigarh-avenue.webp",
+            alt: "People on a tree-lined city avenue under yellow blossom",
+            position: "40% 50%",
+          }}
+        >
           <Cards items={FOCUS_THEMES.map((t) => ({ ...t, cta: "Explore" }))} />
         </Section>
 
@@ -58,7 +71,6 @@ export default function HomeView({ home, themes, settings }: Props) {
 
         <Section
           id="pillars"
-          tone="tint"
           eyebrow="Seven pillars"
           title="Seven pillars. One purpose."
           lead="Housing, climate, nature, people, governance and technology are inseparable in development."
@@ -66,41 +78,49 @@ export default function HomeView({ home, themes, settings }: Props) {
           <PillarCards />
         </Section>
 
-        <Figures />
+        <HowWeWork {...ADVICE_STORY} />
 
         <Section
           id="method"
           eyebrow="From research to delivery"
           title="Know the problem. Find the solution. Implement it."
+          photoSide="left"
+          photo={{
+            src: "/images/site/foundation-groundworks-jcb-workers.webp",
+            alt: "Groundworks on a housing site, with workers and a digger laying foundations",
+          }}
         >
           <Flow steps={METHOD_SHORT} label="From research to delivery, in three steps" numbered />
           <Actions className="reveal" items={[{ label: "Our approach", href: "/our-approach", variant: "outline" }]} />
         </Section>
 
-        <Presence />
-
-        <Section id="programmes" tone="tint" eyebrow="Work with us" title="Collaboration and learning">
-          <Programmes />
-        </Section>
-
-        <SupportBand title={SUPPORT.label} text={SUPPORT.text} />
-
-        <HowWeWork {...ADVICE_STORY} />
-
         <Section
           id="research"
+          tone="tint"
           eyebrow="Featured research"
           title={FEATURED_EVIDENCE.title}
           lead={FEATURED_EVIDENCE.lead}
-        >
-          <div className="bp-split">
-            <Bars {...FEATURED_EVIDENCE.chart} />
+          photo={{
+            src: "/images/donate/reservoir-drought.webp",
+            alt: "Cracked earth in a reservoir dried out by drought",
+          }}
+          aside={
             <div className="bp-split-text reveal d2">
               <p className="text-body">{FEATURED_EVIDENCE.role}</p>
               <Actions items={[{ label: "Research & policy", href: "/research" }]} />
             </div>
-          </div>
+          }
+        >
+          <Bars {...FEATURED_EVIDENCE.chart} />
         </Section>
+
+        <Presence />
+
+        <Section id="programmes" eyebrow="Work with us" title="Collaboration and learning">
+          <Programmes />
+        </Section>
+
+        <SupportBand title={SUPPORT.label} text={SUPPORT.text} />
 
         <Section
           id="goals"

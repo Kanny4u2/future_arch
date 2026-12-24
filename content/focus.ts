@@ -17,6 +17,8 @@ export type Pillar = {
   photo?: { src: string; alt: string; credit: string };
   connects?: Step[];
   priorities: Step[];
+  /** photo beside the research priorities */
+  side: { src: string; alt: string };
   sdgs: number[];
 };
 
@@ -39,6 +41,10 @@ export const PILLARS: Pillar[] = [
       { title: "Finance", text: "Affordability, access to finance, lifecycle costs" },
       { title: "Policy", text: "Land governance and viable delivery models" },
     ],
+    side: {
+      src: "/images/site/house-row-timber-door-canopies-roller.webp",
+      alt: "A row of newly built brick homes on a housing site",
+    },
     sdgs: [1, 8, 10, 11, 17],
   },
   {
@@ -57,6 +63,7 @@ export const PILLARS: Pillar[] = [
       { title: "Nature and water", text: "Ecosystems, water security, land use" },
       { title: "Regional resilience", text: "Arid and semi-arid environments" },
     ],
+    side: { src: "/images/donate/reservoir-drought.webp", alt: "Cracked earth in a reservoir dried out by drought" },
     sdgs: [6, 7, 13, 15, 17],
   },
   {
@@ -75,6 +82,7 @@ export const PILLARS: Pillar[] = [
       { title: "Climate-responsive design", text: "Shading, courtyards, ventilation" },
       { title: "Urban change", text: "Public space, regeneration and identity" },
     ],
+    side: { src: "/images/places/chandigarh-avenue.webp", alt: "A tree-lined avenue in a planned city" },
     sdgs: [9, 11, 12, 13, 15],
   },
   {
@@ -93,6 +101,10 @@ export const PILLARS: Pillar[] = [
       { title: "Livelihoods", text: "Climate vulnerability and migration" },
       { title: "Participation", text: "Community knowledge and access to services" },
     ],
+    side: {
+      src: "/images/donate/morpeth-flood.webp",
+      alt: "A flooded residential street with a rescue boat beside brick homes",
+    },
     sdgs: [1, 2, 3, 5, 10, 11],
   },
   {
@@ -111,6 +123,10 @@ export const PILLARS: Pillar[] = [
       { title: "Low-carbon delivery", text: "Materials, energy and resource efficiency" },
       { title: "Infrastructure", text: "Resilience and maintenance" },
     ],
+    side: {
+      src: "/images/site/red-steel-frame-wide-view.webp",
+      alt: "A steel building frame going up on a construction site",
+    },
     sdgs: [7, 8, 9, 11, 12, 13],
   },
   {
@@ -129,6 +145,10 @@ export const PILLARS: Pillar[] = [
       { title: "Institutional capacity", text: "Roles, coordination and accountability" },
       { title: "Evaluation", text: "Evidence for decision-making and learning" },
     ],
+    side: {
+      src: "/images/places/chandigarh-secretariat.webp",
+      alt: "A large modernist government building above trees",
+    },
     sdgs: [10, 11, 13, 16, 17],
   },
   {
@@ -147,6 +167,10 @@ export const PILLARS: Pillar[] = [
       { title: "Modelling", text: "Energy, buildings and climate scenarios" },
       { title: "Responsible innovation", text: "Data quality, validation and equitable access" },
     ],
+    side: {
+      src: "/images/site/aerial-site-overview-triconnex-van.webp",
+      alt: "A wide view across a housing site at groundworks stage",
+    },
     sdgs: [4, 7, 9, 11, 12],
   },
 ];
