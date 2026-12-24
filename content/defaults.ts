@@ -86,7 +86,7 @@ export const FALLBACK_HOME: HomeContent = {
   hero: {
     title: "We help plan safer homes",
     accent: "for families on low incomes",
-    text: "FutureARCH is a charity. We advise governments, councils and NGOs on homes that can stand up to floods, heat and drought.",
+    text: "FutureARCH advises governments, councils and NGOs on homes that can stand up to floods, heat and drought.",
     primary: "Free consultation",
     secondary: "What we do",
   },
@@ -105,7 +105,7 @@ export const FALLBACK_HOME: HomeContent = {
 
 export const FALLBACK_ABOUT: AboutContent = {
   intro: {
-    title: "We are a charity that gives advice on safer homes.",
+    title: "We give advice on safer homes.",
     accent: "We started in London in 2022.",
     intro: about.FOUNDER.intro,
     profile: about.FOUNDER.profile,

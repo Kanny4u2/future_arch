@@ -4,7 +4,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import SectionHeading from "@/components/ui/SectionHeading";
 import DonateForm from "@/components/sections/DonateForm";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
-import { CHARITY } from "@/content/site";
+import { GIVING } from "@/content/site";
 import { Cards, Section, ThemeLine, Actions } from "@/components/blocks/blocks";
 import { SUPPORT, THEME_LINE } from "@/content/focus";
 import { getSiteSettings } from "@/lib/wp";
@@ -89,11 +89,11 @@ export default async function DonatePage() {
               <div className="dn-card reveal d2">
                 <h3 className="heading-card">Make a donation</h3>
                 <p className="dn-lead">You can give £1 or more.</p>
-                <DonateForm email={settings.contact.email} donateUrl={CHARITY.donateUrl} />
+                <DonateForm email={settings.contact.email} donateUrl={GIVING.donateUrl} />
               </div>
             </div>
             <p className="dn-legal reveal">
-              FutureARCH is a charity{CHARITY.number ? ` (no. ${CHARITY.number})` : ""}. Questions?{" "}
+              {"Questions? "}
               <a href={`mailto:${settings.contact.email}`}>{settings.contact.email}</a>
             </p>
           </div>

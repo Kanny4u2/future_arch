@@ -3,7 +3,7 @@ import Logo from "@/components/ui/Logo";
 import { SOCIAL_ICONS } from "@/components/icons/social";
 import { cx, reveal } from "@/lib/classnames";
 import { telHref } from "@/lib/maps";
-import { CHARITY, FOOTER_COLUMNS } from "@/content/site";
+import { FOOTER_COLUMNS, GIVING } from "@/content/site";
 import { SUPPORT, THEME_LINE } from "@/content/focus";
 import { FALLBACK_SITE, type SiteSettings } from "@/content/defaults";
 
@@ -20,8 +20,7 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
             </a>
             <p className="foot-about">{settings.footerAbout}</p>
             <p className="foot-charity">
-              {CHARITY.statement}
-              {CHARITY.number && ` Registered charity no. ${CHARITY.number}.`} <a href="/donate">{SUPPORT.label}</a>
+              {GIVING.statement} <a href="/donate">{SUPPORT.label}</a>
             </p>
             <p className="foot-charity">
               {THEME_LINE}

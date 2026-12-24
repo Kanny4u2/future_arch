@@ -48,14 +48,12 @@ export const FOOTER_COLUMNS: { title: string; links: Link[] }[] = [
 ];
 
 /**
- * Charity status. Set NEXT_PUBLIC_CHARITY_NUMBER to show the registration number site-wide, and
- * NEXT_PUBLIC_DONATE_URL to send the Donate button to a real payment page (JustGiving, Stripe, GoCardless…).
+ * Support Our Mission. FutureARCH is not a registered charity, so nothing on the site may say it is.
+ * Set NEXT_PUBLIC_DONATE_URL to send the support form to a real payment page (Stripe, GoCardless…).
  * Until then, gifts are arranged by email.
  */
-export const CHARITY = {
-  label: "Charity",
-  statement: "FutureARCH is a charity. We give advice on safer homes for people on low incomes.",
-  number: process.env.NEXT_PUBLIC_CHARITY_NUMBER ?? "",
+export const GIVING = {
+  statement: "FutureARCH gives advice on safer homes for people on low incomes.",
   donateUrl: process.env.NEXT_PUBLIC_DONATE_URL ?? "",
 };
 
