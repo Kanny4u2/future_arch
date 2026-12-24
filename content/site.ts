@@ -7,17 +7,45 @@ import type { Link } from "./types";
  */
 
 export const MAIN_NAV: Link[] = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Our Work", href: "/work" },
-  { label: "Events", href: "/events" },
-  { label: "Blog", href: "/blog" },
-  { label: "Free consultation", href: "/contact" },
-  { label: "Donate", href: "/donate" },
+  { label: "About", href: "/about" },
+  { label: "Our Focus", href: "/our-focus" },
+  { label: "Research", href: "/research" },
+  { label: "Global Engagement", href: "/global-engagement" },
+  { label: "Work With Us", href: "/work-with-us" },
 ];
 
 /** Every menu link. */
 export const MAIN_NAV_LINKS: Link[] = MAIN_NAV;
+
+/** Footer columns (the blueprint puts the SDG page and Knowledge Hub here). */
+export const FOOTER_COLUMNS: { title: string; links: Link[] }[] = [
+  {
+    title: "About",
+    links: [
+      { label: "About us", href: "/about" },
+      { label: "Our approach", href: "/our-approach" },
+      { label: "Leadership & governance", href: "/about/leadership" },
+      { label: "Our focus", href: "/our-focus" },
+      { label: "Research & policy", href: "/research" },
+      { label: "Our work", href: "/work" },
+      { label: "Events", href: "/events" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
+  {
+    title: "Engage",
+    links: [
+      { label: "Global engagement", href: "/global-engagement" },
+      { label: "Global dialogue", href: "/global-dialogue" },
+      { label: "Knowledge hub", href: "/knowledge" },
+      { label: "FutureARCH Academy", href: "/academy" },
+      { label: "Sustainable Development Goals", href: "/sdg" },
+      { label: "Work with us", href: "/work-with-us" },
+      { label: "Free consultation", href: "/contact" },
+      { label: "Support our mission", href: "/donate" },
+    ],
+  },
+];
 
 /**
  * Charity status. Set NEXT_PUBLIC_CHARITY_NUMBER to show the registration number site-wide, and
@@ -26,8 +54,7 @@ export const MAIN_NAV_LINKS: Link[] = MAIN_NAV;
  */
 export const CHARITY = {
   label: "Charity",
-  statement:
-    "FutureARCH is a charity. We give advice on safer homes for people on low incomes.",
+  statement: "FutureARCH is a charity. We give advice on safer homes for people on low incomes.",
   number: process.env.NEXT_PUBLIC_CHARITY_NUMBER ?? "",
   donateUrl: process.env.NEXT_PUBLIC_DONATE_URL ?? "",
 };

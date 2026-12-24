@@ -55,7 +55,7 @@ export default function DonateForm({ email, donateUrl }: { email: string; donate
         </label>
       )}
       <button type="button" className="btn btn-primary dn-go" disabled={!valid} onClick={go}>
-        Donate {summary}
+        Support Our Mission {summary}
       </button>
       <p className="dn-note">
         {donateUrl ? "You’ll continue to our secure payment page." : "This opens an email to our team, who will send giving details."}

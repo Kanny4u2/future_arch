@@ -5,13 +5,13 @@ import { MAIN_NAV_LINKS } from "@/content/site";
 import SiteHeader from "./SiteHeader";
 
 describe("SiteHeader", () => {
-  it("renders every main nav link, with Home marked active", () => {
+  it("renders every main nav link, with none active on the homepage", () => {
     render(<SiteHeader />);
     const menu = document.getElementById("menu")!;
     for (const link of MAIN_NAV_LINKS) {
       expect(menu.querySelector(`a[href="${link.href}"]`)).toHaveTextContent(link.label);
     }
-    expect(menu.querySelector("a.active")).toHaveTextContent("Home");
+    expect(menu.querySelector("a.active")).toBeNull();
   });
 
   it("turns solid after scrolling past 60px", () => {
@@ -40,7 +40,7 @@ describe("SiteHeader", () => {
     expect(menu).toHaveClass("open");
     expect(burger).toHaveClass("open");
 
-    await user.click(screen.getByRole("link", { name: "Our Work" }));
+    await user.click(screen.getByRole("link", { name: "Our Focus" }));
     expect(menu).not.toHaveClass("open");
     expect(burger).not.toHaveClass("open");
   });

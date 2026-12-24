@@ -5,15 +5,21 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import DonateForm from "@/components/sections/DonateForm";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { CHARITY } from "@/content/site";
+import { Cards, Section, ThemeLine, Actions } from "@/components/blocks/blocks";
+import { SUPPORT, THEME_LINE } from "@/content/focus";
 import { getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
-  title: "Donate | FutureARCH",
-  description: "FutureARCH is a charity. Your gift helps us study safer homes and give advice on them.",
+  title: "Support Our Mission | FutureARCH",
+  description: SUPPORT.text,
 };
 
 const USES = [
-  { title: "Research and advice", text: "We study how homes can cope with floods, heat and drought, and share what we learn. We do not build homes.", img: "/images/donate/flood-rescue.webp" },
+  {
+    title: "Research and advice",
+    text: "We study how homes can cope with floods, heat and drought, and share what we learn. We do not build homes.",
+    img: "/images/donate/flood-rescue.webp",
+  },
 ];
 
 export default async function DonatePage() {
@@ -32,14 +38,40 @@ export default async function DonatePage() {
               tone="dark"
               title={
                 <>
-                  {"Donate to "}
-                  <span className="accent">FutureARCH</span>
+                  {"Support Our "}
+                  <span className="accent">Mission</span>
                 </>
               }
-              description={CHARITY.statement}
+              description={SUPPORT.text}
             />
           </div>
         </section>
+
+        <Section id="ways" eyebrow="Ways to support" title="Funding, sponsorship and collaboration">
+          <Cards
+            items={[
+              {
+                title: "Funding",
+                text: "Support research towards affordable housing, environmental protection and resilient communities.",
+                href: "/contact?topic=support",
+                cta: "Discuss funding",
+              },
+              {
+                title: "Sponsorship",
+                text: "Sponsor a global dialogue, an event or the proposed 2027 summer school.",
+                href: "/contact?topic=support",
+                cta: "Discuss sponsorship",
+              },
+              {
+                title: "Institutional collaboration",
+                text: "Work with us on a specific research or policy question, with shared objectives.",
+                href: "/work-with-us",
+                cta: "Work with us",
+              },
+            ]}
+          />
+          <Actions items={[{ label: "Contact us", href: "/contact?topic=support" }]} />
+        </Section>
 
         <section className="dn" id="give">
           <div className="container">
@@ -66,6 +98,7 @@ export default async function DonatePage() {
             </p>
           </div>
         </section>
+        <ThemeLine>{THEME_LINE}</ThemeLine>
       </main>
       <SiteFooter settings={settings} />
       <RevealOnScroll />

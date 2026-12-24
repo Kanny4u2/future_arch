@@ -3,13 +3,11 @@ import Logo from "@/components/ui/Logo";
 import { SOCIAL_ICONS } from "@/components/icons/social";
 import { cx, reveal } from "@/lib/classnames";
 import { telHref } from "@/lib/maps";
-import type { Link } from "@/content/types";
-import { CHARITY, MAIN_NAV } from "@/content/site";
+import { CHARITY, FOOTER_COLUMNS } from "@/content/site";
+import { SUPPORT, THEME_LINE } from "@/content/focus";
 import { FALLBACK_SITE, type SiteSettings } from "@/content/defaults";
 
-const COLUMNS: { title: string; links: Link[] }[] = [{ title: "Menu", links: MAIN_NAV }];
-
-/** Brand and contact, the menu column, then copyright and privacy (back to top is the floating button). */
+/** Brand and theme line, the link columns, contact, then copyright and privacy (back to top is the floating button). */
 export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: SiteSettings }) {
   const { contact: CONTACT, social: SOCIAL_LINKS, copyright: COPYRIGHT } = settings;
   return (
@@ -23,8 +21,10 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
             <p className="foot-about">{settings.footerAbout}</p>
             <p className="foot-charity">
               {CHARITY.statement}
-              {CHARITY.number && ` Registered charity no. ${CHARITY.number}.`}{" "}
-              <a href="/donate">Donate</a>
+              {CHARITY.number && ` Registered charity no. ${CHARITY.number}.`} <a href="/donate">{SUPPORT.label}</a>
+            </p>
+            <p className="foot-charity">
+              {THEME_LINE}
             </p>
             {SOCIAL_LINKS.length > 0 && (
               <div className="socials">
@@ -37,7 +37,7 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
             )}
           </div>
 
-          {COLUMNS.map((c, i) => (
+          {FOOTER_COLUMNS.map((c, i) => (
             <nav key={c.title} className={cx("foot-col", reveal(i + 1))} aria-label={c.title}>
               <h5>{c.title}</h5>
               {c.links.map((l) => (

@@ -20,7 +20,7 @@ export default function Closing({ content = FALLBACK_HOME.closing }: { content?:
             Get a free consultation
           </a>{" "}
           <a href="/donate" className="btn btn-outline light">
-            Donate
+            Support Our Mission
           </a>
         </div>
       </div>

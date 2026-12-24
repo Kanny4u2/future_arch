@@ -1,0 +1,291 @@
+import type { ReactNode } from "react";
+import SectionHeading from "@/components/ui/SectionHeading";
+import WithArrow from "@/components/ui/WithArrow";
+import { cx } from "@/lib/classnames";
+import type { Step } from "@/content/focus";
+import { SDG_DISCLAIMER, SDG_LINKS, SDG_NAMES, sdgIcon } from "@/content/sdg";
+
+/*
+ * Building blocks for the blueprint pages (styles/blocks.css).
+ * Every page is: PageHero, then Sections holding Cards, Flow, Bars, SdgRow and Actions.
+ */
+
+export type Action = { label: string; href: string; variant?: "primary" | "outline" };
+
+/** Buttons. On dark backgrounds the outline button turns light. */
+export function Actions({ items, dark = false, className }: { items: Action[]; dark?: boolean; className?: string }) {
+  return (
+    <div className={cx("bp-actions", className)}>
+      {items.map((a, i) => {
+        const primary = (a.variant ?? (i === 0 ? "primary" : "outline")) === "primary";
+        return (
+          <a
+            key={a.href + a.label}
+            href={a.href}
+            className={cx("btn", primary ? "btn-primary" : "btn-outline", dark && !primary && "light")}
+          >
+            <WithArrow>{a.label}</WithArrow>
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+type HeroProps = {
+  title: ReactNode;
+  lead?: ReactNode;
+  eyebrow?: string;
+  /** background photo; `credit` shows under the hero as a small caption */
+  photo?: { src: string; credit?: string; position?: string };
+  actions?: Action[];
+};
+
+/** Dark page header with an optional photo behind it. */
+export function PageHero({ title, lead, eyebrow, photo, actions }: HeroProps) {
+  return (
+    <section className={cx("bp-hero on-dark", photo && "has-photo")}>
+      {photo && (
+        <img
+          className="bp-hero-bg"
+          src={photo.src}
+          alt=""
+          decoding="async"
+          fetchPriority="high"
+          style={photo.position ? { objectPosition: photo.position } : undefined}
+        />
+      )}
+      <div className="bp-hero-shade" aria-hidden="true" />
+      <div className="container">
+        <SectionHeading as="h1" size="display" tone="dark" eyebrow={eyebrow} title={title} description={lead} />
+        {actions && <Actions items={actions} dark className="reveal d3" />}
+      </div>
+      {photo?.credit && <p className="bp-credit container">{photo.credit}</p>}
+    </section>
+  );
+}
+
+type SectionProps = {
+  id?: string;
+  title?: ReactNode;
+  eyebrow?: string;
+  lead?: ReactNode;
+  tone?: "white" | "tint" | "navy";
+  align?: "left" | "center";
+  children?: ReactNode;
+  className?: string;
+};
+
+/** A page section with an optional heading. */
+export function Section({
+  id,
+  title,
+  eyebrow,
+  lead,
+  tone = "white",
+  align = "left",
+  children,
+  className,
+}: SectionProps) {
+  return (
+    <section id={id} className={cx("bp-sec", `bp-${tone}`, tone === "navy" && "on-dark", className)}>
+      <div className="container">
+        {(title || eyebrow) && (
+          <SectionHeading
+            className="bp-head"
+            eyebrow={eyebrow}
+            title={title ?? ""}
+            description={lead}
+            align={align}
+            tone={tone === "navy" ? "dark" : "light"}
+          />
+        )}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export type CardItem = Step & { href?: string; cta?: string; tag?: string; img?: { src: string; alt: string } };
+
+/** A grid of short cards. `numbered` puts 01, 02… on each; a card with `href` is a link. */
+export function Cards({
+  items,
+  cols = 3,
+  numbered = false,
+  className,
+}: {
+  items: CardItem[];
+  cols?: 2 | 3 | 4;
+  numbered?: boolean;
+  className?: string;
+}) {
+  return (
+    <ul className={cx("bp-cards", `bp-cols-${cols}`, className)}>
+      {items.map((c, i) => {
+        const body = (
+          <>
+            {c.img && <img className="bp-card-img" src={c.img.src} alt={c.img.alt} loading="lazy" decoding="async" />}
+            <div className="bp-card-body">
+              {numbered && <span className="bp-num">{String(i + 1).padStart(2, "0")}</span>}
+              {c.tag && <span className="bp-tag">{c.tag}</span>}
+              <h3 className="heading-card">{c.title}</h3>
+              <p className="text-small">{c.text}</p>
+              {c.href && c.cta && (
+                <span className="txtlink">
+                  <WithArrow>{c.cta}</WithArrow>
+                </span>
+              )}
+            </div>
+          </>
+        );
+        return (
+          <li key={c.title} className={cx("bp-card reveal", `d${(i % 4) + 1}`, c.href && "is-link")}>
+            {c.href ? <a href={c.href}>{body}</a> : body}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Steps joined by arrows: blue, then teal, then green (the blueprint's diagram colours). */
+export function Flow({ steps, label, numbered = false }: { steps: Step[]; label: string; numbered?: boolean }) {
+  return (
+    <ol className="bp-flow" aria-label={label}>
+      {steps.map((s, i) => (
+        <li key={s.title} className={cx("bp-flow-step reveal", `d${i + 1}`)}>
+          <strong>
+            {numbered && <span className="bp-flow-n">{String(i + 1).padStart(2, "0")}</span>}
+            {s.title}
+          </strong>
+          <span>{s.text}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Horizontal percentage bars with the source and its limits underneath. */
+export function Bars({
+  rows,
+  source,
+  label,
+}: {
+  /** `key` marks the one figure that carries the accent; the rest stay neutral */
+  rows: { label: string; value: number; key?: boolean }[];
+  source: string;
+  label: string;
+}) {
+  // one number format per chart: if any value has a decimal, all get one
+  const digits = rows.some((r) => !Number.isInteger(r.value)) ? 1 : 0;
+  return (
+    <figure className="bp-bars">
+      <ul aria-label={label}>
+        {rows.map((r) => (
+          <li key={r.label}>
+            <span className="bp-bar-label">{r.label}</span>
+            <span className="bp-bar-track">
+              <span className={cx("bp-bar", r.key && "is-key")} style={{ width: `${r.value}%` }} />
+              <span className="bp-bar-value">{`${r.value.toFixed(digits)}%`}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="bp-bar-scale" aria-hidden="true">
+        {[0, 25, 50, 75, 100].map((t) => (
+          <span key={t}>{`${t}%`}</span>
+        ))}
+      </p>
+      <figcaption>{source}</figcaption>
+    </figure>
+  );
+}
+
+/** Official SDG icons, intact, each linked to nothing (they are alignment, not proof of impact). */
+export function SdgRow({ goals, size = "md" }: { goals: number[]; size?: "sm" | "md" }) {
+  return (
+    <ul className={cx("bp-sdgs", `is-${size}`)}>
+      {goals.map((n) => (
+        <li key={n}>
+          {}
+          <img
+            src={sdgIcon(n)}
+            alt={`Goal ${n}: ${SDG_NAMES[n]}`}
+            width={466}
+            height={466}
+            loading="lazy"
+            decoding="async"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The UN disclaimer, required wherever SDG icons are shown. */
+export function SdgNotice() {
+  return (
+    <p className="bp-sdg-notice">
+      {SDG_DISCLAIMER}{" "}
+      {SDG_LINKS.map((l, i) => (
+        <span key={l.href}>
+          {i > 0 && " | "}
+          <a href={l.href} target="_blank" rel="noopener">
+            {l.label}
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** Related goals block used at the foot of pillar and project pages. */
+export function RelatedGoals({ goals }: { goals: number[] }) {
+  return (
+    <div className="bp-related">
+      <h3 className="heading-sub">Related global goals</h3>
+      <SdgRow goals={goals} size="sm" />
+      <SdgNotice />
+    </div>
+  );
+}
+
+/** A short status label: published / under development / proposed. */
+export function Status({ children }: { children: string }) {
+  return <span className={cx("bp-status", `is-${children.toLowerCase().replace(/\s+/g, "-")}`)}>{children}</span>;
+}
+
+/** Small italic caption for diagrams and figures. */
+export function Note({ children }: { children: ReactNode }) {
+  return <p className="bp-note">{children}</p>;
+}
+
+/** The fundamental theme of FutureARCH, as a quiet full-width statement. */
+export function ThemeLine({ children }: { children: string }) {
+  return (
+    <section className="bp-theme" aria-label="Our fundamental theme">
+      <div className="container">
+        <blockquote className="reveal">
+          <p>{children}</p>
+        </blockquote>
+      </div>
+    </section>
+  );
+}
+
+/** Support Our Mission: funding, sponsorship and institutional collaboration, by conversation. */
+export function SupportBand({ title, text }: { title: string; text: string }) {
+  return (
+    <Section tone="navy" className="bp-support" align="center" title={title} lead={text}>
+      <Actions
+        className="is-center reveal d3"
+        dark
+        items={[
+          { label: "Contact us", href: "/contact?topic=support" },
+          { label: "Ways to support", href: "/donate" },
+        ]}
+      />
+    </Section>
+  );
+}

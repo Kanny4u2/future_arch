@@ -7,6 +7,7 @@ import { spaced } from "@/components/ui/spaced";
 import { useScrolled } from "@/hooks/useScrolled";
 import { cx } from "@/lib/classnames";
 import { MAIN_NAV } from "@/content/site";
+import { SUPPORT } from "@/content/focus";
 
 /** Fixed top bar: logo, main menu (burger on small screens), and CTA. */
 export default function SiteHeader({ current = "/" }: { current?: string }) {
@@ -31,16 +32,22 @@ export default function SiteHeader({ current = "/" }: { current?: string }) {
           {spaced(
             MAIN_NAV,
             (link) => (
-              <a href={link.href} className={link.href === current ? "active" : undefined}>
+              <a
+                href={link.href}
+                className={current === link.href || current.startsWith(`${link.href}/`) ? "active" : undefined}
+              >
                 {link.label}
               </a>
             ),
             (link) => link.label,
           )}
+          <a href="/donate" className="nav-menu-cta">
+            {SUPPORT.label}
+          </a>
         </nav>
         <div className="nav-right">
           <a className="btn btn-primary btn-sm nav-cta-btn" href="/donate">
-            <WithArrow>Donate</WithArrow>
+            <WithArrow>{SUPPORT.label}</WithArrow>
           </a>
           <button
             className={cx("burger", menuOpen && "open")}

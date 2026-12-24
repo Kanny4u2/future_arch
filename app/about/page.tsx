@@ -9,10 +9,13 @@ import Clients from "@/components/sections/clients/Clients";
 import WithArrow from "@/components/ui/WithArrow";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { getAbout, getEvents, getHome, getSiteSettings } from "@/lib/wp";
+import { Cards, Section, ThemeLine } from "@/components/blocks/blocks";
+import { THEME_LINE } from "@/content/focus";
 
 export const metadata: Metadata = {
   title: "About Us | FutureARCH",
-  description: "Who we are, what we want, and who runs FutureARCH.",
+  description:
+    "People, places and planet. FutureARCH is a UK-based initiative connecting research, policy and international cooperation for sustainable human settlements.",
 };
 
 function More({ children }: { children: ReactNode }) {
@@ -54,6 +57,28 @@ export default async function AboutPage() {
           </div>
         </section>
 
+        <Section
+          id="people-places-planet"
+          eyebrow="People, places and planet"
+          title="Research, policy and international cooperation"
+          lead="FutureARCH is a UK-based initiative connecting research, policy and international cooperation for sustainable human settlements."
+        >
+          <div className="bp-pair">
+            <div className="reveal">
+              <h3>Our vision</h3>
+              <p>
+                Safe, adequate and affordable homes within resilient communities and a protected natural environment.
+              </p>
+            </div>
+            <div className="reveal d1">
+              <h3>Our mission</h3>
+              <p>Connect seven research pillars through a practical research-to-delivery method.</p>
+            </div>
+          </div>
+        </Section>
+
+        <ThemeLine>{THEME_LINE}</ThemeLine>
+
         <section className="ab" id="vision">
           <div className="container">
             <div className="ab-intro">
@@ -92,7 +117,14 @@ export default async function AboutPage() {
         <section className="ab-founder" id="founder" aria-labelledby="founder-title">
           <div className="container ab-founder-grid">
             <figure className="ab-founder-photo reveal">
-              <img src="/images/founder-portrait.webp" alt={intro.name} width="625" height="652" loading="lazy" decoding="async" />
+              <img
+                src="/images/founder-portrait.webp"
+                alt={intro.name}
+                width="625"
+                height="652"
+                loading="lazy"
+                decoding="async"
+              />
             </figure>
             <div className="ab-founder-text">
               <h2 id="founder-title" className="heading-section reveal">
@@ -112,10 +144,22 @@ export default async function AboutPage() {
         <section className="ab-band" aria-label="FutureARCH at events">
           <div className="container ab-band-grid">
             {[
-              { src: "/images/gallery/working-session.webp", alt: "People in a working session around a meeting table", caption: "Working session" },
-              { src: "/images/gallery/wuf13-delegation.webp", alt: "FutureARCH delegation at the World Urban Forum", caption: "World Urban Forum, Baku" },
+              {
+                src: "/images/gallery/working-session.webp",
+                alt: "People in a working session around a meeting table",
+                caption: "Working session",
+              },
+              {
+                src: "/images/gallery/wuf13-delegation.webp",
+                alt: "FutureARCH delegation at the World Urban Forum",
+                caption: "World Urban Forum, Baku",
+              },
               { src: "/images/theme/cop31-venue-hall.webp", alt: "Inside the COP31 venue", caption: "Inside COP31" },
-              { src: "/images/theme/cop31-expo-tower.webp", alt: "The Expo tower at the COP31 venue in Antalya", caption: "COP31, Antalya" },
+              {
+                src: "/images/theme/cop31-expo-tower.webp",
+                alt: "The Expo tower at the COP31 venue in Antalya",
+                caption: "COP31, Antalya",
+              },
             ].map((p, i) => (
               <figure key={p.src} className={`ab-shot reveal d${i}`}>
                 <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
@@ -158,6 +202,34 @@ export default async function AboutPage() {
             </ol>
           </div>
         </section>
+
+        <Section id="contribute" eyebrow="What we contribute" title="Research, policy and cooperation">
+          <Cards
+            items={[
+              { title: "Research", text: "Evidence and comparative learning" },
+              { title: "Policy", text: "Recommendations decision-makers can use" },
+              { title: "Cooperation", text: "Expert dialogue and practical exploration" },
+            ]}
+          />
+          <Cards
+            cols={2}
+            className="bp-more"
+            items={[
+              {
+                title: "Our approach",
+                text: "Know the problem. Find the solution. Implement it. Six stages connect evidence to practical action.",
+                href: "/our-approach",
+                cta: "Our approach",
+              },
+              {
+                title: "Leadership & governance",
+                text: "Expertise with accountability: research, professional practice and public-policy experience.",
+                href: "/about/leadership",
+                cta: "Leadership & governance",
+              },
+            ]}
+          />
+        </Section>
 
         <section className="ab" id="founder-details">
           <div className="container ab-stack">
@@ -216,9 +288,7 @@ export default async function AboutPage() {
                       <li key={e.title}>
                         <span className="ab-date">{`${e.date} (${e.format === "Online" ? "online" : e.format})`}</span>
                         <strong>{e.title}</strong>
-                        <span className="text-body">
-                          {e.text}
-                        </span>
+                        <span className="text-body">{e.text}</span>
                       </li>
                     ))}
                   </ul>

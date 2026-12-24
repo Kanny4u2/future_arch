@@ -6,9 +6,9 @@ const FONTS =
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Anton&display=swap";
 
 export const metadata: Metadata = {
-  title: "FutureARCH: advice on safer homes",
+  title: "FutureARCH: research into action for people, places and planet",
   description:
-    "FutureARCH is a charity. We give advice on safer homes for people on low incomes.",
+    "FutureARCH is a UK-based initiative connecting research, policy and international cooperation for sustainable human settlements.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import PageShell from "@/components/blocks/PageShell";
+import { Actions, Cards, Flow, PageHero, Section, SupportBand } from "@/components/blocks/blocks";
+import { Programmes } from "@/components/blocks/diagrams";
+import { SUPPORT } from "@/content/focus";
+
+export const metadata: Metadata = {
+  title: "Work With Us | FutureARCH",
+  description:
+    "Research and policy cooperation grounded in a specific question, shared objectives and clear responsibilities.",
+};
+
+/** Blueprint page 18. No promises of consulting capacity, grant funding or partner commitments. */
+export default function WorkWithUsPage() {
+  return (
+    <PageShell current="/work-with-us">
+      <PageHero
+        eyebrow="Work with us"
+        title="Let’s work on a real challenge"
+        lead="We welcome research and policy cooperation grounded in a specific question, shared objectives and clear responsibilities."
+        actions={[{ label: "Start a conversation", href: "/contact" }]}
+      />
+
+      <Section id="collaboration" eyebrow="Programmes" title="Collaboration and learning">
+        <Programmes />
+      </Section>
+
+      <Section id="who" tone="tint" eyebrow="Who we work with" title="Four kinds of partner">
+        <Cards
+          cols={4}
+          items={[
+            {
+              title: "Government & development institutions",
+              text: "Evidence, policy questions and pilot feasibility",
+            },
+            { title: "Universities & researchers", text: "Comparative research and academic exchange" },
+            { title: "Industry & professionals", text: "Practical innovation, construction and evaluation" },
+            { title: "Civil society & communities", text: "Local priorities, knowledge and meaningful participation" },
+          ]}
+        />
+      </Section>
+
+      <Section id="start" eyebrow="How to start" title="Three steps to begin">
+        <Flow
+          numbered
+          label="How to start"
+          steps={[
+            { title: "Share the challenge", text: "Tell us the problem and context" },
+            { title: "Explore together", text: "Agree scope and potential contribution" },
+            { title: "Plan next steps", text: "Define resources, roles and outcomes" },
+          ]}
+        />
+        <Actions items={[{ label: "Start a conversation", href: "/contact" }]} />
+      </Section>
+
+      <SupportBand title={SUPPORT.label} text={SUPPORT.text} />
+    </PageShell>
+  );
+}

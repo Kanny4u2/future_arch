@@ -77,7 +77,8 @@ export type PrivacyContent = { updated: string; sections: { title: string; paras
 export const FALLBACK_SITE: SiteSettings = {
   contact: CONTACT,
   social: SOCIAL_LINKS,
-  footerAbout: "We give advice. We do not build homes.",
+  footerAbout:
+    "A UK-based initiative connecting research, policy and international cooperation for sustainable human settlements.",
   copyright: COPYRIGHT,
 };
 
