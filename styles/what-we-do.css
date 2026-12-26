@@ -55,7 +55,8 @@
   color: var(--white);
 }
 .cat:first-child h3 {
-  font-size: var(--fs-h2);
+  /* the client's longer theme names (Dec 2026) need room: one size down from a section title */
+  font-size: var(--fs-h3);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-heading);
 }

@@ -87,6 +87,21 @@
   color: var(--white);
   white-space: nowrap;
 }
+/* a label never runs past its photo: on the small phone tiles a long place name wraps to two lines */
+.who-photo figcaption {
+  max-width: calc(100% - 24px);
+}
+@media (max-width: 480px) {
+  .who-photo figcaption {
+    left: 8px;
+    bottom: 8px;
+    max-width: calc(100% - 16px);
+    padding: 6px 10px;
+    border-radius: 10px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+}
 /* every photo label carries the same green dot */
 .hero .hero-caption::before,
 .who-photo figcaption::before,

@@ -60,7 +60,7 @@ export default function Gallery() {
           tone="dark"
           title={
             <>
-              Photos <span className="accent">and posters</span>
+              Global Engagement <span className="accent">&amp; Field Insights</span>
             </>
           }
           description="Events we went to and building sites we visited."

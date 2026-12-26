@@ -42,7 +42,7 @@ export const VISION = {
   lead: "We want people on low incomes to have a safe home they can afford.",
   sections: [
     {
-      title: "Better towns",
+      title: "Sustainable Urban Development",
       paras: ["More people are moving to towns and cities. Good planning means there are enough homes, jobs and services for them."],
     },
     {

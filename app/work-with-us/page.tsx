@@ -52,7 +52,6 @@ export default function WorkWithUsPage() {
 
       <Section id="start" eyebrow="How to start" title="Three steps to begin">
         <Flow
-          numbered
           label="How to start"
           steps={[
             { title: "Share the challenge", text: "Tell us the problem and context" },

@@ -135,10 +135,10 @@
 }
 .region-card {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "num country role"
-    "num places places";
+    "country role"
+    "places places";
   align-items: baseline;
   column-gap: 16px;
   row-gap: 4px;
@@ -193,10 +193,10 @@
   }
   .region-card {
     grid-template-areas:
-      "num country"
-      "num role"
-      "num places";
-    grid-template-columns: 28px minmax(0, 1fr);
+      "country"
+      "role"
+      "places";
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -290,10 +290,10 @@
 }
 @media (max-width: 760px) {
   .region-card {
-    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "num country role"
-      "num places places";
+      "country role"
+      "places places";
     padding-block: 14px;
   }
   .region-role {

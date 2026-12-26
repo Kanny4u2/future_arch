@@ -1,6 +1,5 @@
 /**
  * Figure captions for photos shown beside text (Section `photo`). Plain and factual: only places we know.
- * The section shows them as "Fig. N  caption", numbered down the page like a report.
  */
 export const PHOTO_CAPTIONS: Record<string, string> = {
   "/images/places/chandigarh-avenue.webp": "A tree-lined avenue, Chandigarh. Supplied reference photograph",

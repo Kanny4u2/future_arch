@@ -58,11 +58,22 @@ export default function HomeView({ home, themes, settings }: Props) {
           id="focus"
           eyebrow="Our focus"
           title="People, places and planet"
-          photo={{
-            src: "/images/places/chandigarh-avenue.webp",
-            alt: "People on a tree-lined city avenue under yellow blossom",
-            position: "40% 50%",
-          }}
+          photo={[
+            {
+              src: "/images/places/integrated-urban-development.webp",
+              alt: "A tree-lined road with a bus lane beside a curved apartment building",
+              title: "Integrated Urban Development",
+              caption:
+                "Connecting housing, public transport and green infrastructure to create sustainable and accessible cities.",
+            },
+            {
+              src: "/images/places/nature-based-urban-solutions.webp",
+              alt: "A wide paved footpath under a canopy of street trees",
+              title: "Nature-Based Urban Solutions",
+              caption:
+                "Integrating urban greenery and pedestrian-friendly public spaces to enhance climate resilience, wellbeing and quality of life.",
+            },
+          ]}
         >
           <Cards items={FOCUS_THEMES.map((t) => ({ ...t, cta: "Explore" }))} />
         </Section>
@@ -90,7 +101,7 @@ export default function HomeView({ home, themes, settings }: Props) {
             alt: "Groundworks on a housing site, with workers and a digger laying foundations",
           }}
         >
-          <Flow steps={METHOD_SHORT} label="From research to delivery, in three steps" numbered />
+          <Flow steps={METHOD_SHORT} label="From research to delivery, in three steps" />
           <Actions className="reveal" items={[{ label: "Our approach", href: "/our-approach", variant: "outline" }]} />
         </Section>
 

@@ -17,7 +17,6 @@ export function MethodCycle({ expandable = true }: { expandable?: boolean }) {
             {expandable ? (
               <details>
                 <summary>
-                  <span className="bp-cycle-n">{i + 1}</span>
                   <strong>{s.title}</strong>
                   <span>{s.text}</span>
                 </summary>
@@ -25,7 +24,6 @@ export function MethodCycle({ expandable = true }: { expandable?: boolean }) {
               </details>
             ) : (
               <div className="bp-cycle-static">
-                <span className="bp-cycle-n">{i + 1}</span>
                 <strong>{s.title}</strong>
                 <span>{s.text}</span>
               </div>
@@ -64,7 +62,6 @@ export function PillarCards() {
       {PILLARS.map((p, i) => (
         <li key={p.slug} className={cx("reveal", `d${(i % 4) + 1}`)}>
           <a href={pillarHref(p)}>
-            <span className="bp-num">{String(i + 1).padStart(2, "0")}</span>
             <span className="bp-pillar-text">
               <h3 className="heading-card">{p.name}</h3>
               <span className="text-small">{p.title}</span>

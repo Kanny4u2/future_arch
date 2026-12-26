@@ -173,6 +173,21 @@ h4 {
   letter-spacing: var(--ls-heading);
   color: var(--text);
 }
+/* client request (Dec 2026): every word of a heading starts with a capital letter */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.heading-display,
+.heading-section,
+.heading-sub,
+.heading-card,
+.bp-cycle strong,
+.bp-flow-step strong {
+  text-transform: capitalize;
+}
 section {
   padding-block: var(--space-section);
 }

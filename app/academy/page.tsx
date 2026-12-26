@@ -96,7 +96,6 @@ export default function AcademyPage() {
 
       <Section id="how" eyebrow="How learning can work" title="Identify, co-design, evaluate">
         <Flow
-          numbered
           label="How learning can work"
           steps={[
             { title: "Identify need", text: "Partner identifies audience and practical challenge" },

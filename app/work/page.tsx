@@ -17,8 +17,6 @@ export const metadata: Metadata = {
   description: "The five things FutureARCH studies and gives advice on.",
 };
 
-const pad = (n: number) => String(n + 1).padStart(2, "0");
-
 export default async function WorkPage() {
   const [themes, home, settings] = await Promise.all([getThemes(), getHome(), getSiteSettings()]);
   return (
@@ -52,10 +50,15 @@ export default async function WorkPage() {
               t.dark ? (
                 <article key={t.title} id={t.anchor} className={cx("work-card work-finance on-dark", reveal(i % 3))}>
                   <div className="work-photo">
-                    <img src="/images/site/plot-3-house-for-sale.webp" alt="A finished family home" loading="lazy" width="1600" height="1200" />
+                    <img
+                      src="/images/site/plot-3-house-for-sale.webp"
+                      alt="A finished family home"
+                      loading="lazy"
+                      width="1600"
+                      height="1200"
+                    />
                   </div>
                   <div className="work-body">
-                    <span className="work-num">{pad(i)}</span>
                     <span className="cat-ic">{CATEGORY_ICONS[t.icon]}</span>
                     <h2 className="heading-card">{t.title}</h2>
                     {t.text && <p className="text-body">{t.text}</p>}
@@ -65,10 +68,10 @@ export default async function WorkPage() {
                         <span className="ab-close">Show less</span>
                       </summary>
                       <ul className="work-list">
-                      {t.focusAreas.map((s) => (
-                        <li key={s}>{s}</li>
-                      ))}
-                    </ul>
+                        {t.focusAreas.map((s) => (
+                          <li key={s}>{s}</li>
+                        ))}
+                      </ul>
                     </details>
                   </div>
                 </article>
@@ -77,11 +80,9 @@ export default async function WorkPage() {
                   {t.image && (
                     <div className="work-photo">
                       <img src={t.image.src} alt={t.image.alt} loading="lazy" width="1600" height="1000" />
-                      <span className="work-num">{pad(i)}</span>
                     </div>
                   )}
                   <div className="work-body">
-                    {!t.image && <span className="work-num">{pad(i)}</span>}
                     <span className="cat-ic">{CATEGORY_ICONS[t.icon]}</span>
                     <h2 className="heading-card">{t.title}</h2>
                     {t.text && <p className="text-body">{t.text}</p>}
@@ -91,10 +92,10 @@ export default async function WorkPage() {
                         <span className="ab-close">Show less</span>
                       </summary>
                       <ul className="work-list">
-                      {t.focusAreas.map((s) => (
-                        <li key={s}>{s}</li>
-                      ))}
-                    </ul>
+                        {t.focusAreas.map((s) => (
+                          <li key={s}>{s}</li>
+                        ))}
+                      </ul>
                     </details>
                   </div>
                 </article>

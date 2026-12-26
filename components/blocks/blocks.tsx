@@ -75,14 +75,36 @@ type SectionProps = {
   align?: "left" | "center";
   children?: ReactNode;
   className?: string;
-  /** a photo beside the text: heading and content on one side, the photo on the other */
-  photo?: SidePhoto;
+  /** a photo beside the text: heading and content on one side, the photo on the other; two photos sit side by side */
+  photo?: SidePhoto | SidePhoto[];
   photoSide?: "left" | "right";
   /** content shown under the photo */
   aside?: ReactNode;
 };
 
-export type SidePhoto = { src: string; alt: string; caption?: string; position?: string };
+/** `title` shows in bold before the caption */
+export type SidePhoto = { src: string; alt: string; title?: string; caption?: string; position?: string };
+
+function SideFigure({ photo, className }: { photo: SidePhoto; className?: string }) {
+  const caption = photo.caption ?? PHOTO_CAPTIONS[photo.src];
+  return (
+    <figure className={cx("bp-side-photo reveal", className)}>
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        loading="lazy"
+        decoding="async"
+        style={photo.position ? { objectPosition: photo.position } : undefined}
+      />
+      {(photo.title || caption) && (
+        <figcaption>
+          {photo.title && <strong>{photo.title}</strong>}
+          {caption && <span>{caption}</span>}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 /** A page section with an optional heading. */
 export function Section({
@@ -108,28 +130,25 @@ export function Section({
       tone={tone === "navy" ? "dark" : "light"}
     />
   );
+  const photos = photo ? (Array.isArray(photo) ? photo : [photo]) : [];
   return (
     <section id={id} className={cx("bp-sec", `bp-${tone}`, tone === "navy" && "on-dark", className)}>
-      {photo ? (
+      {photos.length > 0 ? (
         <div className={cx("container bp-with-photo", photoSide === "left" && "is-left")}>
           <div className="bp-with-photo-text">
             {heading}
             {children}
           </div>
           <div className="bp-with-photo-side">
-            <figure className="bp-side-photo reveal d2">
-              { }
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                decoding="async"
-                style={photo.position ? { objectPosition: photo.position } : undefined}
-              />
-              {(photo.caption ?? PHOTO_CAPTIONS[photo.src]) && (
-                <figcaption>{photo.caption ?? PHOTO_CAPTIONS[photo.src]}</figcaption>
-              )}
-            </figure>
+            {photos.length === 1 ? (
+              <SideFigure photo={photos[0]} className="d2" />
+            ) : (
+              <div className="bp-side-photos">
+                {photos.map((p, i) => (
+                  <SideFigure key={p.src} photo={p} className={`d${i + 2}`} />
+                ))}
+              </div>
+            )}
             {aside}
           </div>
         </div>
@@ -145,7 +164,7 @@ export function Section({
 
 export type CardItem = Step & { href?: string; cta?: string; tag?: string; img?: { src: string; alt: string } };
 
-/** A grid of short cards. `numbered` puts 01, 02… on each; a card with `href` is a link. */
+/** A grid of short cards; a card with `href` is a link. */
 export function Cards({
   items,
   cols = 3,

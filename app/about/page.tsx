@@ -96,7 +96,6 @@ export default async function AboutPage() {
             <div className="ab-cards ab-three">
               {VISION.sections.map((v, i) => (
                 <article key={v.title} className="ab-card reveal">
-                  <span className="ab-num">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="heading-card">{v.title}</h3>
                   <p className="text-body">{v.paras[0]}</p>
                   {v.paras.length > 1 && (
@@ -188,7 +187,6 @@ export default async function AboutPage() {
                 const [first, ...rest] = m.text.length > 160 ? m.text.split(/(?<=\.)\s+/) : [m.text];
                 return (
                   <li key={m.title} className="ab-card reveal">
-                    <span className="ab-num">{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="heading-card">{m.title}</h3>
                     <p className="text-body">{first}</p>
                     {rest.length > 0 && (

@@ -187,26 +187,13 @@
 .bp-card-body {
   position: relative;
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   column-gap: 8px;
   row-gap: 8px;
   flex: 1;
   padding-top: 20px;
   border-top: 1px solid var(--text);
-}
-.bp-card-body::before {
-  content: counter(bp-card, decimal-leading-zero);
-  grid-row: 1 / span 4;
-  font-family: var(--font-heading);
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-semibold);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.9;
-  color: var(--brand);
-}
-.bp-card-body > * {
-  grid-column: 2;
 }
 .bp-card-body .text-small {
   max-width: 40ch;
@@ -378,7 +365,7 @@
 .bp-cycle summary,
 .bp-cycle-static {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto;
   grid-template-rows: auto auto;
   column-gap: 16px;
   row-gap: 4px;
@@ -395,7 +382,7 @@
 }
 .bp-cycle summary::after {
   content: "+";
-  grid-area: 1 / 3 / 3;
+  grid-area: 1 / 2 / 3;
   font-size: var(--fs-h4);
   line-height: 1;
   color: var(--text-2);
@@ -422,7 +409,7 @@
 }
 .bp-cycle summary > span:last-of-type,
 .bp-cycle-static > span:last-child {
-  grid-column: 2;
+  grid-column: 1;
   font-size: var(--fs-2xs);
   color: var(--text-2);
 }
@@ -547,7 +534,7 @@
 }
 .bp-pillars a {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 20px;
+  grid-template-columns: minmax(0, 1fr) 20px;
   align-items: center;
   gap: 16px;
   padding-block: 24px;
@@ -962,7 +949,6 @@
   gap: 12px;
   flex: 1;
   margin: 0;
-  counter-increment: bp-fig;
 }
 .bp-side-photo img {
   flex: 1;
@@ -975,16 +961,39 @@
 }
 .bp-side-photo figcaption {
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+  gap: 4px;
   font-size: var(--fs-2xs);
   color: var(--text-2);
 }
-.bp-side-photo figcaption::before {
-  content: "Fig. " counter(bp-fig);
-  flex: none;
+.bp-side-photo figcaption strong {
   font-weight: var(--fw-semibold);
-  font-variant-numeric: tabular-nums;
   color: var(--text);
+}
+/* two photos side by side, each with its own caption */
+.bp-side-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.bp-side-photos .bp-side-photo {
+  flex: none;
+}
+.bp-side-photos .bp-side-photo img {
+  flex: none;
+  aspect-ratio: 3 / 5;
+  min-height: 0;
+}
+/* phones keep the pair side by side (stacked, two tall photos took a whole screen each) */
+@media (max-width: 520px) {
+  .bp-side-photos {
+    gap: 12px;
+  }
+  .bp-side-photos .bp-side-photo img {
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-md);
+  }
 }
 /* content beside a photo is narrower: cards stack, four-up grids become two-up, flows run downwards */
 .bp-with-photo .bp-cols-3,
@@ -1036,33 +1045,20 @@
 
 /* ---------- chapter heads: each new section opens like a report chapter ---------- */
 main {
-  counter-reset: bp-chapter bp-fig;
+  counter-reset: bp-chapter;
 }
 /* card numbers run on through a section, even across two lists */
 .bp-sec {
   counter-reset: bp-card;
 }
-/* chapter rules and numbers only on the all-new pages (PageShell); mixed pages keep the site's label style */
+/* chapter rules only on the all-new pages (PageShell); mixed pages keep the site's label style */
 .bp-page .bp-sec .bp-head:has(.eyebrow) {
   counter-increment: bp-chapter;
   padding-top: 20px;
   border-top: 1px solid var(--text);
 }
-.bp-page .bp-sec .bp-head .eyebrow::before {
-  content: counter(bp-chapter, decimal-leading-zero);
-  width: auto;
-  height: auto;
-  margin-right: 4px;
-  border-radius: 0;
-  background: none;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-2);
-}
 .bp-page .bp-navy .bp-head:has(.eyebrow) {
   border-top-color: rgba(var(--white-rgb), 0.3);
-}
-.bp-page .bp-navy .bp-head .eyebrow::before {
-  color: rgba(var(--white-rgb), 0.6);
 }
 .bp-head.is-center {
   border-top: 0;
@@ -1082,12 +1078,20 @@ main {
   border-top-color: var(--divider);
 }
 .bp-with-photo :is(.bp-cols-2, .bp-cols-3) .bp-card-body {
-  grid-template-columns: 40px minmax(0, 1fr) 24px;
+  grid-template-columns: minmax(0, 1fr) 24px;
   row-gap: 4px;
   padding-block: 20px;
 }
+/* a card without a link has no arrow, so its text takes the full row */
+.bp-with-photo :is(.bp-cols-2, .bp-cols-3) .bp-card:not(.is-link) .bp-card-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* title and text always in the wide column; only the arrow sits in the narrow one */
+.bp-with-photo :is(.bp-cols-2, .bp-cols-3) .bp-card-body > :not(.txtlink) {
+  grid-column: 1;
+}
 .bp-with-photo :is(.bp-cols-2, .bp-cols-3) .bp-card-body .txtlink {
-  grid-column: 3;
+  grid-column: 2;
   grid-row: 1 / span 2;
   align-self: center;
   justify-self: end;

@@ -50,8 +50,8 @@ async function PillarContent({ params }: Pick<PageProps<"/our-focus/[slug]">, "p
 
       <Section
         tone={pillar.connects ? "tint" : "white"}
-        eyebrow="Research priorities"
-        title="What we look at"
+        eyebrow={pillar.name}
+        title="Research Priorities"
         photo={pillar.side}
         photoSide="left"
       >
