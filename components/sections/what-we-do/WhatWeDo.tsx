@@ -13,9 +13,11 @@ export default function WhatWeDo({ themes = FALLBACK_THEMES }: { themes?: WorkTh
             <CategoryCard key={t.title} theme={t} />
           ))}
         </div>
-        <a href="/work" className="txtlink">
-          <WithArrow>See our work in full</WithArrow>
-        </a>
+        <div className="wwd-more">
+          <a href="/work" className="btn btn-primary">
+            <WithArrow>See our work in full</WithArrow>
+          </a>
+        </div>
       </div>
     </section>
   );

@@ -23,7 +23,9 @@ export default function HowWeWork({
           </svg>
           {steps.map((r, i) => (
             <li key={r.title} className="why-step reveal" style={{ "--i": i } as React.CSSProperties}>
-              <span className="why-node" aria-hidden="true" />
+              <span className="why-node" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <article className="why-card has-photo">
                 <div className="wc-photo">
                   <img src={r.photo} alt="" loading="lazy" decoding="async" />
