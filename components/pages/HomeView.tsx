@@ -3,7 +3,6 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import Hero from "@/components/sections/Hero";
 import WhoWeAre from "@/components/sections/WhoWeAre";
 import WhatWeDo from "@/components/sections/what-we-do/WhatWeDo";
-import Figures from "@/components/sections/Figures";
 import Presence from "@/components/sections/presence/Presence";
 import HowWeWork from "@/components/sections/how-we-work/HowWeWork";
 import Closing from "@/components/sections/Closing";
@@ -52,8 +51,6 @@ export default function HomeView({ home, themes, settings }: Props) {
 
         <WhoWeAre content={home?.who} />
 
-        <Figures />
-
         <Section
           id="focus"
           eyebrow="Our focus"
@@ -85,6 +82,7 @@ export default function HomeView({ home, themes, settings }: Props) {
           eyebrow="Seven pillars"
           title="Seven pillars. One purpose."
           lead="Housing, climate, nature, people, governance and technology are inseparable in development."
+          align="center"
         >
           <PillarCards />
         </Section>
@@ -127,7 +125,7 @@ export default function HomeView({ home, themes, settings }: Props) {
 
         <Presence />
 
-        <Section id="programmes" eyebrow="Work with us" title="Collaboration and learning">
+        <Section id="programmes" eyebrow="Work with us" title="Collaboration and learning" align="center">
           <Programmes />
         </Section>
 

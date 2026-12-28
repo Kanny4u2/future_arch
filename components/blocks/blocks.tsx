@@ -295,12 +295,28 @@ export function SdgNotice() {
   );
 }
 
-/** Related goals block used at the foot of pillar and project pages. */
-export function RelatedGoals({ goals }: { goals: number[] }) {
+/** Related goals block used at the foot of pillar and project pages: text and buttons beside the icons, the UN notice underneath. */
+export function RelatedGoals({ goals, actions }: { goals: number[]; actions?: Action[] }) {
   return (
-    <div className="bp-related">
-      <h3 className="heading-sub">Related global goals</h3>
-      <SdgRow goals={goals} size="sm" />
+    <div className="bp-related reveal">
+      <div className="bp-related-main">
+        <div className="bp-related-text">
+          <p className="eyebrow">Sustainable Development Goals</p>
+          <h3 className="heading-sub">Related global goals</h3>
+          <p className="text-body">
+            This work supports {goals.length} of the 17 UN goals:{" "}
+            {goals.map((n, i) => (
+              <span key={n}>
+                {i > 0 && (i === goals.length - 1 ? " and " : ", ")}
+                {SDG_NAMES[n]?.toLowerCase()}
+              </span>
+            ))}
+            .
+          </p>
+          {actions && <Actions items={actions} />}
+        </div>
+        <SdgRow goals={goals} size="sm" />
+      </div>
       <SdgNotice />
     </div>
   );

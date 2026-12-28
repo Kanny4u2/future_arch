@@ -93,7 +93,7 @@ export const FALLBACK_HOME: HomeContent = {
   who: {
     title: "Who",
     accent: "we are",
-    text: "We give advice. We do not build homes. Floods, heat and drought hurt poor families the most. We study how to protect their homes and share what we learn.",
+    text: "FutureARCH is a UK-based initiative connecting research, policy and international cooperation to advance affordable housing, climate resilience, environmental protection and sustainable human settlements.",
   },
   closing: {
     title: "Get a free",

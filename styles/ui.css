@@ -448,13 +448,17 @@ nav {
   outline: 2px solid var(--white);
   outline-offset: 3px;
 }
+/* WhatsApp: the official rounded-square icon fills the button */
 .fab-whatsapp {
   right: 20px;
-  color: var(--white);
-  background: #25d366;
+  overflow: hidden;
+  border-radius: 24%;
+  background: transparent;
 }
-.fab-whatsapp:hover {
-  background: #1ebe5b;
+.fab-whatsapp img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 /* Donate: a heart, stacked above WhatsApp */
 .fab-donate {

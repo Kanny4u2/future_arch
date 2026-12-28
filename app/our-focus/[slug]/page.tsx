@@ -59,9 +59,9 @@ async function PillarContent({ params }: Pick<PageProps<"/our-focus/[slug]">, "p
       </Section>
 
       <Section tone={pillar.connects ? "white" : "tint"}>
-        <RelatedGoals goals={pillar.sdgs} />
-        <Actions
-          items={[
+        <RelatedGoals
+          goals={pillar.sdgs}
+          actions={[
             { label: "Explore related research", href: "/research" },
             {
               label: "Discuss collaboration",

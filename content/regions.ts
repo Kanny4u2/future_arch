@@ -56,7 +56,7 @@ export const REGIONS: Region[] = [
   {
     id: "ca",
     role: "Event on public spaces",
-    country: "Canada",
+    country: "America",
     city: "Toronto",
     places: "Toronto, Global Placemaking Summit",
     lon: -79.38,

@@ -10,7 +10,7 @@ export const PHOTO_CAPTIONS: Record<string, string> = {
   "/images/site/aerial-site-overview-triconnex-van.webp": "A housing site at groundworks stage, UK",
   "/images/site/man-hivis-completed-housing-street.webp": "A street of newly built homes, UK",
   "/images/site/plot-3-house-for-sale.webp": "A newly built family home, UK",
-  "/images/donate/reservoir-drought.webp": "A reservoir dried out by drought",
+  "/images/donate/reservoir-drought.webp": "A parched section of the Wayoh Reservoir at Edgworth near Bolton, northwest England, on August 1, 2018. PAUL ELLIS/AFP/Getty Images",
   "/images/donate/flood-rescue.webp": "Flood rescue on a residential street",
   "/images/donate/morpeth-flood.webp": "A flooded residential street",
   "/images/theme/group-photo-unlabelled.webp": "Delegates at an international meeting",

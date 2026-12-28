@@ -763,12 +763,80 @@
   color: var(--brand);
   text-decoration: underline;
 }
+/* Related goals: one panel, text and buttons on the left, the icons on the right, the UN notice as a quiet footer */
 .bp-related {
+  border: 1px solid var(--divider);
+  box-shadow: 0 10px 30px rgba(var(--dark-rgb), 0.06);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  overflow: hidden;
+}
+.bp-tint .bp-related {
+  background: var(--white);
+}
+.bp-related-main {
   display: grid;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px);
+}
+.bp-related-text {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.bp-related-text .eyebrow,
+.bp-related-text .heading-sub,
+.bp-related-text .text-body {
+  margin: 0;
+}
+.bp-related-text .text-body {
+  max-width: 52ch;
+  color: var(--text-2);
+}
+.bp-related-text .bp-actions {
+  margin-top: 10px;
+}
+.bp-related .bp-sdgs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  max-width: calc(5 * 96px + 4 * 10px);
+}
+.bp-related .bp-sdgs img {
+  width: 96px;
+  box-shadow: 0 6px 18px rgba(var(--dark-rgb), 0.12);
+  transition: transform 0.3s var(--ease);
+}
+.bp-related .bp-sdgs li:hover img {
+  transform: translateY(-3px);
 }
 .bp-related .bp-sdg-notice {
-  margin-top: 0;
+  margin: 0;
+  max-width: none;
+  padding: 18px clamp(24px, 4vw, 48px);
+  border-top: 1px solid var(--divider);
+}
+@media (max-width: 860px) {
+  .bp-related-main {
+    grid-template-columns: 1fr;
+  }
+  .bp-related .bp-sdgs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 96px));
+    gap: 8px;
+    max-width: none;
+  }
+  .bp-related .bp-sdgs img {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-related .bp-sdgs img {
+    transition: none;
+  }
 }
 
 /* ---------- support band ---------- */
