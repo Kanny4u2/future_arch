@@ -56,10 +56,12 @@ export const CONTACT = {
 };
 
 /**
- * FutureARCH social profiles. Empty until the client sends the real profile links (Revision Brief, 29 Dec 2026:
+ * FutureARCH social profiles: only real profiles the client has confirmed (Revision Brief, 29 Dec 2026:
  * "use our actual social media links, or leave the icons out until they are ready"). The footer hides the row
  * while this list is empty. Add entries like { label: "LinkedIn", href: "https://www.linkedin.com/company/…", icon: "linkedin" }.
  */
-export const SOCIAL_LINKS: { label: string; href: string; icon: SocialIconName }[] = [];
+export const SOCIAL_LINKS: { label: string; href: string; icon: SocialIconName }[] = [
+  { label: "Instagram", href: "https://www.instagram.com/future.arch.uk/", icon: "instagram" },
+];
 
 export const COPYRIGHT = "© 2026 FutureARCH";
