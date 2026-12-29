@@ -1528,51 +1528,81 @@ main {
 }
 .fe-chart li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: 16px;
-  row-gap: 10px;
-  padding-block: 16px;
-  border-bottom: 1px solid var(--divider);
+  gap: 8px;
+  padding-block: 14px;
 }
 .fe-label {
   font-size: var(--fs-body);
   line-height: var(--lh-snug);
   color: var(--text);
 }
-.fe-value {
-  font-family: var(--font-heading);
-  font-size: var(--fs-h4);
-  font-weight: var(--fw-medium);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
+/* the client's mockup: a thick bar on a pale track, the figure just past the end of the bar */
+.fe-bar-row {
+  position: relative;
+  display: block;
+  height: 44px;
 }
 .fe-bar {
-  grid-column: 1 / -1;
+  position: absolute;
+  inset: 0;
   display: block;
-  height: 10px;
-  /* faint quarter gridlines so the bar reads against the scale */
+  /* quarter gridlines, matching the 0–25–50–75–100% scale */
   background:
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--text) 14%, transparent) 0 1px, transparent 1px 25%),
-    color-mix(in srgb, var(--text) 5%, transparent);
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), color-mix(in srgb, var(--text) 12%, transparent) calc(25% - 1px) 25%),
+    color-mix(in srgb, var(--brand) 7%, var(--white));
 }
 .fe-bar span {
   display: block;
+  width: var(--v);
   height: 100%;
-  background: color-mix(in srgb, var(--text) 30%, transparent);
+  background: var(--fe-c, var(--brand));
 }
-/* the headline finding carries the brand green; the others stay neutral */
-.fe-chart li:first-child .fe-bar span {
-  background: var(--brand);
+/* three tones of the site green, so the rows read apart; the headline finding is the strongest */
+.fe-chart li:nth-child(1) { --fe-c: var(--brand); }
+.fe-chart li:nth-child(2) { --fe-c: color-mix(in srgb, var(--brand) 55%, var(--brand-deep)); }
+.fe-chart li:nth-child(3) { --fe-c: color-mix(in srgb, var(--brand) 60%, #2b7a86); }
+.fe-value {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--v) + 12px);
+  transform: translateY(-50%);
+  font-family: var(--font-heading);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-deep);
+  white-space: nowrap;
+}
+/* a long bar leaves no room after it on narrow screens: the figure moves inside the bar's end, in white */
+@container fe (max-width: 560px) {
+  .fe-chart li:first-child .fe-value {
+    left: auto;
+    right: calc(100% - var(--v) + 12px);
+    color: var(--white);
+  }
+}
+.fe-chart ul {
+  container: fe / inline-size;
 }
 .fe-axis {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 8px;
+  position: relative;
+  height: 20px;
+  margin-top: 10px;
   font-size: var(--fs-2xs);
   font-variant-numeric: tabular-nums;
   color: var(--text-2);
+}
+.fe-axis span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+.fe-axis span:first-child {
+  transform: none;
+}
+.fe-axis span:last-child {
+  transform: translateX(-100%);
 }
 .fe-source {
   margin: 14px 0 0;

@@ -15,12 +15,15 @@ export const FEATURED_EVIDENCE = {
   chart: {
     label: "Survey results, percentage of respondents",
     rows: [
-      { label: "Reported experiencing heatwaves", value: 84.6, key: true },
-      { label: "Awareness of climate change", value: 18 },
-      { label: "Limited or no access to safe drinking water", value: 64.6 },
+      { label: "Reported heatwaves", value: 84.6, key: true },
+      { label: "Aware of climate change", value: 18 },
+      { label: "Rare or no access to safe drinking water", value: 64.6 },
     ],
     // limited/no access combines "rare" (58%) and "no" (6.6%) access in the executive summary, pp. 1–3
-    source: "Source: LGF/PPI, Impact of Climate Change. Purposive sample; findings are not nationally representative.",
+    source:
+      "Source: LGF/PPI, Impact of Climate Change, executive summary; 1,016 respondents across 17 districts in Pakistan. Purposive sample; not nationally representative.",
+    /** Revision Brief, 29 Dec 2026 */
+    contribution: "Founder’s contribution: review and foreword; not a FutureARCH field survey.",
   },
 };
 

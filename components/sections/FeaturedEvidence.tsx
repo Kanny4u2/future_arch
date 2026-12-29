@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { Actions } from "@/components/blocks/blocks";
 import { FEATURED_EVIDENCE } from "@/content/research";
@@ -31,19 +32,23 @@ export default function FeaturedEvidence() {
               {chart.rows.map((r) => (
                 <li key={r.label}>
                   <span className="fe-label">{r.label}</span>
-                  <span className="fe-value">{`${r.value.toFixed(digits)}%`}</span>
-                  <span className="fe-bar" aria-hidden="true">
-                    <span style={{ width: `${r.value}%` }} />
+                  {/* a thick bar on the 0–100% scale, the figure set just past its end (client's mockup) */}
+                  <span className="fe-bar-row" style={{ "--v": `${r.value}%` } as CSSProperties}>
+                    <span className="fe-bar" aria-hidden="true">
+                      <span />
+                    </span>
+                    <span className="fe-value">{`${Number.isInteger(r.value) ? r.value : r.value.toFixed(digits)}%`}</span>
                   </span>
                 </li>
               ))}
             </ul>
             <div className="fe-axis" aria-hidden="true">
-              <span>0%</span>
-              <span>50%</span>
-              <span>100%</span>
+              {[0, 25, 50, 75, 100].map((t) => (
+                <span key={t} style={{ left: `${t}%` }}>{`${t}%`}</span>
+              ))}
             </div>
             <p className="fe-source">{chart.source}</p>
+            <p className="fe-source">{chart.contribution}</p>
           </figure>
 
           <figure className="fe-photo reveal d2">
