@@ -554,12 +554,20 @@
   transition: transform 0.4s var(--ease);
 }
 @media (max-width: 480px) {
+  /* phones: a smaller thumbnail leaves the names room, so they break on whole phrases */
   .bp-pillars a {
-    grid-template-columns: 88px minmax(0, 1fr) 18px;
+    grid-template-columns: 64px minmax(0, 1fr) 16px;
     gap: 14px;
+    padding-block: 16px;
   }
   .bp-pillar-img {
-    width: 88px;
+    width: 64px;
+    aspect-ratio: 1;
+  }
+  .bp-pillars .heading-card,
+  .bp-pillar-text .text-small,
+  .bp-pillar-text p {
+    text-wrap: pretty;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -981,6 +989,22 @@
     max-width: 100%;
   }
 }
+/* phones: stacked buttons share one full width, so a pair never shows two different lengths,
+   and the tighter side padding keeps the long labels on one line */
+@media (max-width: 480px) {
+  .bp-actions {
+    flex-direction: column;
+    align-items: stretch;
+    justify-self: stretch;
+    align-self: stretch;
+  }
+  .bp-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding-inline: 18px;
+    font-size: var(--fs-sm);
+  }
+}
 
 /* homepage goals: text on the left, the four icons as one block on the right */
 /* Global goals (homepage): heading and button on the left, four goal cards on the right, the UN notice as a quiet footer */
@@ -1315,82 +1339,122 @@ main {
   align-items: center;
 }
 
-/* ---------- featured research (homepage): the three survey figures lead ---------- */
-.fe-head {
+/* ---------- featured research (homepage): text column beside a report-style figure ---------- */
+.fe-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 80px);
+  align-items: start;
 }
-.fe-head .bp-head,
-.fe-head .heading-block {
+.fe-text .bp-head,
+.fe-text .heading-block {
   margin-bottom: 0;
 }
 .fe-lead {
-  margin: 0;
-  max-width: 46ch;
+  margin: 20px 0 0;
+  max-width: 48ch;
   color: var(--text-2);
 }
-.fe-figures {
-  margin: clamp(40px, 5vw, 64px) 0 0;
+.fe-contrib {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
 }
-.fe-figures ul {
-  list-style: none;
+.fe-contrib-label {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+.fe-contrib .text-body {
+  margin: 0;
+  max-width: 52ch;
+}
+.fe-text .bp-actions {
+  margin-top: 28px;
+}
+
+/* the figure: ruled top, numbered caption, rows of label + value over a bar, one shared scale */
+.fe-side {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 48px);
+  gap: clamp(28px, 3vw, 40px);
+}
+.fe-chart {
+  margin: 0;
+  padding-top: 16px;
+  border-top: var(--rule-strong);
+}
+.fe-chart-title {
+  margin-bottom: 12px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+  color: var(--text-2);
+}
+.fe-chart-title span {
+  margin-right: 10px;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+.fe-chart ul {
+  list-style: none;
   margin: 0;
   padding: 0;
 }
-.fe-figures li {
+.fe-chart li {
   display: grid;
-  /* figure, label, bar: the bars line up even when a label wraps */
-  grid-template-rows: auto 1fr auto;
-  gap: 12px;
-  padding-top: 24px;
-  border-top: var(--rule-strong);
-}
-.fe-value {
-  font-family: var(--font-heading);
-  font-size: clamp(3rem, 5.6vw, 5rem);
-  font-weight: var(--fw-medium);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 16px;
+  row-gap: 10px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--divider);
 }
 .fe-label {
-  max-width: 26ch;
   font-size: var(--fs-body);
   line-height: var(--lh-snug);
   color: var(--text);
 }
-.fe-track {
-  display: block;
-  height: 4px;
-  margin-top: 4px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--text) 10%, transparent);
+.fe-value {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
-.fe-track span {
+.fe-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 10px;
+  /* faint quarter gridlines so the bar reads against the scale */
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--text) 14%, transparent) 0 1px, transparent 1px 25%),
+    color-mix(in srgb, var(--text) 5%, transparent);
+}
+.fe-bar span {
   display: block;
   height: 100%;
-  border-radius: inherit;
+  background: color-mix(in srgb, var(--text) 30%, transparent);
+}
+/* the headline finding carries the brand green; the others stay neutral */
+.fe-chart li:first-child .fe-bar span {
   background: var(--brand);
 }
-.fe-figures figcaption {
-  margin-top: 20px;
+.fe-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: var(--fs-2xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+.fe-source {
+  margin: 14px 0 0;
   font-size: var(--fs-2xs);
   line-height: var(--lh-relaxed);
   color: var(--text-2);
-}
-.fe-foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: center;
-  margin-top: clamp(48px, 6vw, 80px);
 }
 .fe-photo {
   margin: 0;
@@ -1398,7 +1462,7 @@ main {
 .fe-photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--radius-lg);
 }
@@ -1408,41 +1472,16 @@ main {
   line-height: var(--lh-relaxed);
   color: var(--text-2);
 }
-.fe-contrib {
-  display: grid;
-  gap: 16px;
-  justify-items: start;
-}
-.fe-contrib .eyebrow,
-.fe-contrib .text-body {
-  margin: 0;
-}
-.fe-contrib .text-body {
-  max-width: 52ch;
-}
-.fe-contrib .bp-actions {
-  margin-top: 8px;
-  flex-wrap: wrap;
-  gap: 12px;
-}
 @media (max-width: 900px) {
-  .fe-head,
-  .fe-foot {
+  .fe-grid {
     grid-template-columns: 1fr;
-  }
-  .fe-head {
-    gap: 16px;
   }
 }
-@media (max-width: 640px) {
-  .fe-figures ul {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .fe-figures li {
-    padding-block: 20px;
-  }
-  .fe-figures li + li {
-    border-top: 1px solid var(--divider);
+
+/* phones: programme text fills its lines instead of balancing them into ragged short ones */
+@media (max-width: 480px) {
+  .bp-programmes .text-body,
+  .bp-programmes p {
+    text-wrap: pretty;
   }
 }
