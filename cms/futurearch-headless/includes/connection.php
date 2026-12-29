@@ -232,7 +232,7 @@ function fah_render_connection() {
 				<?php wp_nonce_field( 'fah_replace' ); ?>
 				<input type="hidden" name="action" value="fah_replace">
 				<button class="button" type="submit">Replace with the website's current content</button>
-				<span class="description">Sets Home, About, Site settings and Events to the text the website ships with, overwriting edits made here. Events the website no longer lists go to the Bin, where they can be restored.</span>
+				<span class="description">Sets Home, Homepage sections, About, Site settings and Events to the text and photos the website ships with, overwriting edits made here. Events the website no longer lists go to the Bin, where they can be restored.</span>
 			</form>
 			<?php endif; ?>
 		</div>

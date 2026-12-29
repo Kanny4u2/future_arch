@@ -15,6 +15,8 @@ import {
 import { FALLBACK_POSTS } from "@/content/posts";
 import { EVENTS, type FutureEvent } from "@/content/events";
 import { PRIVACY_SECTIONS, PRIVACY_UPDATED } from "@/content/privacy";
+import { HOME_SECTIONS, type HomeSections } from "@/content/home-sections";
+import { mergeContent } from "@/lib/merge-content";
 
 export type { AboutContent, HomeContent, Post, PrivacyContent, SiteSettings, WorkTheme };
 
@@ -183,6 +185,41 @@ export async function getHome(): Promise<HomeContent> {
       text: str(acf, "closing_text", closing.text),
     },
   };
+}
+
+/**
+ * Every homepage section, editable in WordPress under FutureARCH → Homepage sections.
+ * Layers, lowest first: the built-in content, then the older Homepage fields (Who we are, closing band),
+ * then the section editor. Empty fields fall through to the layer below.
+ */
+export async function getHomeSections(): Promise<HomeSections> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(WP_TAG);
+  if (!WP) return HOME_SECTIONS;
+  const [home, edits] = await Promise.all([getHome(), wpHomeSections()]);
+  // only fields an editor actually changed in the older screen count, so stale starter text cannot win
+  const legacy = home === FALLBACK_HOME ? {} : {
+    who: {
+      eyebrow: `${home.who.title} ${home.who.accent}`.trim(),
+      heading: home.who.heading,
+      text: home.who.text,
+    },
+    closing: {
+      title: `${home.closing.title} ${home.closing.accent} ${home.closing.titleEnd}`.replace(/\s+/g, " ").trim(),
+      text: home.closing.text,
+    },
+  };
+  return mergeContent(mergeContent(HOME_SECTIONS, legacy), edits);
+}
+
+async function wpHomeSections(): Promise<unknown> {
+  try {
+    const res = await fetch(`${WP}/wp-json/futurearch/v1/home-sections`, { signal: AbortSignal.timeout(5000) });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getAbout(): Promise<AboutContent> {

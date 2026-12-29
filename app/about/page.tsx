@@ -8,7 +8,7 @@ import Countries from "@/components/sections/presence/Countries";
 import Clients from "@/components/sections/clients/Clients";
 import WithArrow from "@/components/ui/WithArrow";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
-import { getAbout, getEvents, getHome, getSiteSettings } from "@/lib/wp";
+import { getAbout, getEvents, getHomeSections, getSiteSettings } from "@/lib/wp";
 import { Cards, Section, ThemeLine } from "@/components/blocks/blocks";
 import { THEME_LINE } from "@/content/focus";
 import { titleCase } from "@/lib/title-case";
@@ -32,7 +32,7 @@ function More({ children }: { children: ReactNode }) {
 }
 
 export default async function AboutPage() {
-  const [about, events, home, settings] = await Promise.all([getAbout(), getEvents(), getHome(), getSiteSettings()]);
+  const [about, events, home, settings] = await Promise.all([getAbout(), getEvents(), getHomeSections(), getSiteSettings()]);
   const { intro, vision: VISION, mission: MISSION, founder } = about;
   const { qualifications: QUALIFICATIONS, research: RESEARCH } = founder;
   return (
@@ -328,7 +328,7 @@ export default async function AboutPage() {
         <Countries />
         <Clients />
 
-        <Closing content={home.closing} />
+        <Closing section={home.closing} />
       </main>
       <SiteFooter settings={settings} />
       <RevealOnScroll />

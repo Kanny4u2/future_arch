@@ -28,14 +28,17 @@ Once connected:
 | Blog list and articles                                 | **Posts**. The featured image becomes the card photo.                                         |
 | Events page, and the engagements on the About page     | **Events**                                                                                    |
 | Our Work cards, and the themes on the homepage         | **Our Work themes**. The featured image is the photo; Page Attributes → Order sets the order. |
-| Homepage hero, "Who we are" intro, closing band        | **FutureARCH → Homepage**                                                                     |
+| Every homepage section: text, links, lists and photos  | **FutureARCH → Homepage sections** (one tab per section; add, remove and reorder rows; image picker) |
+| Older homepage fields ("Who we are", closing band)     | **FutureARCH → Homepage** (still read; Homepage sections wins where both are filled)          |
 | About page: intro, portrait, vision, mission, founder  | **FutureARCH → About page**                                                                   |
 | Email, phone, address, social media links, footer text | **FutureARCH → Site settings**                                                                |
 | Privacy Notice                                         | **FutureARCH → Privacy Notice** (the normal block editor)                                     |
 
 A saved change shows on the website on its next page load.
 
-Still written in code (`content/`): the homepage figures, the globe and its region cards, "How we work", the featured cards, the gallery, the event record panel and the partner strip.
+On **Homepage sections**, a field left empty shows the website's own text (shown in grey), so the page is never blank; "Reset this section" drops the edits for one section, and **Replace with the website's current content** on the FutureARCH screen drops them all. The design (layout, colours, fonts) is not editable, so the site cannot be broken from WordPress.
+
+Still written in code (`content/`): the inner pages beyond those listed above (Our Approach, Our Focus and the pillar pages, Research, Work With Us, Support, SDGs, Academy), the globe's countries, and the visits gallery. These are the next round.
 
 ## Local development
 

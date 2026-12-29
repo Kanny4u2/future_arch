@@ -20,6 +20,7 @@ const site = await import("../content/site.ts");
 const work = await import("../content/what-we-do.ts");
 const privacy = await import("../content/privacy.ts");
 const { FALLBACK_HOME: h, FALLBACK_SITE, FALLBACK_ABOUT } = await import("../content/defaults.ts");
+const { HOME_SECTIONS: homeSections } = await import("../content/home-sections.ts");
 
 // Homepage fields, named as in the plugin's schema.
 const home = {
@@ -46,4 +47,4 @@ const defaults = {
   intro_accent: FALLBACK_ABOUT.intro.accent,
 };
 
-console.log(JSON.stringify({ about, events, site, work, privacy, home, defaults }, null, 2));
+console.log(JSON.stringify({ about, events, site, work, privacy, home, defaults, homeSections }, null, 2));

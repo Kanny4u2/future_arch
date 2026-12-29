@@ -10,7 +10,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { CATEGORY_ICONS } from "@/components/icons/services";
 import { cx, reveal } from "@/lib/classnames";
-import { getHome, getSiteSettings, getThemes } from "@/lib/wp";
+import { getHomeSections, getSiteSettings, getThemes } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const [themes, home, settings] = await Promise.all([getThemes(), getHome(), getSiteSettings()]);
+  const [themes, home, settings] = await Promise.all([getThemes(), getHomeSections(), getSiteSettings()]);
   return (
     <>
       <SiteHeader current="/work" />
@@ -109,7 +109,7 @@ export default async function WorkPage() {
         <FeaturedProjects />
         <Gallery />
 
-        <Closing content={home.closing} />
+        <Closing section={home.closing} />
       </main>
       <SiteFooter settings={settings} />
       <RevealOnScroll />

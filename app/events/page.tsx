@@ -7,7 +7,7 @@ import EngagementGallery from "@/components/sections/EngagementGallery";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { cx, reveal } from "@/lib/classnames";
-import { getEvents, getHome, getSiteSettings } from "@/lib/wp";
+import { getEvents, getHomeSections, getSiteSettings } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ const EVENT_PHOTOS = ["/images/gallery/working-session.webp", "/images/gallery/w
 const TODAY = new Date().toISOString().slice(0, 10);
 
 export default async function EventsPage() {
-  const [EVENTS, home, settings] = await Promise.all([getEvents(), getHome(), getSiteSettings()]);
+  const [EVENTS, home, settings] = await Promise.all([getEvents(), getHomeSections(), getSiteSettings()]);
   return (
     <>
       <SiteHeader current="/events" />
@@ -75,7 +75,7 @@ export default async function EventsPage() {
         </section>
         <EngagementGallery />
         <Aiser />
-        <Closing content={home.closing} />
+        <Closing section={home.closing} />
       </main>
       <SiteFooter settings={settings} />
       <RevealOnScroll />

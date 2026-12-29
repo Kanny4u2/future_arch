@@ -7,7 +7,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import WithArrow from "@/components/ui/WithArrow";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { cx, reveal } from "@/lib/classnames";
-import { getHome, getPosts, getSiteSettings } from "@/lib/wp";
+import { getHomeSections, getPosts, getSiteSettings } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const [posts, home, settings] = await Promise.all([getPosts(), getHome(), getSiteSettings()]);
+  const [posts, home, settings] = await Promise.all([getPosts(), getHomeSections(), getSiteSettings()]);
   return (
     <>
       <SiteHeader current="/blog" />
@@ -71,7 +71,7 @@ export default async function BlogPage() {
           </div>
         </section>
         <Publication />
-        <Closing content={home.closing} />
+        <Closing section={home.closing} />
       </main>
       <SiteFooter settings={settings} />
       <RevealOnScroll />

@@ -1,0 +1,23 @@
+/* FutureARCH → Homepage sections */
+.fah-home .fah-lead { max-width: 760px; font-size: 14px; }
+.fah-h-tabs { margin-top: 16px; display: flex; flex-wrap: wrap; }
+.fah-h-section { max-width: 980px; padding: 20px 24px 12px; background: #fff; border: 1px solid #dcdcde; border-top: 0; }
+.fah-h-section > .description { margin: 0 0 16px; }
+.fah-h-field { display: grid; gap: 6px; margin: 0 0 16px; }
+.fah-h-label { font-weight: 600; }
+.fah-h-field input.regular-text, .fah-h-field textarea { width: 100%; max-width: 760px; }
+.fah-h-field ::placeholder { color: #8c8f94; }
+.fah-h-group { margin: 0 0 18px; padding: 12px 16px 2px; border: 1px solid #dcdcde; border-radius: 6px; }
+.fah-h-group > legend { padding: 0 6px; font-weight: 600; }
+.fah-h-list { margin: 0 0 20px; }
+.fah-h-list > .fah-h-label { display: block; margin-bottom: 8px; }
+.fah-h-rows { display: grid; gap: 10px; margin-bottom: 10px; counter-reset: fah-row; }
+.fah-h-row { position: relative; padding: 36px 16px 2px; border: 1px solid #dcdcde; border-radius: 6px; background: #f6f7f7; counter-increment: fah-row; }
+.fah-h-row::before { content: counter(fah-row); position: absolute; top: 10px; left: 16px; font-weight: 600; color: #50575e; }
+.fah-h-row-tools { position: absolute; top: 6px; right: 8px; display: flex; gap: 4px; }
+.fah-h-image-row { display: flex; gap: 14px; align-items: flex-start; }
+.fah-h-image-row > div { flex: 1; display: grid; gap: 6px; }
+.fah-h-img-preview { width: 120px; height: 80px; object-fit: cover; border-radius: 4px; background: #e0e0e0; }
+.fah-h-image-actions { display: flex; gap: 12px; align-items: center; }
+.fah-h-reset { margin: 4px 0 12px; color: #b32d2e; }
+.fah-home-submit { position: sticky; bottom: 0; margin: 0; padding: 12px 0; background: #f0f0f1; }

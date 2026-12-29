@@ -1,7 +1,7 @@
 import HomeView from "@/components/pages/HomeView";
-import { getHome, getSiteSettings, getThemes } from "@/lib/wp";
+import { getHomeSections, getSiteSettings, getThemes } from "@/lib/wp";
 
 export default async function HomePage() {
-  const [home, themes, settings] = await Promise.all([getHome(), getThemes(), getSiteSettings()]);
-  return <HomeView home={home} themes={themes} settings={settings} />;
+  const [sections, themes, settings] = await Promise.all([getHomeSections(), getThemes(), getSiteSettings()]);
+  return <HomeView sections={sections} themes={themes} settings={settings} />;
 }

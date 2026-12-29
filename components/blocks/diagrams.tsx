@@ -25,13 +25,23 @@ export function PillarHub() {
 }
 
 /** Seven tappable topic cards (under the hub, and on the homepage). */
-export function PillarCards() {
+export type PillarItem = { name: string; caption: string; image: string; href: string };
+
+const PILLAR_ITEMS: PillarItem[] = PILLARS.map((p) => ({
+  name: p.name,
+  caption: p.caption,
+  image: p.side.src,
+  href: pillarHref(p),
+}));
+
+/** The pillars as a contents list. The homepage passes its edited rows; other pages use the pillar data. */
+export function PillarCards({ items = PILLAR_ITEMS }: { items?: PillarItem[] }) {
   return (
     <ol className="bp-pillars" aria-label="Contents: the seven pillars">
-      {PILLARS.map((p, i) => (
-        <li key={p.slug} className={cx("reveal", `d${(i % 4) + 1}`)}>
-          <a href={pillarHref(p)}>
-            <img className="bp-pillar-img" src={p.side.src} alt="" loading="lazy" decoding="async" />
+      {items.map((p, i) => (
+        <li key={p.name + i} className={cx("reveal", `d${(i % 4) + 1}`)}>
+          <a href={p.href}>
+            {p.image && <img className="bp-pillar-img" src={p.image} alt="" loading="lazy" decoding="async" />}
             <span className="bp-pillar-text">
               <h3 className="heading-card">{titleCase(p.name)}</h3>
               <span className="text-small">{p.caption}</span>
@@ -45,14 +55,34 @@ export function PillarCards() {
 }
 
 /** Research & Academic Collaboration and the 2027 summer schools, as in the client's reference screenshot. */
-export function Programmes() {
+export type ProgrammeItem = {
+  title: string;
+  text: string;
+  cta: string;
+  href: string;
+  image: string;
+  alt: string;
+  caption: string;
+};
+
+const PROGRAMME_ITEMS: ProgrammeItem[] = PROGRAMMES.map((p) => ({
+  title: p.title,
+  text: p.text,
+  cta: p.cta,
+  href: p.href,
+  image: p.img.src,
+  alt: p.img.alt,
+  caption: p.img.caption ?? "",
+}));
+
+export function Programmes({ items = PROGRAMME_ITEMS }: { items?: ProgrammeItem[] }) {
   return (
     <ul className="bp-programmes">
-      {PROGRAMMES.map((p, i) => (
-        <li key={p.title} className={cx("reveal", `d${i + 1}`)}>
+      {items.map((p, i) => (
+        <li key={p.title + i} className={cx("reveal", `d${(i % 3) + 1}`)}>
           <figure className="bp-programme-photo">
-            <img src={p.img.src} alt={p.img.alt} loading="lazy" decoding="async" />
-            {p.img.caption && <figcaption>{p.img.caption}</figcaption>}
+            {p.image && <img src={p.image} alt={p.alt} loading="lazy" decoding="async" />}
+            {p.caption && <figcaption>{p.caption}</figcaption>}
           </figure>
           <div>
             <h3 className="heading-card">{titleCase(p.title)}</h3>

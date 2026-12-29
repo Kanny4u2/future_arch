@@ -278,9 +278,11 @@ export function SdgRow({ goals, size = "md" }: { goals: number[]; size?: "sm" | 
 
 /** Goals with a line each on how FutureARCH contributes (homepage). Icons stay intact and unlinked. */
 export function GoalCards({ goals }: { goals: { n: number; text: string }[] }) {
+  // only real goal numbers have official UN artwork
+  const valid = goals.filter((g) => Number.isInteger(g.n) && g.n >= 1 && g.n <= 17);
   return (
     <ul className="bp-goal-cards">
-      {goals.map((g, i) => (
+      {valid.map((g, i) => (
         <li key={g.n} className={cx("reveal", `d${(i % 4) + 1}`)}>
           <img src={sdgIcon(g.n)} alt={`Goal ${g.n}: ${SDG_NAMES[g.n]}`} width={466} height={466} loading="lazy" decoding="async" />
           <p className="text-small">{g.text}</p>
@@ -345,13 +347,13 @@ export function Note({ children }: { children: ReactNode }) {
 }
 
 /** The fundamental theme of FutureARCH, as a quiet full-width statement. */
-export function ThemeLine({ children }: { children: string }) {
+export function ThemeLine({ children, label = "Our founding principle" }: { children: string; label?: string }) {
   return (
     <section className="bp-theme" aria-label="Our fundamental theme">
       <div className="container">
         <blockquote className="reveal">
           <p>{children}</p>
-          <footer>Our founding principle</footer>
+          {label && <footer>{label}</footer>}
         </blockquote>
       </div>
     </section>
@@ -359,12 +361,20 @@ export function ThemeLine({ children }: { children: string }) {
 }
 
 /** Support Our Mission: funding, sponsorship and institutional collaboration, by enquiry (no payments yet). */
-export function SupportBand() {
+export type SupportContent = {
+  title: string;
+  text: string;
+  body: string;
+  actions: { label: string; href: string }[];
+  photo: string;
+};
+
+export function SupportBand({ content = SUPPORT }: { content?: SupportContent }) {
   return (
-    <Section tone="navy" className="bp-support" align="center" title={SUPPORT.title} lead={SUPPORT.text}>
-      <img className="bp-support-bg" src={SUPPORT.photo} alt="" loading="lazy" decoding="async" />
-      <p className="text-body bp-support-body reveal d2">{SUPPORT.body}</p>
-      <Actions className="is-center reveal d3" dark items={SUPPORT.actions} />
+    <Section tone="navy" className="bp-support" align="center" title={content.title} lead={content.text}>
+      {content.photo && <img className="bp-support-bg" src={content.photo} alt="" loading="lazy" decoding="async" />}
+      {content.body && <p className="text-body bp-support-body reveal d2">{content.body}</p>}
+      <Actions className="is-center reveal d3" dark items={content.actions} />
     </Section>
   );
 }

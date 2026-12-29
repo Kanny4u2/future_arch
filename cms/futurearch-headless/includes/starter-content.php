@@ -148,7 +148,10 @@ function fah_import_starter_content( $replace = false ) {
 		$about['portrait'] = (string) fah_starter_image( '/images/founder-strategist.webp', $a['FOUNDER']['name'] );
 	}
 	fah_fill( $about_id, $about, $replace );
-	$done[] = $replace ? 'Home, About and Site settings now match the website.' : 'Filled empty fields on Home, About and Site settings.';
+	if ( $replace && defined( 'FAH_HOME_OPTION' ) ) {
+		delete_option( FAH_HOME_OPTION ); // every homepage section back to the website's own text and photos
+	}
+	$done[] = $replace ? 'Home, Homepage sections, About and Site settings now match the website.' : 'Filled empty fields on Home, About and Site settings.';
 
 	/* Events */
 	if ( $replace ) {
