@@ -17,8 +17,15 @@ export default function Presence() {
                 <li key={w.title}>
                   <a href={w.href}>
                     <img src={w.image.src} alt={w.image.alt} loading="lazy" decoding="async" />
-                    <span>
-                      <span className="been-date">{w.date}</span>
+                    <span className="been-body">
+                      {/* "November 2026 | Antalya, Türkiye": the date leads, the place follows after a quiet dot */}
+                      <span className="been-date">
+                        {w.date.split(" | ").map((part, i) => (
+                          <span key={part} className={i ? "been-place" : undefined}>
+                            {part}
+                          </span>
+                        ))}
+                      </span>
                       <strong>{w.title}</strong>
                       <span className="been-text">{w.text}</span>
                     </span>
