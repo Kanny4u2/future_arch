@@ -2,44 +2,8 @@ import type { CSSProperties } from "react";
 import { cx } from "@/lib/classnames";
 import WithArrow from "@/components/ui/WithArrow";
 import { ArrowRightIcon } from "@/components/icons/ui";
-import { METHOD_STAGES, PILLARS, PROGRAMMES, pillarHref } from "@/content/focus";
+import { PILLARS, PROGRAMMES, pillarHref } from "@/content/focus";
 import { titleCase } from "@/lib/title-case";
-
-/**
- * The six-stage research-to-delivery cycle, as HTML (blueprint page 03).
- * Each stage opens to explain itself; the last one leads back to the first.
- */
-export function MethodCycle({ expandable = true }: { expandable?: boolean }) {
-  return (
-    <figure className="bp-cycle">
-      <ol aria-label="Research-to-delivery cycle, six stages">
-        {METHOD_STAGES.map((s, i) => (
-          <li key={s.title} className={cx("bp-cycle-stage reveal", `d${(i % 3) + 1}`)}>
-            {expandable ? (
-              <details>
-                <summary>
-                  <strong>
-                    <span>{titleCase(s.title)}</span>
-                  </strong>
-                  <span>{s.text}</span>
-                </summary>
-                <p>{s.detail}</p>
-              </details>
-            ) : (
-              <div className="bp-cycle-static">
-                <strong>
-                    <span>{titleCase(s.title)}</span>
-                  </strong>
-                <span>{s.text}</span>
-              </div>
-            )}
-          </li>
-        ))}
-      </ol>
-      <figcaption>Evidence and learning inform the next cycle.</figcaption>
-    </figure>
-  );
-}
 
 /** Seven pillars around one purpose (blueprint page 04). Every node opens its pillar page. */
 export function PillarHub() {

@@ -192,7 +192,7 @@ h6,
 .heading-section,
 .heading-sub,
 .heading-card,
-.bp-cycle strong,
+.mc-title,
 .bp-flow-step strong {
   text-transform: capitalize;
 }

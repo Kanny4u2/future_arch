@@ -207,44 +207,48 @@ export const METHOD_SHORT: Step[] = [
   { title: "Support Implementation", text: "Collaborative delivery, evaluation and continuous learning." },
 ];
 
-export const METHOD_STAGES: (Step & { output: Step; detail: string })[] = [
+/**
+ * Our Approach: the six-stage cycle with FutureARCH at the centre (client's diagram, Revision Brief 29 Dec 2026).
+ * Each stage carries its expected output; continuous learning informs the next cycle.
+ */
+export const METHOD_STAGES: (Step & { output: string; detail: string })[] = [
   {
-    title: "Research & diagnostics",
+    title: "Research & Diagnostics",
     text: "Baseline and question",
-    output: { title: "Research", text: "Baseline study" },
+    output: "Baseline assessment",
     detail:
       "Define the question with the people who face it, and gather the evidence and local knowledge needed to understand it.",
   },
   {
-    title: "Policy & institutions",
+    title: "Policy & Institutional Alignment",
     text: "Options and responsibilities",
-    output: { title: "Policy", text: "Policy brief" },
+    output: "Policy recommendations",
     detail: "Set out realistic options and who is responsible for each, so decision-makers can act on the evidence.",
   },
   {
-    title: "Finance & feasibility",
+    title: "Finance & Feasibility",
     text: "Costs, risks and affordability",
-    output: { title: "Feasibility", text: "Cost and risk assessment" },
+    output: "Feasibility assessment",
     detail: "Test whether an option is affordable, fundable and safe before anyone commits to it.",
   },
   {
-    title: "Pilot design",
+    title: "Solution & Pilot Design",
     text: "Testable intervention",
-    output: { title: "Pilot", text: "Testable proposal" },
+    output: "Pilot framework",
     detail: "Turn the preferred option into a small proposal that can be tested and measured.",
   },
   {
-    title: "Collaborative delivery",
-    text: "Partner-led implementation",
-    output: { title: "Delivery", text: "Agreed partner-led plan" },
+    title: "Collaborative Implementation",
+    text: "Partner-led delivery",
+    output: "Implementation roadmap",
     detail:
       "Partners lead delivery under an agreed plan. Implementation depends on resources, permissions and evidence.",
   },
   {
-    title: "Evaluation & learning",
+    title: "Evaluation & Knowledge Transfer",
     text: "Results and adaptation",
-    output: { title: "Learning", text: "Evaluation and adaptation" },
-    detail: "Measure what changed, share what was learned, and use it to start the next cycle.",
+    output: "Evaluation and learning report",
+    detail: "Measure what changed, share what was learned and carry it into the next cycle.",
   },
 ];
 
