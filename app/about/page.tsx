@@ -317,7 +317,7 @@ export default async function AboutPage() {
                 <dd>
                   <p className="text-body">{founder.contactText}</p>
                   <a href="/contact" className="txtlink">
-                    <WithArrow>Request a Free Consultation</WithArrow>
+                    <WithArrow>Collaborate With Us</WithArrow>
                   </a>
                 </dd>
               </div>

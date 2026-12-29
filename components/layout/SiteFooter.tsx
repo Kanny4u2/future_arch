@@ -3,8 +3,8 @@ import Logo from "@/components/ui/Logo";
 import { SOCIAL_ICONS } from "@/components/icons/social";
 import { cx, reveal } from "@/lib/classnames";
 import { telHref } from "@/lib/maps";
-import { FOOTER_COLUMNS, GIVING } from "@/content/site";
-import { SUPPORT, THEME_LINE } from "@/content/focus";
+import { FOOTER_COLUMNS } from "@/content/site";
+import { THEME_LINE } from "@/content/focus";
 import { FALLBACK_SITE, type SiteSettings } from "@/content/defaults";
 
 /** Brand and theme line, the link columns, contact, then copyright and privacy (back to top is the floating button). */
@@ -19,9 +19,6 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
               <Logo className="logo-lg" />
             </a>
             <p className="foot-about">{settings.footerAbout}</p>
-            <p className="foot-charity">
-              {GIVING.statement} <a href="/donate">{SUPPORT.label}</a>
-            </p>
             <p className="foot-charity">
               {THEME_LINE}
             </p>

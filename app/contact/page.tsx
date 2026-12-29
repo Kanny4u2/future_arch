@@ -8,7 +8,7 @@ import { getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "Contact | FutureARCH",
-  description: "Request a free consultation with FutureARCH. Email, call or send a message.",
+  description: "Collaborate with FutureARCH on research, policy and practical solutions. Email, call or send a message.",
 };
 
 export default async function ContactPage() {
@@ -26,8 +26,8 @@ export default async function ContactPage() {
               <aside className="contact-info">
                 <h1>Start a Conversation</h1>
                 <p>
-                  Talk to us about research, policy advice or international collaboration. An initial consultation is
-                  free of charge, and we’ll reply as soon as we can.
+                  We welcome governments, universities, development institutions, researchers and professionals to
+                  collaborate on practical solutions for people, places and the planet. We’ll reply as soon as we can.
                 </p>
                 <dl>
                   <div>

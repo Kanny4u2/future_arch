@@ -11,6 +11,8 @@ export type Pillar = {
   name: string;
   /** short label for cards and the diagram */
   short: string;
+  /** one-line caption in the Seven Pillars list (client wording, Revision Brief 29 Dec 2026) */
+  caption: string;
   title: string;
   lead: string;
   /** a supplied reference photo, or a three-step "how the challenge connects" chain */
@@ -22,14 +24,16 @@ export type Pillar = {
   sdgs: number[];
 };
 
-// Source: the client's Lahore–Chandigarh presentation. Credit and permission still to be confirmed before launch.
-const REFERENCE = "Reference image, Chandigarh";
+// Source: the client's Lahore–Chandigarh presentation. Photographer and publication rights still to be confirmed;
+// not a FutureARCH project or a personal visit photograph (Revision Brief, 29 Dec 2026).
+const REFERENCE = "Illustrative urban-design reference: tree-lined avenue, Chandigarh";
 
 export const PILLARS: Pillar[] = [
   {
     slug: "housing-finance",
     name: "Housing, Land & Sustainable Finance",
     short: "Housing, land & sustainable finance",
+    caption: "Advancing equitable access to adequate, affordable and climate-resilient housing.",
     title: "Housing people can afford",
     lead: "We explore the systems that determine access to safe and adequate homes, from land and household incomes to finance and delivery.",
     photo: {
@@ -52,6 +56,7 @@ export const PILLARS: Pillar[] = [
     slug: "climate-environment",
     name: "Climate, Environment & Regional Resilience",
     short: "Climate, environment & regional resilience",
+    caption: "Protecting natural ecosystems, strengthening climate adaptation and advancing water and resource security.",
     title: "Protect nature. Strengthen resilience.",
     lead: "We examine climate adaptation, water, biodiversity and resource security in urban and rural settlements.",
     connects: [
@@ -71,6 +76,7 @@ export const PILLARS: Pillar[] = [
     slug: "heritage-urban",
     name: "Architecture, Heritage & Urban Transformation",
     short: "Architecture, heritage & urban transformation",
+    caption: "Connecting architectural heritage, cultural identity and sustainable urban development.",
     title: "Heritage informs the future",
     lead: "Cultural landscapes and vernacular architecture can inform contemporary urban development and climate-responsive design.",
     photo: {
@@ -90,6 +96,7 @@ export const PILLARS: Pillar[] = [
     slug: "inclusion",
     name: "Inclusive Development & Community Resilience",
     short: "Inclusive development & community resilience",
+    caption: "Promoting social equity, community participation and opportunities for all.",
     title: "No community left behind",
     lead: "Development must respond to the needs of people whose voices are often missing from research and policy.",
     connects: [
@@ -112,6 +119,7 @@ export const PILLARS: Pillar[] = [
     slug: "construction",
     name: "Sustainable Construction & Infrastructure",
     short: "Sustainable construction & infrastructure",
+    caption: "Advancing low-carbon construction, resilient infrastructure and sustainable building performance.",
     title: "Build better. Build for the future.",
     lead: "We consider how construction, safety, infrastructure and long-term costs can help improve environmental and social outcomes.",
     photo: {
@@ -134,6 +142,7 @@ export const PILLARS: Pillar[] = [
     slug: "governance",
     name: "Governance, Institutions & Public Policy",
     short: "Governance, institutions & public policy",
+    caption: "Strengthening institutional capacity, evidence-based policymaking and effective implementation.",
     title: "Make policy work in practice",
     lead: "We examine how public institutions turn commitments into realistic, accountable decisions and action.",
     connects: [
@@ -156,6 +165,7 @@ export const PILLARS: Pillar[] = [
     slug: "technology",
     name: "Technology, Innovation & Future Systems",
     short: "Technology, innovation & future systems",
+    caption: "Harnessing responsible AI, digital innovation and emerging technologies to address development challenges.",
     title: "Technology that serves people",
     lead: "Digital tools and responsible AI can support better decisions when their assumptions, limitations and practical value are clear.",
     connects: [

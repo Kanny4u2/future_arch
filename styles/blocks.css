@@ -1503,3 +1503,19 @@ main {
     display: block;
   }
 }
+
+/* a closing line under a list (Seven Pillars), centred and quiet, before the section's button */
+.bp-closing-line {
+  max-width: 60ch;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  color: var(--text);
+  text-wrap: balance;
+}
+.bp-closing-line + .bp-actions {
+  margin-top: 24px;
+}

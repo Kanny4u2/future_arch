@@ -3,7 +3,7 @@ import WithArrow from "@/components/ui/WithArrow";
 import { FALLBACK_HOME, type HomeContent } from "@/content/defaults";
 import { CONTACT } from "@/content/site";
 
-/** The last word on most pages: an invitation to talk, with the direct email and phone so nobody has to look for them. */
+/** The last word on most pages: an invitation to collaborate (Revision Brief, 29 Dec 2026), with the direct email and phone. */
 export default function Closing({ content = FALLBACK_HOME.closing }: { content?: HomeContent["closing"] }) {
   const phone = CONTACT.phones[0];
   return (
@@ -20,10 +20,10 @@ export default function Closing({ content = FALLBACK_HOME.closing }: { content?:
           description={content.text}
         />
         <div className="closing-actions">
-          <a href="/contact" className="btn btn-primary">
-            <WithArrow>Request a Free Consultation</WithArrow>
+          <a href="/work-with-us" className="btn btn-primary">
+            <WithArrow>Work With Us</WithArrow>
           </a>{" "}
-          <a href="/contact?topic=support" className="btn btn-outline light">
+          <a href="/donate" className="btn btn-outline light">
             Support Our Mission
           </a>
         </div>

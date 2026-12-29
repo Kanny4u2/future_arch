@@ -41,7 +41,7 @@ export const FOOTER_COLUMNS: { title: string; links: Link[] }[] = [
       { label: "FutureARCH Academy", href: "/academy" },
       { label: "Sustainable Development Goals", href: "/sdg" },
       { label: "Work with us", href: "/work-with-us" },
-      { label: "Free consultation", href: "/contact" },
+      { label: "Collaborate with us", href: "/contact?topic=working-together" },
       { label: "Support our mission", href: "/donate" },
     ],
   },
@@ -64,13 +64,11 @@ export const CONTACT = {
   address: "52 Carfax, Horsham, West Sussex RH12 1EQ, United Kingdom",
 };
 
-/** FutureARCH social profiles. Currently the platform home pages: replace each href with the real FutureARCH profile. The footer hides the row when this list is empty. */
-export const SOCIAL_LINKS: { label: string; href: string; icon: SocialIconName }[] = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
-  { label: "X", href: "https://x.com/", icon: "x" },
-  { label: "Facebook", href: "https://www.facebook.com/", icon: "facebook" },
-  { label: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
-  { label: "YouTube", href: "https://www.youtube.com/", icon: "youtube" },
-];
+/**
+ * FutureARCH social profiles. Empty until the client sends the real profile links (Revision Brief, 29 Dec 2026:
+ * "use our actual social media links, or leave the icons out until they are ready"). The footer hides the row
+ * while this list is empty. Add entries like { label: "LinkedIn", href: "https://www.linkedin.com/company/…", icon: "linkedin" }.
+ */
+export const SOCIAL_LINKS: { label: string; href: string; icon: SocialIconName }[] = [];
 
 export const COPYRIGHT = "© 2026 FutureARCH";

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { SendIcon } from "@/components/icons/ui";
 
 const TOPICS = [
-  "Free consultation",
+  "Collaboration enquiry",
   "I have a question",
   "Working together",
   "Research",
@@ -20,6 +20,7 @@ const TOPICS = [
 
 /** ?topic= values used by links across the site, mapped to a topic above. */
 const TOPIC_PARAM: Record<string, string> = {
+  "working-together": "Collaboration enquiry",
   research: "Research",
   policy: "Policy",
   events: "Events",

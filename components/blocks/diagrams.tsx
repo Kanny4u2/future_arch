@@ -70,7 +70,7 @@ export function PillarCards() {
             <img className="bp-pillar-img" src={p.side.src} alt="" loading="lazy" decoding="async" />
             <span className="bp-pillar-text">
               <h3 className="heading-card">{titleCase(p.name)}</h3>
-              <span className="text-small">{p.title}</span>
+              <span className="text-small">{p.caption}</span>
             </span>
             <ArrowRightIcon />
           </a>

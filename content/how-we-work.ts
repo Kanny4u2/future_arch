@@ -27,16 +27,33 @@ export const WHY_REASONS: { title: string; body: string; illustration: WhyIllust
   },
 ];
 
-/** Homepage, just before the free consultation: what advice changes for a family. General, not a claim about one project. */
+/** Homepage: from climate risk to resilient communities, the four stages agreed with the client (Revision Brief, 29 Dec 2026). */
 export const ADVICE_STORY = {
-  title: "From Evidence to Safer Homes",
+  title: "From Climate Risk to Resilient Communities",
   description: "FutureARCH does not build homes. We provide the research and policy advice that helps others build them better.",
   kicker: "",
   philosophy: false,
+  closing: "From understanding the challenge to developing solutions and supporting implementation.",
   steps: [
-    { title: "The Climate Risk", body: "Floods, extreme heat and drought hit low-income households hardest.", photo: "/images/donate/flood-rescue.webp" },
-    { title: "Gathering Evidence", body: "We examine what went wrong, where and why.", photo: "/images/gallery/working-session.webp" },
-    { title: "Advising Decision-Makers", body: "We advise governments, councils and institutions on what to change.", photo: "/images/gallery/wuf13-partners.webp" },
-    { title: "Delivering Safer Homes", body: "Partners and builders put the advice into practice, and families are better protected.", photo: "/images/site/house-row-timber-door-canopies-roller.webp" },
+    {
+      title: "Understanding Climate Vulnerability",
+      body: "Identify climate-related risks and their consequences for housing, infrastructure and vulnerable communities.",
+      photo: "/images/donate/flood-rescue.webp",
+    },
+    {
+      title: "Research & Evidence",
+      body: "Examine the environmental, social and economic factors shaping vulnerability and resilience.",
+      photo: "/images/gallery/working-session.webp",
+    },
+    {
+      title: "Policy & Institutional Collaboration",
+      body: "Translate research into actionable policy recommendations through international dialogue and multidisciplinary cooperation.",
+      photo: "/images/gallery/wuf13-partners.webp",
+    },
+    {
+      title: "Sustainable & Resilient Housing Delivery",
+      body: "Support the development of practical, affordable and climate-responsive housing solutions through collaboration with relevant delivery partners.",
+      photo: "/images/site/house-row-timber-door-canopies-roller.webp",
+    },
   ],
 };

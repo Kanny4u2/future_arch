@@ -88,7 +88,7 @@ export const FALLBACK_HOME: HomeContent = {
     title: "We help plan safer homes",
     accent: "for families on low incomes",
     text: "FutureARCH advises governments, councils and NGOs on homes that can stand up to floods, heat and drought.",
-    primary: "Free consultation",
+    primary: "Work with us",
     secondary: "What we do",
   },
   who: {
@@ -98,10 +98,10 @@ export const FALLBACK_HOME: HomeContent = {
     text: "FutureARCH is a UK-based initiative connecting research, policy and international cooperation to advance affordable housing, climate resilience, environmental protection and sustainable human settlements.",
   },
   closing: {
-    title: "Planning affordable,",
-    accent: "resilient homes?",
+    title: "Together, We Can Shape",
+    accent: "a Better Future",
     titleEnd: "",
-    text: "Talk to us about research, policy advice or international collaboration. An initial consultation is free of charge.",
+    text: "We welcome governments, universities, development institutions, researchers and professionals to collaborate on practical solutions for people, places and the planet.",
   },
 };
 

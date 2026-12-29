@@ -97,29 +97,28 @@ export default function HomeView({ home, themes, settings }: Props) {
         <Section
           id="pillars"
           eyebrow="Research areas"
-          title="Seven pillars. One purpose."
-          lead="Housing, climate, nature, people, governance and technology are inseparable in development."
+          title="Seven Pillars. One Shared Future."
+          lead="Our seven interconnected research pillars bring together people, places and the planet, translating knowledge into policy and practical solutions for sustainable development."
           align="center"
         >
           <PillarCards />
+          <p className="bp-closing-line reveal">
+            Seven interconnected pillars, united through research, international cooperation and a commitment to
+            practical action.
+          </p>
+          <Actions
+            className="is-center reveal"
+            items={[{ label: "Explore Our Research Framework", href: "/our-focus", variant: "outline" }]}
+          />
         </Section>
 
         <HowWeWork {...ADVICE_STORY} />
 
         <Section
           id="method"
-          eyebrow="From research to delivery"
-          title={
-            // one sentence per line on phones (see .title-line), so the slogan reads in three clean lines
-            <>
-              {["We know the problem.", "Find the solution.", "Implement it."].map((line, i) => (
-                <span key={line} className="title-line">
-                  {i > 0 && " "}
-                  {titleCase(line)}
-                </span>
-              ))}
-            </>
-          }
+          eyebrow="Research-to-delivery framework"
+          title="From Research to Implementation"
+          lead="Know the problem. Find the solution. Implement it."
           photoSide="left"
           photo={{
             src: "/images/site/foundation-groundworks-jcb-workers.webp",
@@ -155,13 +154,13 @@ export default function HomeView({ home, themes, settings }: Props) {
           tone="tint"
           className="bp-goals"
           eyebrow="UN Sustainable Development Goals"
-          title="Aligned with the global goals"
-          lead="Our research and policy advice contribute most directly to four of the UN Sustainable Development Goals."
+          title="Our Commitment to the Global Goals"
+          lead="Supporting the United Nations 2030 Agenda through research, policy innovation and international cooperation for sustainable human settlements, environmental protection and resilient communities."
         >
           <GoalCards goals={HOME_GOALS} />
           <Actions
             className="reveal"
-            items={[{ label: "Our contribution to the goals", href: "/sdg", variant: "outline" }]}
+            items={[{ label: "Explore Our SDG Alignment", href: "/sdg", variant: "outline" }]}
           />
           <SdgNotice />
         </Section>
