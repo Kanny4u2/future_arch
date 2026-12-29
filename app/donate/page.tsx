@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SectionHeading from "@/components/ui/SectionHeading";
-import DonateForm from "@/components/sections/DonateForm";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
-import { GIVING } from "@/content/site";
 import { Cards, Section, ThemeLine, Actions } from "@/components/blocks/blocks";
 import { SUPPORT, THEME_LINE } from "@/content/focus";
 import { getSiteSettings } from "@/lib/wp";
@@ -105,10 +103,20 @@ export default async function DonatePage() {
                   </article>
                 ))}
               </div>
+              {/* enquiries only: no amounts, recurring giving or payment details until the client's banking and
+                  fundraising arrangements are in place (Revision Brief, 29 Dec 2026) */}
               <div className="dn-card reveal d2">
-                <h3 className="heading-card">Offer a gift</h3>
-                <p className="dn-lead">Choose an amount from £1 and our team will email you the giving details.</p>
-                <DonateForm email={settings.contact.email} donateUrl={GIVING.donateUrl} />
+                <h3 className="heading-card">{titleCase("Make a Support Enquiry")}</h3>
+                <p className="dn-lead">
+                  Funding, sponsorship and institutional collaboration are arranged by enquiry. Tell us how you would
+                  like to support our work and we will be in touch to discuss it.
+                </p>
+                <Actions
+                  items={[
+                    { label: "Enquire About Funding or Sponsorship", href: "/contact?topic=support" },
+                    { label: "Discuss Institutional Collaboration", href: "/contact?topic=working-together", variant: "outline" },
+                  ]}
+                />
               </div>
             </div>
             <p className="dn-legal reveal">

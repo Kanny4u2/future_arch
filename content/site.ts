@@ -47,15 +47,6 @@ export const FOOTER_COLUMNS: { title: string; links: Link[] }[] = [
   },
 ];
 
-/**
- * Support Our Mission. FutureARCH is not a registered charity, so nothing on the site may say it is.
- * Set NEXT_PUBLIC_DONATE_URL to send the support form to a real payment page (Stripe, GoCardless…).
- * Until then, gifts are arranged by email.
- */
-export const GIVING = {
-  statement: "FutureARCH gives advice on safer homes for people on low incomes.",
-  donateUrl: process.env.NEXT_PUBLIC_DONATE_URL ?? "",
-};
 
 export const CONTACT = {
   email: "contact@futurearch.org",
