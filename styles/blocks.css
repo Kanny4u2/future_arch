@@ -1278,11 +1278,7 @@ main {
 
 /* Longer client headings (Dec 2026): beside a photo the section title sits in a half-width column,
    so it steps down one size on wide screens and keeps to two or three lines */
-@media (min-width: 861px) {
-  .bp-with-photo .bp-head .heading-section {
-    font-size: clamp(2.25rem, 3.3vw, 3.25rem);
-  }
-}
+/* section titles beside a photo use the same --fs-h2 as every other section */
 /* the secondary support button stays on one line where it fits, and wraps evenly on phones */
 @media (max-width: 480px) {
   .bp-support .bp-actions .btn {
@@ -1489,15 +1485,12 @@ main {
 /* featured research: the long title sits in a half-width column, so it steps down a size
    and breaks into three even lines instead of five ragged ones */
 .fe-text .heading-block > :is(h1, h2, h3) {
-  font-size: clamp(2rem, 2.9vw, 2.75rem);
-  line-height: 1.12;
+  /* same --fs-h2 as every section; balance keeps the long title in even lines */
   text-wrap: balance;
   max-width: 20ch;
 }
 @media (max-width: 560px) {
-  /* phones: the size follows the screen width so "Climate Vulnerability," keeps to one line, even at 320px */
   .fe-text .heading-block > :is(h1, h2, h3) {
-    font-size: clamp(1.5rem, 7.4vw, 2rem);
     max-width: none;
   }
 }
@@ -1508,9 +1501,5 @@ main {
   #method .title-line,
   #focus .title-line {
     display: block;
-  }
-  #method .heading-block > :is(h1, h2, h3),
-  #focus .heading-block > :is(h1, h2, h3) {
-    font-size: clamp(1.5rem, 7.6vw, 2.25rem);
   }
 }

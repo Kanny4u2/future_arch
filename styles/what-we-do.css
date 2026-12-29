@@ -112,3 +112,14 @@
     background: linear-gradient(180deg, rgba(var(--ink-rgb), 0.15) 0%, rgba(var(--ink-rgb), 0.7) 38%, rgba(var(--ink-rgb), 0.94) 100%);
   }
 }
+
+/* phones: every theme card title shares one size */
+@media (max-width: 560px) {
+  .cat:first-child h3 {
+    font-size: var(--fs-h4);
+    line-height: var(--lh-snug);
+  }
+  .cat:first-child p {
+    font-size: var(--fs-sm);
+  }
+}

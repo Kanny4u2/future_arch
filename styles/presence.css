@@ -13,7 +13,8 @@
 }
 @media (max-width: 1024px) {
   .presence-top {
-    grid-template-columns: 1fr;
+    /* minmax(0, …) so the column can shrink to a 320px screen */
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* figures under the intro */
@@ -400,5 +401,20 @@
   .been img {
     width: 76px;
     height: 60px;
+  }
+}
+
+/* phones: the long button label wraps and centres instead of pushing the page wider than the screen */
+@media (max-width: 480px) {
+  .presence-cta {
+    width: 100%;
+    height: auto;
+    min-height: var(--btn-h);
+    padding-block: 12px;
+    padding-inline: 18px;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    font-size: var(--fs-sm);
   }
 }

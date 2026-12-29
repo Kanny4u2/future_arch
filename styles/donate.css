@@ -9,8 +9,7 @@
 /* phones: size the title to the screen so it stays on one line */
 @media (max-width: 560px) {
   .dn-title {
-    font-size: var(--fs-h3);
-    white-space: nowrap;
+    text-wrap: balance;
   }
 }
 /* two photo cards and the donation card, one row, equal height */

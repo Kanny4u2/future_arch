@@ -12,8 +12,7 @@
   /* a full section heading (H2 size), the same as every other section */
   .mstory-title {
     margin: 0;
-    /* the client's longer title has to fit the pinned screen with the cards */
-    font-size: var(--fs-h3);
+    font-size: var(--fs-h2);
     line-height: 1.08;
     color: var(--text);
   }
