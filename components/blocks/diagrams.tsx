@@ -50,8 +50,10 @@ export function Programmes() {
     <ul className="bp-programmes">
       {PROGRAMMES.map((p, i) => (
         <li key={p.title} className={cx("reveal", `d${i + 1}`)}>
-          {}
-          <img src={p.img.src} alt={p.img.alt} loading="lazy" decoding="async" />
+          <figure className="bp-programme-photo">
+            <img src={p.img.src} alt={p.img.alt} loading="lazy" decoding="async" />
+            {p.img.caption && <figcaption>{p.img.caption}</figcaption>}
+          </figure>
           <div>
             <h3 className="heading-card">{titleCase(p.title)}</h3>
             <p className="text-small">{p.text}</p>

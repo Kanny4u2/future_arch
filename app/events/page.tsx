@@ -3,6 +3,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Aiser from "@/components/sections/aiser/Aiser";
 import Closing from "@/components/sections/Closing";
+import EngagementGallery from "@/components/sections/EngagementGallery";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { cx, reveal } from "@/lib/classnames";
@@ -72,6 +73,7 @@ export default async function EventsPage() {
             </ol>
           </div>
         </section>
+        <EngagementGallery />
         <Aiser />
         <Closing content={home.closing} />
       </main>

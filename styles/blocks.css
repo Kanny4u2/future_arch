@@ -1677,3 +1677,89 @@ main {
 .bp-closing-line + .bp-actions {
   margin-top: 24px;
 }
+
+/* ---------- visits and meetings: the founder's photographs as supplied, with short captions ---------- */
+.eg {
+  padding-block: var(--space-section);
+  background: var(--bg);
+}
+.eg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin: clamp(32px, 4vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.eg-item figure {
+  margin: 0;
+}
+.eg-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--bg-3);
+}
+.eg-item figcaption {
+  margin-top: 10px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+  color: var(--text);
+}
+/* Tunisia: a quiet reserved space until the founder's photographs arrive */
+.eg-pending > div {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  aspect-ratio: 3 / 2;
+  padding: 24px;
+  border: 2px dashed color-mix(in srgb, var(--brand) 35%, transparent);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+.eg-pending strong {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-heading);
+  color: var(--text);
+}
+.eg-pending span {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.eg-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 28px 0 0;
+  font-size: var(--fs-2xs);
+  color: var(--text-2);
+}
+.eg-refs a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .eg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .eg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* programme photos carry a short caption naming the real occasion, set quietly under the photo */
+.bp-programme-photo {
+  margin: 0;
+}
+.bp-programme-photo figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-3xs);
+  line-height: var(--lh-snug);
+  color: var(--text-2);
+}

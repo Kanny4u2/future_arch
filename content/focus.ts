@@ -259,18 +259,23 @@ export const PROGRAMMES = [
     text: "Developing opportunities for joint research, academic exchange, policy innovation and multidisciplinary collaboration across international institutions.",
     cta: "Become a Research Collaborator",
     href: "/contact?topic=research",
-    img: { src: "/images/gallery/working-session.webp", alt: "Researchers working together around a table" },
+    img: {
+      src: "/images/engagement/oman-academic-professional-exchange.webp",
+      alt: "Four colleagues standing together in a university office in Oman",
+      caption: "Oman – academic and professional exchange",
+    },
   },
   {
     title: "International Summer Schools & Professional Development",
     text: "Connecting students, researchers and professionals with international learning opportunities in climate resilience, sustainable development, engineering and emerging technologies.",
     cta: "Register Your Interest",
     href: "/academy#summer-school",
-    // interim: a publication, not a conference photo, so nothing implies a summer school already runs.
-    // Replace with a genuine academic learning photo (students and researchers) when the client supplies one.
+    // a genuine academic learning photograph (Revision Brief, 29 Dec 2026). The caption names the real event,
+    // so nothing implies FutureARCH has already delivered the proposed 2027 summer school.
     img: {
-      src: "/images/theme/book-from-ambition-to-action.webp",
-      alt: "The FutureARCH publication From Ambition to Action",
+      src: "/images/engagement/nizwa-ai-applications-meetup.webp",
+      alt: "Organisers at the AI-Powered Applications Meetup, University of Nizwa",
+      caption: "University of Nizwa – AI-Powered Applications Meetup, November 2026",
     },
   },
 ];

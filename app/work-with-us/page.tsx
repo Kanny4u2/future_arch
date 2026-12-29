@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageShell from "@/components/blocks/PageShell";
 import { Actions, Cards, Flow, PageHero, Section, SupportBand } from "@/components/blocks/blocks";
 import { Programmes } from "@/components/blocks/diagrams";
+import EngagementGallery from "@/components/sections/EngagementGallery";
 
 export const metadata: Metadata = {
   title: "Work With Us | FutureARCH",
@@ -29,6 +30,8 @@ export default function WorkWithUsPage() {
       >
         <Programmes />
       </Section>
+
+      <EngagementGallery />
 
       <Section
         id="who"
