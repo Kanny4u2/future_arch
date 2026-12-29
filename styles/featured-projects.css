@@ -86,9 +86,6 @@
   );
 }
 .fp-featured:hover > img,
-.fp-card:hover > img {
-  transform: scale(1.02);
-}
 /* shared text on photos */
 .fp-featured h3,
 .fp-card h3 {

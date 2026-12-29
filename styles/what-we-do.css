@@ -68,10 +68,14 @@
   max-width: 36ch;
   font-size: var(--fs-body);
 }
-.cat:hover h3 {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+/* hover: the photo eases in a little; no underline */
+.cat img {
+  transition: transform 0.6s var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat img {
+    transition: none;
+  }
 }
 @media (max-width: 1100px) {
   .wwd-cards {
@@ -100,4 +104,11 @@
   display: flex;
   justify-content: center;
   margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* phones: the cards are short, so the dark fade starts higher to keep white titles readable on light photos */
+@media (max-width: 767px) {
+  .cat::after {
+    background: linear-gradient(180deg, rgba(var(--ink-rgb), 0.15) 0%, rgba(var(--ink-rgb), 0.7) 38%, rgba(var(--ink-rgb), 0.94) 100%);
+  }
 }

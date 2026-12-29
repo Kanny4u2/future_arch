@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "@/lib/classnames";
+import { titleCase } from "@/lib/title-case";
 
 type Props = {
   title: ReactNode;
@@ -40,7 +41,7 @@ export default function SectionHeading({
   return (
     <div className={cx("heading-block", align === "center" && "is-center", tone === "dark" && "on-dark", className)}>
       {eyebrow && <p className={cx("eyebrow", reveal && "reveal")}>{eyebrow}</p>}
-      <Tag className={cx(`heading-${size}`, reveal && "reveal d1")}>{title}</Tag>
+      <Tag className={cx(`heading-${size}`, reveal && "reveal d1")}>{titleCase(title)}</Tag>
       {kicker && <p className={cx("text-kicker", reveal && "reveal d2")}>{kicker}</p>}
       {description && <p className={cx(`text-${descriptionSize}`, reveal && "reveal d2")}>{description}</p>}
     </div>

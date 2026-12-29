@@ -20,7 +20,8 @@ export type SiteSettings = {
 
 export type HomeContent = {
   hero: { title: string; accent: string; text: string; primary: string; secondary: string };
-  who: { title: string; accent: string; text: string };
+  /** title + accent form the small "Who We Are" label; heading is the section heading */
+  who: { title: string; accent: string; heading: string; text: string };
   closing: { title: string; accent: string; titleEnd: string; text: string };
 };
 
@@ -93,13 +94,14 @@ export const FALLBACK_HOME: HomeContent = {
   who: {
     title: "Who",
     accent: "we are",
+    heading: "Research and Advice for Safer, Affordable Homes",
     text: "FutureARCH is a UK-based initiative connecting research, policy and international cooperation to advance affordable housing, climate resilience, environmental protection and sustainable human settlements.",
   },
   closing: {
-    title: "Get a free",
-    accent: "consultation",
+    title: "Planning affordable,",
+    accent: "resilient homes?",
     titleEnd: "",
-    text: "Planning homes for people on low incomes? Tell us what you need. It is free. Email, call or send a message.",
+    text: "Talk to us about research, policy advice or international collaboration. An initial consultation is free of charge.",
   },
 };
 

@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import WithArrow from "@/components/ui/WithArrow";
 import { cx } from "@/lib/classnames";
-import type { Step } from "@/content/focus";
+import { SUPPORT, type Step } from "@/content/focus";
 import { PHOTO_CAPTIONS } from "@/content/photos";
 import { SDG_DISCLAIMER, SDG_LINKS, SDG_NAMES, sdgIcon } from "@/content/sdg";
+import { titleCase } from "@/lib/title-case";
 
 /*
  * Building blocks for the blueprint pages (styles/blocks.css).
@@ -184,7 +185,7 @@ export function Cards({
             {c.img && <img className="bp-card-img" src={c.img.src} alt={c.img.alt} loading="lazy" decoding="async" />}
             <div className="bp-card-body">
               {c.tag && <span className="bp-tag">{c.tag}</span>}
-              <h3 className="heading-card">{c.title}</h3>
+              <h3 className="heading-card">{titleCase(c.title)}</h3>
               <p className="text-small">{c.text}</p>
               {c.href && c.cta && (
                 <span className="txtlink">
@@ -212,7 +213,7 @@ export function Flow({ steps, label, numbered = false }: { steps: Step[]; label:
         <li key={s.title} className={cx("bp-flow-step reveal", `d${i + 1}`)}>
           <strong>
             {numbered && <span className="bp-flow-n">{String(i + 1).padStart(2, "0")}</span>}
-            {s.title}
+            <span>{titleCase(s.title)}</span>
           </strong>
           <span>{s.text}</span>
         </li>
@@ -239,19 +240,16 @@ export function Bars({
       <ul aria-label={label}>
         {rows.map((r) => (
           <li key={r.label}>
-            <span className="bp-bar-label">{r.label}</span>
+            <span className="bp-bar-head">
+              <span className="bp-bar-label">{r.label}</span>
+              <span className="bp-bar-value">{`${r.value.toFixed(digits)}%`}</span>
+            </span>
             <span className="bp-bar-track">
               <span className={cx("bp-bar", r.key && "is-key")} style={{ width: `${r.value}%` }} />
-              <span className="bp-bar-value">{`${r.value.toFixed(digits)}%`}</span>
             </span>
           </li>
         ))}
       </ul>
-      <p className="bp-bar-scale" aria-hidden="true">
-        {[0, 25, 50, 75, 100].map((t) => (
-          <span key={t}>{`${t}%`}</span>
-        ))}
-      </p>
       <figcaption>{source}</figcaption>
     </figure>
   );
@@ -272,6 +270,20 @@ export function SdgRow({ goals, size = "md" }: { goals: number[]; size?: "sm" | 
             loading="lazy"
             decoding="async"
           />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Goals with a line each on how FutureARCH contributes (homepage). Icons stay intact and unlinked. */
+export function GoalCards({ goals }: { goals: { n: number; text: string }[] }) {
+  return (
+    <ul className="bp-goal-cards">
+      {goals.map((g, i) => (
+        <li key={g.n} className={cx("reveal", `d${(i % 4) + 1}`)}>
+          <img src={sdgIcon(g.n)} alt={`Goal ${g.n}: ${SDG_NAMES[g.n]}`} width={466} height={466} loading="lazy" decoding="async" />
+          <p className="text-small">{g.text}</p>
         </li>
       ))}
     </ul>
@@ -339,25 +351,20 @@ export function ThemeLine({ children }: { children: string }) {
       <div className="container">
         <blockquote className="reveal">
           <p>{children}</p>
-          <footer>The fundamental theme of FutureARCH</footer>
+          <footer>Our founding principle</footer>
         </blockquote>
       </div>
     </section>
   );
 }
 
-/** Support Our Mission: funding, sponsorship and institutional collaboration, by conversation. */
-export function SupportBand({ title, text }: { title: string; text: string }) {
+/** Support Our Mission: funding, sponsorship and institutional collaboration, by enquiry (no payments yet). */
+export function SupportBand() {
   return (
-    <Section tone="navy" className="bp-support" align="center" title={title} lead={text}>
-      <Actions
-        className="is-center reveal d3"
-        dark
-        items={[
-          { label: "Contact us", href: "/contact?topic=support" },
-          { label: "Ways to support", href: "/donate" },
-        ]}
-      />
+    <Section tone="navy" className="bp-support" align="center" title={SUPPORT.title} lead={SUPPORT.text}>
+      <img className="bp-support-bg" src={SUPPORT.photo} alt="" loading="lazy" decoding="async" />
+      <p className="text-body bp-support-body reveal d2">{SUPPORT.body}</p>
+      <Actions className="is-center reveal d3" dark items={SUPPORT.actions} />
     </Section>
   );
 }

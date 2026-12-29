@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import PageShell from "@/components/blocks/PageShell";
 import { Actions, Cards, Flow, PageHero, Section, SupportBand } from "@/components/blocks/blocks";
 import { Programmes } from "@/components/blocks/diagrams";
-import { SUPPORT } from "@/content/focus";
 
 export const metadata: Metadata = {
   title: "Work With Us | FutureARCH",
@@ -21,7 +20,13 @@ export default function WorkWithUsPage() {
         actions={[{ label: "Start a conversation", href: "/contact" }]}
       />
 
-      <Section id="collaboration" eyebrow="Programmes" title="Collaboration and learning">
+      <Section
+        id="collaboration"
+        eyebrow="Programmes"
+        title="Collaborate. Learn. Make a Difference."
+        lead="Connecting institutions, researchers and emerging professionals to address global development challenges."
+        align="center"
+      >
         <Programmes />
       </Section>
 
@@ -62,7 +67,7 @@ export default function WorkWithUsPage() {
         <Actions items={[{ label: "Start a conversation", href: "/contact" }]} />
       </Section>
 
-      <SupportBand title={SUPPORT.label} text={SUPPORT.text} />
+      <SupportBand />
     </PageShell>
   );
 }

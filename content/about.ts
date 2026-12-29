@@ -3,9 +3,9 @@ export const FOUNDER = {
   role: "Founder and Chair",
   initials: "AJS",
   intro:
-    "Dr Sindhu is a housing consultant at AJS Consulting UK. He has worked in the UK, South Asia and the Gulf.",
+    "Dr Sindhu is a housing consultant at AJS Consulting UK, with professional experience across the UK, South Asia and the Gulf.",
   profile:
-    "He started FutureARCH to answer one question: how do you get safe, affordable homes to the people who need them most?",
+    "He founded FutureARCH to address a central question: how can safe, affordable and climate-resilient homes reach the people who need them most?",
 };
 
 export const QUALIFICATIONS = {
@@ -15,10 +15,10 @@ export const QUALIFICATIONS = {
 
 export const EXPERIENCE = "Housing, construction and sustainable development in the UK, South Asia and the Gulf.";
 
-export const POLICY = "He spoke at the World Urban Forum, the UN event on cities, in Baku in May 2026.";
+export const POLICY = "He contributed to the World Urban Forum (WUF13), the UN's global conference on cities, in Baku in May 2026.";
 
 export const RESEARCH = {
-  intro: "He writes about what he has learned from working on housing in three parts of the world.",
+  intro: "His writing draws on professional practice in housing across three regions.",
   publications: [
     "Affordable and Climate-Resilient Housing: Reflections from Practice Across the UK, South Asia, and the Gulf",
   ],
@@ -29,29 +29,29 @@ export const ENGAGEMENTS_NOTE = "";
 
 export const NETWORK = "Dr Ayesha Batool is our Senior Sustainability Consultant and Certifications Lead.";
 
-export const CONTACT_TEXT = "Want Dr Sindhu to speak at your event, or to work with you? Send us a message.";
+export const CONTACT_TEXT = "To invite Dr Sindhu to speak at an event or to discuss collaboration, please get in touch.";
 
 export const MISSION = [
-  { title: "Find out what works", text: "We study which homes and towns cope best with floods, heat and drought." },
-  { title: "Give clear advice", text: "We turn what we learn into plain advice that governments and councils can use." },
-  { title: "Bring people together", text: "We hold talks where officials, researchers and local people can learn from each other." },
-  { title: "Share skills", text: "We want to train the people who plan and build homes. Our training academy is still being set up." },
+  { title: "Research & Evidence", text: "We research which homes and towns cope best with floods, heat and drought." },
+  { title: "Policy Advice", text: "We translate evidence into clear, practical advice for governments, councils and institutions." },
+  { title: "Dialogue & Collaboration", text: "We convene dialogues where policymakers, researchers and communities learn from one another." },
+  { title: "Capacity Building", text: "We plan to offer training for professionals who plan and deliver homes. The FutureARCH Academy is in development." },
 ];
 
 export const VISION = {
-  lead: "We want people on low incomes to have a safe home they can afford.",
+  lead: "A future in which people on low incomes have access to safe, affordable and climate-resilient homes.",
   sections: [
     {
       title: "Sustainable Urban Development",
-      paras: ["More people are moving to towns and cities. Good planning means there are enough homes, jobs and services for them."],
+      paras: ["Rapid urbanisation demands planning that provides enough homes, jobs and services for growing towns and cities."],
     },
     {
-      title: "Homes that last",
-      paras: ["Floods, heat and drought are getting worse. Homes should be planned for them from the start, not fixed afterwards."],
+      title: "Climate-Resilient Homes",
+      paras: ["As floods, heat and drought intensify, homes should be designed for these risks from the outset rather than adapted afterwards."],
     },
     {
-      title: "Fair for everyone",
-      paras: ["People on low incomes should also be able to live near work, shops, schools and green space."],
+      title: "Inclusive Places",
+      paras: ["People on low incomes should have fair access to work, services, schools and green space close to home."],
     },
   ],
 };

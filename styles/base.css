@@ -3,6 +3,8 @@
    Brand: FutureARCH greens on cool neutrals; one shape, spacing and type system
    ========================================================= */
 :root {
+  /* the strong rule above lists and chapters: dotted, not a solid black line (client, Dec 2026) */
+  --rule-strong: 2px dotted color-mix(in srgb, var(--text) 55%, transparent);
   /* ---------- Colour: FutureARCH brand, taken from the logo greens ---------- */
   --brand: #1f7a3a;
   /* primary green: buttons, links, accents (AA contrast with white) */
@@ -187,6 +189,10 @@ h6,
 .bp-cycle strong,
 .bp-flow-step strong {
   text-transform: capitalize;
+}
+/* proper Title Case: short words ("and", "for", "a") stay lower-case, see lib/title-case.tsx */
+.tt-none {
+  text-transform: none;
 }
 section {
   padding-block: var(--space-section);

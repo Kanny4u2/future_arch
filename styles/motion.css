@@ -31,14 +31,18 @@
   transition-duration: 0.4s;
   transition-delay: 0s;
 }
-/* text links: underline draws in, arrow nudges */
+/* text links: no underline on hover; the colour deepens and the arrow nudges */
 .txtlink {
   position: relative;
-  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
-  transition: background-size 0.35s var(--ease);
+  transition: color 0.25s var(--ease);
 }
 .txtlink:hover {
-  background-size: 100% 1px;
+  color: var(--brand-hover);
+}
+/* on dark sections the link is light green; it brightens to white instead */
+.on-dark .txtlink:hover,
+.presence .txtlink:hover {
+  color: var(--white);
 }
 /* theme cards: round arrow slides on hover */
 .fp-go {

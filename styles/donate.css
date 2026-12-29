@@ -44,9 +44,6 @@
   z-index: -2;
   transition: transform 0.8s var(--ease);
 }
-.dn-use:hover img {
-  transform: scale(1.04);
-}
 .dn-use::after {
   content: "";
   position: absolute;
@@ -238,4 +235,30 @@
   animation: none;
   filter: saturate(0.9) brightness(0.92);
   object-position: 50% 40%;
+}
+
+/* three uses in a row, the gift card underneath at full width */
+.dn-grid.has-uses {
+  grid-template-columns: 1fr;
+}
+.dn-uses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+}
+.dn-uses .dn-use {
+  min-height: 340px;
+}
+.dn-grid.has-uses .dn-card {
+  max-width: 720px;
+  width: 100%;
+  margin-inline: auto;
+}
+@media (max-width: 900px) {
+  .dn-uses {
+    grid-template-columns: 1fr;
+  }
+  .dn-uses .dn-use {
+    min-height: 260px;
+  }
 }

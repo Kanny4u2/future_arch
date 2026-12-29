@@ -7,6 +7,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { cx, reveal } from "@/lib/classnames";
 import { getEvents, getHome, getSiteSettings } from "@/lib/wp";
+import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
   title: "Events | FutureARCH",
@@ -60,7 +61,7 @@ export default async function EventsPage() {
                     </div>
                     <div className="event-body">
                       <span className="event-meta">{`${e.format} · ${e.iso < TODAY ? "Past event" : "Upcoming"}`}</span>
-                      <h2 className="heading-card">{e.title}</h2>
+                      <h2 className="heading-card">{titleCase(e.title)}</h2>
                       {e.role && <p className="event-role">{e.role}</p>}
                       <p className="text-body">{e.text}</p>
                       {e.host && <p className="text-small">{e.host}</p>}

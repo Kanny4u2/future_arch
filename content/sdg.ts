@@ -28,6 +28,14 @@ export const sdgIcon = (n: number) => `/images/sdg/sdg-${String(n).padStart(2, "
 /** Homepage overview. */
 export const HOME_SDGS = [6, 11, 13, 15];
 
+/** Homepage: how FutureARCH's research and advice contribute to each core goal. */
+export const HOME_GOALS = [
+  { n: 6, text: "Safe, reliable water for homes in water-stressed regions" },
+  { n: 11, text: "Affordable, resilient housing and well-planned towns and cities" },
+  { n: 13, text: "Adapting homes and settlements to floods, heat and drought" },
+  { n: 15, text: "Protecting land and ecosystems around growing settlements" },
+];
+
 /** /sdg: core alignment, then complementary and context-dependent goals. */
 export const CORE_SDGS = [6, 7, 9, 10, 11, 12, 13, 15, 16, 17];
 export const COMPLEMENTARY_SDGS = [1, 2, 3, 4, 5, 8, 14];

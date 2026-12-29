@@ -90,24 +90,25 @@
 }
 /* eyebrow: small pill label above a title (SectionHeading eyebrow prop) */
 /* eyebrow: one style site-wide, a short green rule and a sentence-case label */
+/* section label: dark text led by the small green square from the FutureARCH logo */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   font-family: var(--font-heading);
   font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   line-height: 1.2;
-  color: var(--brand);
+  letter-spacing: 0.01em;
+  color: var(--text);
 }
 .eyebrow::before {
   content: "";
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
   flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--brand);
 }
 .heading-block > .eyebrow + * {
   margin-top: 16px;
@@ -118,5 +119,9 @@
 }
 .on-dark .eyebrow,
 .contact-info .eyebrow {
-  color: var(--brand-soft);
+  color: rgba(var(--white-rgb), 0.86);
+}
+.on-dark .eyebrow::before,
+.contact-info .eyebrow::before {
+  background: var(--brand-soft);
 }

@@ -11,6 +11,7 @@ import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { getAbout, getEvents, getHome, getSiteSettings } from "@/lib/wp";
 import { Cards, Section, ThemeLine } from "@/components/blocks/blocks";
 import { THEME_LINE } from "@/content/focus";
+import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
   title: "About Us | FutureARCH",
@@ -96,7 +97,7 @@ export default async function AboutPage() {
             <div className="ab-cards ab-three">
               {VISION.sections.map((v, i) => (
                 <article key={v.title} className="ab-card reveal">
-                  <h3 className="heading-card">{v.title}</h3>
+                  <h3 className="heading-card">{titleCase(v.title)}</h3>
                   <p className="text-body">{v.paras[0]}</p>
                   {v.paras.length > 1 && (
                     <More>
@@ -187,7 +188,7 @@ export default async function AboutPage() {
                 const [first, ...rest] = m.text.length > 160 ? m.text.split(/(?<=\.)\s+/) : [m.text];
                 return (
                   <li key={m.title} className="ab-card reveal">
-                    <h3 className="heading-card">{m.title}</h3>
+                    <h3 className="heading-card">{titleCase(m.title)}</h3>
                     <p className="text-body">{first}</p>
                     {rest.length > 0 && (
                       <More>
@@ -224,7 +225,7 @@ export default async function AboutPage() {
             items={[
               {
                 title: "Our approach",
-                text: "Know the problem. Find the solution. Implement it. Six stages connect evidence to practical action.",
+                text: "We know the problem. Find the solution. Implement it. Six stages connect evidence to practical action.",
                 href: "/our-approach",
                 cta: "Our approach",
               },

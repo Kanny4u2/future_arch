@@ -101,9 +101,7 @@
 .footer .fl:hover {
   color: var(--white);
 }
-.footer .fl:hover::after {
-  transform: scaleX(1);
-}
+/* hover only brightens the link; no underline */
 /* contact */
 .footer .ic-line {
   display: inline-flex;

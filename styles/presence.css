@@ -208,7 +208,8 @@
 /* ---------- 3D globe ---------- */
 @media (min-width: 1025px) {
   .presence-top {
-    grid-template-columns: minmax(280px, 0.85fr) 1.15fr;
+    /* the event list carries longer text now (Dec 2026): it gets the wider column */
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   }
 }
 .rglobe {
@@ -331,6 +332,11 @@
   object-position: top;
   border-radius: var(--radius-sm);
 }
+/* a poster thumbnail shows the whole poster on a light ground */
+.been img[src*="-poster"] {
+  object-fit: contain;
+  background: var(--white);
+}
 .been strong {
   display: block;
   font-family: var(--font-heading);
@@ -338,9 +344,11 @@
   font-weight: var(--fw-heading);
   line-height: var(--lh-snug);
 }
+.been strong {
+  transition: color 0.2s;
+}
 .been a:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--brand-soft);
 }
 .been-date,
 .been-text {
@@ -379,5 +387,18 @@
   .been-countries {
     justify-content: flex-start;
     margin-top: 24px;
+  }
+}
+
+/* phones: a smaller thumbnail leaves room for the longer event text */
+@media (max-width: 560px) {
+  .been a {
+    grid-template-columns: 76px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .been img {
+    width: 76px;
+    height: 60px;
   }
 }

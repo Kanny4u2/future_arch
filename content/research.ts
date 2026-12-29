@@ -4,24 +4,29 @@
  */
 
 export const FEATURED_EVIDENCE = {
-  title: "Climate change and households",
-  lead: "Evidence from a survey of 1,016 people across 17 districts on heat, awareness and access to safe water.",
-  role: "Founder contribution: review and foreword to the LGF/PPI study. Not a FutureARCH field study.",
+  title: "Climate Vulnerability, Water Security & Community Resilience",
+  lead: "Evidence from 1,016 respondents across 17 districts in Pakistan highlights the relationship between extreme heat, climate awareness and access to safe drinking water.",
+  role: "Dr Asad Jalal Sindhu contributed to the review and foreword of the LGF/PPI study, informing FutureARCH's wider research interests in climate vulnerability and inclusive development.",
+  caption: "Water Scarcity and Environmental Stress — The Growing Challenge of Climate Adaptation",
+  actions: [
+    { label: "Read the Research", href: "/research" },
+    { label: "Explore Research Collaboration", href: "/work-with-us#collaboration" },
+  ],
   chart: {
-    label: "Survey results, percentage of participants",
+    label: "Survey results, percentage of respondents",
     rows: [
-      { label: "Reported heatwaves", value: 84.6, key: true },
-      { label: "Aware of climate change", value: 18 },
-      { label: "Rare or no access to safe drinking water", value: 64.6 },
+      { label: "Reported experiencing heatwaves", value: 84.6, key: true },
+      { label: "Awareness of climate change", value: 18 },
+      { label: "Limited or no access to safe drinking water", value: 64.6 },
     ],
-    source:
-      "LGF/PPI, Impact of Climate Change, executive summary pp. 1–3. 1,016 participants across 17 districts; purposive sample, not nationally representative. Rare/no safe water combines 58% and 6.6%.",
+    // limited/no access combines "rare" (58%) and "no" (6.6%) access in the executive summary, pp. 1–3
+    source: "Source: LGF/PPI, Impact of Climate Change. Purposive sample; findings are not nationally representative.",
   },
 };
 
 export const RESEARCH_ITEMS = [
   {
-    status: "Published",
+    status: "Contribution",
     title: "Founder contribution",
     text: "Review and foreword to the LGF/PPI study. Not a FutureARCH field study.",
   },

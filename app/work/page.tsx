@@ -11,10 +11,11 @@ import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { CATEGORY_ICONS } from "@/components/icons/services";
 import { cx, reveal } from "@/lib/classnames";
 import { getHome, getSiteSettings, getThemes } from "@/lib/wp";
+import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
   title: "Our Work | FutureARCH",
-  description: "The five things FutureARCH studies and gives advice on.",
+  description: "The five areas FutureARCH researches and advises on, from climate-resilient housing to housing finance.",
 };
 
 export default async function WorkPage() {
@@ -37,7 +38,7 @@ export default async function WorkPage() {
                   <span className="accent">work</span>
                 </>
               }
-              description="We study five things and give advice on them. We do not build homes."
+              description="We research five areas and advise on each. We do not build homes."
             />
           </div>
         </section>
@@ -52,7 +53,7 @@ export default async function WorkPage() {
                   <div className="work-photo">
                     <img
                       src="/images/site/plot-3-house-for-sale.webp"
-                      alt="A finished family home"
+                      alt="A newly built house with a For sale sign"
                       loading="lazy"
                       width="1600"
                       height="1200"
@@ -60,7 +61,7 @@ export default async function WorkPage() {
                   </div>
                   <div className="work-body">
                     <span className="cat-ic">{CATEGORY_ICONS[t.icon]}</span>
-                    <h2 className="heading-card">{t.title}</h2>
+                    <h2 className="heading-card">{titleCase(t.title)}</h2>
                     {t.text && <p className="text-body">{t.text}</p>}
                     <details className="ab-more">
                       <summary>
@@ -84,7 +85,7 @@ export default async function WorkPage() {
                   )}
                   <div className="work-body">
                     <span className="cat-ic">{CATEGORY_ICONS[t.icon]}</span>
-                    <h2 className="heading-card">{t.title}</h2>
+                    <h2 className="heading-card">{titleCase(t.title)}</h2>
                     {t.text && <p className="text-body">{t.text}</p>}
                     <details className="ab-more">
                       <summary>

@@ -15,7 +15,7 @@ export default function OurApproachPage() {
       <PageHero
         eyebrow="Our approach"
         title="From knowledge to action"
-        lead="Know the problem. Find the solution. Implement it. Six stages connect evidence to practical action."
+        lead="We know the problem. Find the solution. Implement it. Six stages connect evidence to practical action."
       />
 
       <Section

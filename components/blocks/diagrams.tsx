@@ -3,6 +3,7 @@ import { cx } from "@/lib/classnames";
 import WithArrow from "@/components/ui/WithArrow";
 import { ArrowRightIcon } from "@/components/icons/ui";
 import { METHOD_STAGES, PILLARS, PROGRAMMES, pillarHref } from "@/content/focus";
+import { titleCase } from "@/lib/title-case";
 
 /**
  * The six-stage research-to-delivery cycle, as HTML (blueprint page 03).
@@ -17,14 +18,18 @@ export function MethodCycle({ expandable = true }: { expandable?: boolean }) {
             {expandable ? (
               <details>
                 <summary>
-                  <strong>{s.title}</strong>
+                  <strong>
+                    <span>{titleCase(s.title)}</span>
+                  </strong>
                   <span>{s.text}</span>
                 </summary>
                 <p>{s.detail}</p>
               </details>
             ) : (
               <div className="bp-cycle-static">
-                <strong>{s.title}</strong>
+                <strong>
+                    <span>{titleCase(s.title)}</span>
+                  </strong>
                 <span>{s.text}</span>
               </div>
             )}
@@ -62,8 +67,9 @@ export function PillarCards() {
       {PILLARS.map((p, i) => (
         <li key={p.slug} className={cx("reveal", `d${(i % 4) + 1}`)}>
           <a href={pillarHref(p)}>
+            <img className="bp-pillar-img" src={p.side.src} alt="" loading="lazy" decoding="async" />
             <span className="bp-pillar-text">
-              <h3 className="heading-card">{p.name}</h3>
+              <h3 className="heading-card">{titleCase(p.name)}</h3>
               <span className="text-small">{p.title}</span>
             </span>
             <ArrowRightIcon />
@@ -83,7 +89,7 @@ export function Programmes() {
           {}
           <img src={p.img.src} alt={p.img.alt} loading="lazy" decoding="async" />
           <div>
-            <h3 className="heading-card">{p.title}</h3>
+            <h3 className="heading-card">{titleCase(p.title)}</h3>
             <p className="text-small">{p.text}</p>
             <a className="txtlink" href={p.href}>
               <WithArrow>{p.cta}</WithArrow>

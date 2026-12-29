@@ -6,24 +6,24 @@ import WhatWeDo from "@/components/sections/what-we-do/WhatWeDo";
 import Presence from "@/components/sections/presence/Presence";
 import HowWeWork from "@/components/sections/how-we-work/HowWeWork";
 import Closing from "@/components/sections/Closing";
+import FeaturedEvidence from "@/components/sections/FeaturedEvidence";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import {
   Actions,
-  Bars,
   Cards,
   Flow,
+  GoalCards,
   Section,
   SdgNotice,
-  SdgRow,
   SupportBand,
   ThemeLine,
 } from "@/components/blocks/blocks";
 import { PillarCards, Programmes } from "@/components/blocks/diagrams";
 import { ADVICE_STORY } from "@/content/how-we-work";
-import { FOCUS_THEMES, METHOD_SHORT, SLOGAN, SUPPORT, THEME_LINE } from "@/content/focus";
-import { FEATURED_EVIDENCE } from "@/content/research";
-import { HOME_SDGS } from "@/content/sdg";
+import { FOCUS_THEMES, METHOD_SHORT, SLOGAN, THEME_LINE } from "@/content/focus";
+import { HOME_GOALS } from "@/content/sdg";
 import { FALLBACK_HOME, type HomeContent, type SiteSettings, type WorkTheme } from "@/content/defaults";
+
 
 type Props = { home?: HomeContent; themes?: WorkTheme[]; settings?: SiteSettings };
 
@@ -53,8 +53,8 @@ export default function HomeView({ home, themes, settings }: Props) {
 
         <Section
           id="focus"
-          eyebrow="Our focus"
-          title="People, places and planet"
+          eyebrow="People, Places and Planet"
+          title="Better Homes, Stronger Communities, a Healthier Planet"
           photo={[
             {
               src: "/images/places/integrated-urban-development.webp",
@@ -79,7 +79,7 @@ export default function HomeView({ home, themes, settings }: Props) {
 
         <Section
           id="pillars"
-          eyebrow="Seven pillars"
+          eyebrow="Research areas"
           title="Seven pillars. One purpose."
           lead="Housing, climate, nature, people, governance and technology are inseparable in development."
           align="center"
@@ -92,59 +92,51 @@ export default function HomeView({ home, themes, settings }: Props) {
         <Section
           id="method"
           eyebrow="From research to delivery"
-          title="Know the problem. Find the solution. Implement it."
+          title="We know the problem. Find the solution. Implement it."
           photoSide="left"
           photo={{
             src: "/images/site/foundation-groundworks-jcb-workers.webp",
             alt: "Groundworks on a housing site, with workers and a digger laying foundations",
+            caption: "From Policy to Practice — Foundations for Sustainable Housing Delivery, UK",
           }}
         >
           <Flow steps={METHOD_SHORT} label="From research to delivery, in three steps" />
-          <Actions className="reveal" items={[{ label: "Our approach", href: "/our-approach", variant: "outline" }]} />
+          <Actions
+            className="reveal"
+            items={[{ label: "Explore Our Research-to-Delivery Framework", href: "/our-approach", variant: "outline" }]}
+          />
         </Section>
 
-        <Section
-          id="research"
-          tone="tint"
-          eyebrow="Featured research"
-          title={FEATURED_EVIDENCE.title}
-          lead={FEATURED_EVIDENCE.lead}
-          photo={{
-            src: "/images/donate/reservoir-drought.webp",
-            alt: "Cracked earth in a reservoir dried out by drought",
-          }}
-          aside={
-            <div className="bp-split-text reveal d2">
-              <p className="text-body">{FEATURED_EVIDENCE.role}</p>
-              <Actions items={[{ label: "Research & policy", href: "/research" }]} />
-            </div>
-          }
-        >
-          <Bars {...FEATURED_EVIDENCE.chart} />
-        </Section>
+        <FeaturedEvidence />
 
         <Presence />
 
-        <Section id="programmes" eyebrow="Work with us" title="Collaboration and learning" align="center">
+        <Section
+          id="programmes"
+          eyebrow="Partnerships and learning"
+          title="Collaborate. Learn. Make a Difference."
+          lead="Connecting institutions, researchers and emerging professionals to address global development challenges."
+          align="center"
+        >
           <Programmes />
         </Section>
 
-        <SupportBand title={SUPPORT.label} text={SUPPORT.text} />
+        <SupportBand />
 
         <Section
           id="goals"
           tone="tint"
           className="bp-goals"
-          eyebrow="Our core global goals"
+          eyebrow="UN Sustainable Development Goals"
           title="Aligned with the global goals"
-          lead="Water, settlements, climate and land sit at the centre of our work."
+          lead="Our research and policy advice contribute most directly to four of the UN Sustainable Development Goals."
         >
-          <SdgRow goals={HOME_SDGS} />
-          <SdgNotice />
+          <GoalCards goals={HOME_GOALS} />
           <Actions
             className="reveal"
             items={[{ label: "Our contribution to the goals", href: "/sdg", variant: "outline" }]}
           />
+          <SdgNotice />
         </Section>
 
         <Closing content={home?.closing} />

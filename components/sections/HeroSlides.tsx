@@ -24,7 +24,6 @@ export default function HeroSlides({ slides, interval = 6000, captionClass }: { 
       </div>
       {caption && (
         <p className={captionClass}>
-          <span className="hero-caption-dot" aria-hidden="true" />
           {caption}
         </p>
       )}

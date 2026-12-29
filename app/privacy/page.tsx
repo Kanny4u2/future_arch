@@ -4,6 +4,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { getPrivacy, getSiteSettings } from "@/lib/wp";
+import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
   title: "Privacy Notice | FutureARCH",
@@ -43,7 +44,7 @@ export default async function PrivacyPage() {
             ) : (
               privacy.sections.map((s) => (
                 <div key={s.title} className="reveal">
-                  <h2 className="heading-card">{s.title}</h2>
+                  <h2 className="heading-card">{titleCase(s.title)}</h2>
                   {s.paras.map((p) => (
                     <p key={p} className="text-body">
                       {p}

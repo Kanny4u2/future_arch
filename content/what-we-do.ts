@@ -62,27 +62,27 @@ export const FINANCE_CATEGORY = {
 export const PLAIN_THEMES: Record<string, { title: string; text: string; image: { src: string; alt: string } }> = {
   housing: {
     title: "Affordable & Climate‑Resilient Housing",
-    text: "How to build and repair homes so floods and heat do less damage.",
+    text: "Design, retrofit and planning guidance that helps homes withstand floods, extreme heat and drought.",
     image: { src: "/images/donate/morpeth-flood.webp", alt: "A flooded street with a rescue boat beside brick homes" },
   },
   planning: {
     title: "Sustainable Urban Development",
-    text: "Where homes, roads and services should go.",
+    text: "Advice on where and how homes, infrastructure and services are best planned.",
     image: { src: "/images/site/aerial-site-overview-triconnex-van.webp", alt: "Land laid out for new homes" },
   },
   water: {
     title: "Water Security & Environmental Resilience",
-    text: "What to do when there is too much of it, or too little.",
+    text: "Strategies for managing flood risk and water scarcity in vulnerable regions.",
     image: { src: "/images/donate/reservoir-drought.webp", alt: "Cracked earth in a dried-out reservoir" },
   },
   sdg: {
     title: "Research, Innovation & Capacity Building",
-    text: "We find out what works and share it, so towns can use it.",
+    text: "Generating evidence, testing new approaches and sharing knowledge with institutions and professionals.",
     image: { src: "/images/gallery/working-session.webp", alt: "People in a working session around a meeting table" },
   },
   finance: {
     title: "Housing Finance & Investment",
-    text: "We advise on ways to pay for low-cost homes and repairs. We do not lend money.",
+    text: "Policy advice on financing models that make affordable, resilient homes viable. We do not provide loans.",
     image: { src: "/images/site/plot-3-house-for-sale.webp", alt: "A new brick home with a For sale sign" },
   },
 };

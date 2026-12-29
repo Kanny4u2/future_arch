@@ -142,9 +142,6 @@
   object-fit: cover;
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.why-card.has-photo:hover .wc-photo img {
-  transform: scale(1.02);
-}
 
 /* ---------- rising pathway: four steps that climb left to right ---------- */
 .why-path {
@@ -271,4 +268,21 @@
   .why-step .wc-photo {
     aspect-ratio: 16 / 9;
   }
+}
+
+/* FutureARCH's original philosophy, under the four cards */
+.why-philosophy {
+  max-width: 34ch;
+  margin: clamp(40px, 6vw, 72px) auto 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-heading);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+  color: var(--text);
+}
+.why-philosophy strong {
+  font-weight: inherit;
+  color: var(--brand);
 }

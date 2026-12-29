@@ -11,11 +11,20 @@ const HERO_FOCUS = [
   { label: "Water shortages", icon: FOCUS_ICONS.water },
 ];
 
-/** A group at a real event first, then what the work is about. No solo photos of one person: this is an organisation. */
+/**
+ * A group at a real event first, then what the work is about. No solo photos of one person: this is an organisation.
+ * Every slide carries its image reference. Photos whose source is not yet confirmed say "Reference image".
+ */
 const HERO_SLIDES = [
-  { src: "/images/gallery/wuf13-partners.webp", caption: "Partners at the World Urban Forum, Baku" },
-  ...["reservoir-drought", "flood-rescue", "thames-flood", "coastal-erosion"].map((n) => ({ src: `/images/donate/${n}.webp` })),
-  { src: "/images/hero-tower.webp", caption: "Expo tower, Antalya, the COP31 venue" },
+  { src: "/images/gallery/wuf13-partners.webp", caption: "Partners at the World Urban Forum, Baku. Photo: FutureARCH" },
+  {
+    src: "/images/donate/reservoir-drought.webp",
+    caption: "Wayoh Reservoir, Edgworth, near Bolton, August 2018. PAUL ELLIS/AFP/Getty Images",
+  },
+  { src: "/images/donate/flood-rescue.webp", caption: "Flood rescue, Carlisle. Image: Getty Images" },
+  { src: "/images/donate/thames-flood.webp", caption: "Flooding along the River Thames, UK. Reference image" },
+  { src: "/images/donate/coastal-erosion.webp", caption: "Coastal erosion, UK. Reference image" },
+  { src: "/images/hero-tower.webp", caption: "Expo tower, Antalya, the COP31 venue. Photo: FutureARCH" },
 ];
 
 type Props = { content?: HomeContent["hero"] };

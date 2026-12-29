@@ -31,7 +31,7 @@ export default function AcademyPage() {
     <PageShell current="/work-with-us">
       <PageHero
         eyebrow="FutureARCH Academy"
-        title="Knowledge into capability"
+        title="Learning That Builds Capability"
         lead="Proposed learning opportunities for professionals, researchers and institutions working towards resilient development."
       />
 

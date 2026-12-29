@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageShell from "@/components/blocks/PageShell";
 import { Note, PageHero, Section, SupportBand, ThemeLine } from "@/components/blocks/blocks";
 import { PillarCards, PillarHub } from "@/components/blocks/diagrams";
-import { SUPPORT, THEME_LINE } from "@/content/focus";
+import { THEME_LINE } from "@/content/focus";
 
 export const metadata: Metadata = {
   title: "Our Focus | FutureARCH",
@@ -26,7 +26,7 @@ export default function OurFocusPage() {
       </Section>
 
       <ThemeLine>{THEME_LINE}</ThemeLine>
-      <SupportBand title={SUPPORT.label} text={SUPPORT.text} />
+      <SupportBand />
     </PageShell>
   );
 }

@@ -5,7 +5,7 @@ import { cx } from "@/lib/classnames";
 
 const AMOUNTS = [1, 5, 10, 25, 50, 100];
 
-/** Pick an amount, then continue to the payment page (or an email if none is set up yet). */
+/** Pick an amount, then continue to the payment page, or, until one is set up, email the team (no online payment). */
 export default function DonateForm({ email, donateUrl }: { email: string; donateUrl: string }) {
   const [amount, setAmount] = useState<number | "other">(5);
   const [custom, setCustom] = useState("");
@@ -55,10 +55,10 @@ export default function DonateForm({ email, donateUrl }: { email: string; donate
         </label>
       )}
       <button type="button" className="btn btn-primary dn-go" disabled={!valid} onClick={go}>
-        Support Our Mission {summary}
+        {donateUrl ? `Support Our Mission ${summary}` : `Email us to give ${summary}`}
       </button>
       <p className="dn-note">
-        {donateUrl ? "You’ll continue to our secure payment page." : "This opens an email to our team, who will send giving details."}
+        {donateUrl ? "You’ll continue to our secure payment page." : "Gifts are arranged by email; our team will send details."}
       </p>
     </div>
   );

@@ -11,7 +11,7 @@ export default function Presence() {
       <div className="container">
         <div className="presence-top">
           <div className="presence-intro">
-            <SectionHeading tone="dark" title="Where we have been" description="What we did in 2026." />
+            <SectionHeading tone="dark" title="Global Engagement" description="Connecting international expertise, research and policy dialogue to address shared development challenges." />
             <ul className="been">
               {RECENT_WORK.map((w) => (
                 <li key={w.title}>
@@ -26,8 +26,8 @@ export default function Presence() {
                 </li>
               ))}
             </ul>
-            <a href="/events" className="txtlink">
-              <WithArrow>See all events</WithArrow>
+            <a href="/events" className="btn btn-outline light presence-cta">
+              <WithArrow>Explore Our Global Engagement</WithArrow>
             </a>
           </div>
           <div className="presence-globe">

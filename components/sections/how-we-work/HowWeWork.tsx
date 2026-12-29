@@ -1,20 +1,32 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import { WHY_REASONS } from "@/content/how-we-work";
+import { SLOGAN } from "@/content/focus";
+import { titleCase } from "@/lib/title-case";
 
 type Step = { title: string; body: string; photo: string };
-type Props = { title?: string; description?: string; steps?: Step[] };
+type Props = {
+  title?: string;
+  /** short bold line under the title */
+  kicker?: string;
+  description?: string;
+  steps?: Step[];
+  /** FutureARCH's original philosophy, under the four cards */
+  philosophy?: boolean;
+};
 
 /** Four photo steps on a rising line. The work page shows how FutureARCH works; the homepage shows how advice helps (ADVICE_STORY). */
 export default function HowWeWork({
-  title = "How we work",
-  description = "Four simple steps.",
+  title = "How We Work",
+  kicker = "From Research to Policy and Practical Action",
+  description = "We connect evidence, expertise and international cooperation to develop practical solutions for people, places and the planet.",
   steps = WHY_REASONS,
+  philosophy = true,
 }: Props) {
   return (
     <section className="why">
       <div className="container why-grid">
         <div className="why-intro">
-          <SectionHeading align="center" title={title} description={description} />
+          <SectionHeading align="center" title={title} kicker={kicker || undefined} description={description} />
         </div>
         {/* a rising pathway: the four steps climb like the ground line in the logo */}
         <ol className="why-path">
@@ -30,12 +42,17 @@ export default function HowWeWork({
                 <div className="wc-photo">
                   <img src={r.photo} alt="" loading="lazy" decoding="async" />
                 </div>
-                <h3 className="heading-card">{r.title}</h3>
+                <h3 className="heading-card">{titleCase(r.title)}</h3>
                 <p className="text-small">{r.body}</p>
               </article>
             </li>
           ))}
         </ol>
+        {philosophy && (
+          <p className="why-philosophy reveal">
+            <strong>{SLOGAN.first}</strong> {SLOGAN.second}
+          </p>
+        )}
       </div>
     </section>
   );

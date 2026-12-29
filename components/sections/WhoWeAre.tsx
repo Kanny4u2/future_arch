@@ -17,7 +17,8 @@ export default function WhoWeAre({ content = FALLBACK_HOME.who }: { content?: Ho
       <div className="container who-grid">
         <div className="who-intro">
           <SectionHeading
-            title={`${content.title} ${content.accent}`}
+            eyebrow={`${content.title} ${content.accent}`}
+            title={content.heading}
             description={content.text}
           />
           <dl className="who-facts reveal d2">
@@ -26,7 +27,7 @@ export default function WhoWeAre({ content = FALLBACK_HOME.who }: { content?: Ho
               <dd>London, 2022</dd>
             </div>
             <div>
-              <dt>We help</dt>
+              <dt>We support</dt>
               <dd>Governments, councils and NGOs</dd>
             </div>
             <div>

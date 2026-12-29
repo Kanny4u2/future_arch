@@ -102,9 +102,6 @@
   );
   pointer-events: none;
 }
-.gal-card:hover img {
-  transform: scale(1.02);
-}
 .gal-num {
   position: absolute;
   top: 14px;

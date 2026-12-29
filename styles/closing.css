@@ -48,3 +48,21 @@
       linear-gradient(180deg, rgba(var(--dark-rgb), 0.8), rgba(var(--dark-rgb), 0.92));
   }
 }
+
+/* direct email and phone under the buttons */
+.closing-direct {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin: 28px 0 0;
+  font-size: var(--fs-sm);
+  color: rgba(var(--white-rgb), 0.78);
+}
+.closing-direct a {
+  color: var(--white);
+  transition: color 0.2s var(--ease);
+}
+.closing-direct a:hover {
+  color: var(--brand-soft);
+}

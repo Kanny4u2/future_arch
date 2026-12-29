@@ -75,11 +75,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 30px;
-  padding: 0 12px;
+  min-height: 28px;
+  padding: 0 10px;
   border: 0;
-  border-radius: 999px;
-  background: rgba(var(--dark-rgb), 0.8);
+  border-radius: 6px;
+  background: rgba(var(--dark-rgb), 0.72);
   font-family: var(--font-body);
   font-size: var(--fs-3xs);
   font-weight: var(--fw-medium);
@@ -102,21 +102,20 @@
     white-space: normal;
   }
 }
-/* every photo label carries the same green dot */
-.hero .hero-caption::before,
-.who-photo figcaption::before,
-.ab-shot figcaption::before,
-.fp-pill::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--brand-soft);
+/* hero image references can be long (agency credits): they wrap inside a soft box, kept clear of the focus labels */
+.hero .hero-caption {
+  max-width: min(32vw, 440px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  line-height: 1.35;
+  white-space: normal;
 }
-.hero .hero-caption .hero-caption-dot {
-  display: none;
+@media (max-width: 767px) {
+  .hero .hero-caption {
+    max-width: calc(100% - 32px);
+  }
 }
+/* photo labels are plain captions: no decorative dot */
 
 /* ---------- 3. status badges ---------- */
 .dash-events .dash-status,

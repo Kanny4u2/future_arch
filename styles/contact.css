@@ -422,8 +422,10 @@
   object-position: center 30%;
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.event-card.has-photo:hover .event-photo img {
-  transform: scale(1.02);
+/* event posters are text: show all of it, never crop */
+.event-photo img[src*="-poster"] {
+  object-fit: contain;
+  background: var(--bg-3);
 }
 
 /* site photo in the dark band behind the top of the contact panel */

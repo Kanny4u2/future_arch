@@ -8,6 +8,7 @@ import WithArrow from "@/components/ui/WithArrow";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { cx, reveal } from "@/lib/classnames";
 import { getHome, getPosts, getSiteSettings } from "@/lib/wp";
+import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
   title: "Blog | FutureARCH",
@@ -56,7 +57,7 @@ export default async function BlogPage() {
                         <time className="blog-date" dateTime={p.iso}>
                           {`Posted ${p.date}`}
                         </time>
-                        <h2 className="heading-card">{p.title}</h2>
+                        <h2 className="heading-card">{titleCase(p.title)}</h2>
                         {p.excerpt && <p className="text-body">{p.excerpt}</p>}
                         <span className="txtlink blog-more">
                           <WithArrow>Read article</WithArrow>

@@ -8,17 +8,29 @@ import { GIVING } from "@/content/site";
 import { Cards, Section, ThemeLine, Actions } from "@/components/blocks/blocks";
 import { SUPPORT, THEME_LINE } from "@/content/focus";
 import { getSiteSettings } from "@/lib/wp";
+import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
   title: "Support Our Mission | FutureARCH",
   description: SUPPORT.text,
 };
 
+/** How support is used: only uses already stated on the site. FutureARCH is not a registered charity. */
 const USES = [
   {
     title: "Research and advice",
-    text: "We study how homes can cope with floods, heat and drought, and share what we learn. We do not build homes.",
+    text: "We research how homes can withstand floods, heat and drought, and publish what we learn. We do not build homes or provide loans.",
     img: "/images/donate/flood-rescue.webp",
+  },
+  {
+    title: "Global dialogue and events",
+    text: "Convening policymakers, academics and professionals to examine affordable housing and climate resilience.",
+    img: "/images/gallery/wuf13-partners.webp",
+  },
+  {
+    title: "Education and training",
+    text: "Developing the proposed 2027 international summer school and specialist training for professionals.",
+    img: "/images/gallery/working-session.webp",
   },
 ];
 
@@ -80,20 +92,22 @@ export default async function DonatePage() {
 
         <section className="dn" id="give">
           <div className="container">
-            <h2 className="heading-section dn-title reveal">What your money helps with</h2>
-            <div className="dn-grid">
-              {USES.map((u, i) => (
-                <article key={u.title} className={`dn-use reveal d${i + 1}`}>
-                  <img src={u.img} alt="" loading="lazy" decoding="async" />
-                  <div className="dn-use-text">
-                    <h3 className="heading-card">{u.title}</h3>
-                    <p>{u.text}</p>
-                  </div>
-                </article>
-              ))}
+            <h2 className="heading-section dn-title reveal">How support is used</h2>
+            <div className="dn-grid has-uses">
+              <div className="dn-uses">
+                {USES.map((u, i) => (
+                  <article key={u.title} className={`dn-use reveal d${i + 1}`}>
+                    <img src={u.img} alt="" loading="lazy" decoding="async" />
+                    <div className="dn-use-text">
+                      <h3 className="heading-card">{titleCase(u.title)}</h3>
+                      <p>{u.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
               <div className="dn-card reveal d2">
-                <h3 className="heading-card">Make a donation</h3>
-                <p className="dn-lead">You can give £1 or more.</p>
+                <h3 className="heading-card">Offer a gift</h3>
+                <p className="dn-lead">Choose an amount from £1 and our team will email you the giving details.</p>
                 <DonateForm email={settings.contact.email} donateUrl={GIVING.donateUrl} />
               </div>
             </div>

@@ -5,6 +5,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { getPost, getPosts, getSiteSettings } from "@/lib/wp";
+import { titleCase } from "@/lib/title-case";
 
 /** Placeholder so the build has one path when there are no posts yet (Cache Components needs at least one). */
 const NO_POSTS = "no-posts";
@@ -47,7 +48,7 @@ async function PostContent({ params }: Pick<PageProps<"/blog/[slug]">, "params">
           <time className="post-date" dateTime={post.iso}>
             {`Posted ${post.date}`}
           </time>
-          <h1 className="heading-section">{post.title}</h1>
+          <h1 className="heading-section">{titleCase(post.title)}</h1>
         </div>
       </section>
       <article className="post">

@@ -7,7 +7,7 @@ export default function WhatWeDo({ themes = FALLBACK_THEMES }: { themes?: WorkTh
   return (
     <section className="wwd" id="services">
       <div className="container">
-        <SectionHeading title="What we do" description="Our advice covers five things that make homes and towns safer." />
+        <SectionHeading align="center" title="What we do" description="Five areas where research and policy advice help make homes and communities safer, more affordable and more resilient." />
         <div className="wwd-cards">
           {themes.map((t) => (
             <CategoryCard key={t.title} theme={t} />

@@ -173,6 +173,7 @@ export async function getHome(): Promise<HomeContent> {
     who: {
       title: str(acf, "who_title", who.title),
       accent: str(acf, "who_accent", who.accent),
+      heading: str(acf, "who_heading", who.heading),
       text: str(acf, "who_text", who.text),
     },
     closing: {

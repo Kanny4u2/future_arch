@@ -22,7 +22,8 @@ export type Pillar = {
   sdgs: number[];
 };
 
-const REFERENCE = "Reference: supplied Lahore–Chandigarh presentation. Confirm credit and permission.";
+// Source: the client's Lahore–Chandigarh presentation. Credit and permission still to be confirmed before launch.
+const REFERENCE = "Reference image, Chandigarh";
 
 export const PILLARS: Pillar[] = [
   {
@@ -42,8 +43,8 @@ export const PILLARS: Pillar[] = [
       { title: "Policy", text: "Land governance and viable delivery models" },
     ],
     side: {
-      src: "/images/site/house-row-timber-door-canopies-roller.webp",
-      alt: "A row of newly built brick homes on a housing site",
+      src: "/images/pillars/london-high-rise-homes.webp",
+      alt: "High-rise apartment towers above a busy London street with red buses",
     },
     sdgs: [1, 8, 10, 11, 17],
   },
@@ -63,7 +64,7 @@ export const PILLARS: Pillar[] = [
       { title: "Nature and water", text: "Ecosystems, water security, land use" },
       { title: "Regional resilience", text: "Arid and semi-arid environments" },
     ],
-    side: { src: "/images/donate/reservoir-drought.webp", alt: "Cracked earth in a reservoir dried out by drought" },
+    side: { src: "/images/pillars/arid-mountain-town-edge.webp", alt: "A rocky desert mountain rising behind a town" },
     sdgs: [6, 7, 13, 15, 17],
   },
   {
@@ -82,7 +83,7 @@ export const PILLARS: Pillar[] = [
       { title: "Climate-responsive design", text: "Shading, courtyards, ventilation" },
       { title: "Urban change", text: "Public space, regeneration and identity" },
     ],
-    side: { src: "/images/places/chandigarh-avenue.webp", alt: "A tree-lined avenue in a planned city" },
+    side: { src: "/images/pillars/lisbon-historic-street-tram.webp", alt: "A historic street in Lisbon at night, with a tram on its tracks" },
     sdgs: [9, 11, 12, 13, 15],
   },
   {
@@ -124,8 +125,8 @@ export const PILLARS: Pillar[] = [
       { title: "Infrastructure", text: "Resilience and maintenance" },
     ],
     side: {
-      src: "/images/site/red-steel-frame-wide-view.webp",
-      alt: "A steel building frame going up on a construction site",
+      src: "/images/pillars/housing-site-foundation-slab.webp",
+      alt: "A new concrete foundation slab with a brick edge on a housing site",
     },
     sdgs: [7, 8, 9, 11, 12, 13],
   },
@@ -185,16 +186,15 @@ export const FOCUS_THEMES = [
 ];
 
 /** The fundamental theme of FutureARCH. */
-export const THEME_LINE =
-  "The future of human settlements cannot be separated from the future of the natural environment.";
+export const THEME_LINE = "Our homes, our cities and our planet share one future.";
 
 export const SLOGAN = { first: "We know the problem.", second: "Let’s find the solution and implement it." };
 
 /** From research to delivery, in three steps (homepage) and six stages (Our Approach). */
 export const METHOD_SHORT: Step[] = [
-  { title: "Know the problem", text: "Evidence and local knowledge" },
-  { title: "Find the solution", text: "Research, policy and feasibility" },
-  { title: "Implement it", text: "Pilot, deliver and evaluate" },
+  { title: "Understand the Challenge", text: "Research, evidence and local knowledge." },
+  { title: "Develop the Solution", text: "Policy innovation, strategic planning and feasibility." },
+  { title: "Support Implementation", text: "Collaborative delivery, evaluation and continuous learning." },
 ];
 
 export const METHOD_STAGES: (Step & { output: Step; detail: string })[] = [
@@ -241,20 +241,22 @@ export const METHOD_STAGES: (Step & { output: Step; detail: string })[] = [
 /** The two programmes featured on the homepage and under Work With Us. */
 export const PROGRAMMES = [
   {
-    title: "Research & Academic Collaboration",
-    text: "Connecting universities, researchers and policymakers to address shared global challenges.",
-    cta: "Explore collaboration",
-    href: "/work-with-us#collaboration",
+    title: "International Research & Academic Collaboration",
+    text: "Developing opportunities for joint research, academic exchange, policy innovation and multidisciplinary collaboration across international institutions.",
+    cta: "Become a Research Collaborator",
+    href: "/contact?topic=research",
     img: { src: "/images/gallery/working-session.webp", alt: "Researchers working together around a table" },
   },
   {
-    title: "International Summer Schools & Climate Training",
-    text: "Developing the next generation of professionals in climate resilience, sustainable development and emerging technologies.",
-    cta: "Register your interest for 2027",
+    title: "International Summer Schools & Professional Development",
+    text: "Connecting students, researchers and professionals with international learning opportunities in climate resilience, sustainable development, engineering and emerging technologies.",
+    cta: "Register Your Interest",
     href: "/academy#summer-school",
+    // interim: a publication, not a conference photo, so nothing implies a summer school already runs.
+    // Replace with a genuine academic learning photo (students and researchers) when the client supplies one.
     img: {
-      src: "/images/gallery/wuf13-delegation.webp",
-      alt: "A group of delegates together at an international forum",
+      src: "/images/theme/book-from-ambition-to-action.webp",
+      alt: "The FutureARCH publication From Ambition to Action",
     },
   },
 ];
@@ -262,5 +264,17 @@ export const PROGRAMMES = [
 /** Support Our Mission (replaces Donate). */
 export const SUPPORT = {
   label: "Support Our Mission",
-  text: "Support our work towards affordable housing, environmental protection and resilient communities. Contact us to explore funding, sponsorship and institutional collaboration opportunities.",
+  title: "Support Our Mission. Shape Our Shared Future.",
+  text: "Help advance research, environmental protection, affordable housing and climate-resilient communities.",
+  body: "We welcome philanthropic support, institutional collaboration, research funding and sponsorship to develop practical solutions for a more sustainable and equitable world.",
+  /** behind the band, heavily shaded */
+  photo: "/images/site/house-row-timber-door-canopies-roller.webp",
+  /**
+   * Both buttons open the enquiry form until FutureARCH's institutional banking
+   * arrangements and fundraising procedures are established.
+   */
+  actions: [
+    { label: "Support Our Initiatives", href: "/contact?topic=support" },
+    { label: "Explore Funding & Sponsorship Opportunities", href: "/contact?topic=support" },
+  ],
 };

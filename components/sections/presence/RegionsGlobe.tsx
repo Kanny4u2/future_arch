@@ -52,7 +52,7 @@ export default function RegionsGlobe() {
       if (!canvas) return undefined;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let phi = facing(35); // Europe, Africa and the Gulf face the viewer
+      let phi = facing(70); // the Indian subcontinent faces the viewer first, with the Gulf, Africa and the UK towards the edge
       let size = canvas.offsetWidth;
       let dragX: number | null = null;
       let dragPhi = 0;
