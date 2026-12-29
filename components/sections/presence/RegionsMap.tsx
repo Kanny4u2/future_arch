@@ -1,5 +1,5 @@
 import { cx } from "@/lib/classnames";
-import { MAP_FRAME, project, REGIONS } from "@/content/regions";
+import { EMERGING, MAP_FRAME, project, REGIONS } from "@/content/regions";
 
 const { width: W, height: H } = MAP_FRAME;
 const hub = REGIONS.find((r) => r.hub)!;
@@ -32,6 +32,19 @@ export default function RegionsMap() {
           >
             <i />
             <span>{r.city}</span>
+          </div>
+        );
+      })}
+      {EMERGING.map((r) => {
+        const p = project(r.lon, r.lat);
+        return (
+          <div
+            key={r.id}
+            className="rpin is-emerging"
+            style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%` }}
+          >
+            <i />
+            <span>{r.country}</span>
           </div>
         );
       })}

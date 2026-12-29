@@ -2,7 +2,7 @@
 
 import createGlobe from "cobe";
 import { useEffect, useRef, useState } from "react";
-import { REGIONS } from "@/content/regions";
+import { EMERGING, REGIONS } from "@/content/regions";
 import RegionsMap from "./RegionsMap";
 
 const toRad = (deg: number) => (deg * Math.PI) / 180;
@@ -23,7 +23,11 @@ const canUseWebGL = () => {
   }
 };
 const GREEN: [number, number, number] = [0.3, 0.72, 0.38]; // --brand-soft
-const MARKERS = REGIONS.map((r) => ({ location: [r.lat, r.lon] as [number, number], size: r.hub ? 0.09 : 0.06 }));
+const MARKERS = [
+  ...REGIONS.map((r) => ({ location: [r.lat, r.lon] as [number, number], size: r.hub ? 0.09 : 0.06 })),
+  // emerging collaborations: smaller markers and no arc, so they read as a different, earlier stage
+  ...EMERGING.map((r) => ({ location: [r.lat, r.lon] as [number, number], size: 0.035 })),
+];
 const ARCS = REGIONS.filter((r) => !r.hub).map((r) => ({
   from: [hub.lat, hub.lon] as [number, number],
   to: [r.lat, r.lon] as [number, number],

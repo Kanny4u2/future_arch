@@ -1,7 +1,7 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import WithArrow from "@/components/ui/WithArrow";
 import { RECENT_WORK } from "@/content/recent-work";
-import { REGIONS } from "@/content/regions";
+import { EMERGING, EMERGING_NOTE, REGIONS } from "@/content/regions";
 import RegionsGlobe from "./RegionsGlobe";
 
 /** Homepage: the globe beside what FutureARCH did this year, with the countries named underneath. */
@@ -33,12 +33,13 @@ export default function Presence() {
                 </li>
               ))}
             </ul>
-            <a href="/events" className="btn btn-outline light presence-cta">
+            <a href="/global-engagement" className="btn btn-outline light presence-cta">
               <WithArrow>Explore Our Global Engagement</WithArrow>
             </a>
           </div>
           <div className="presence-globe">
             <RegionsGlobe />
+            <p className="rglobe-caption">Connecting Global Knowledge. Addressing Shared Challenges</p>
           </div>
         </div>
         <ul className="been-countries" aria-label="Countries where we work or join events">
@@ -46,6 +47,15 @@ export default function Presence() {
             <li key={r.id}>{r.country}</li>
           ))}
         </ul>
+        <div className="been-emerging">
+          <p className="been-emerging-label">Emerging research collaborations</p>
+          <ul className="been-countries is-emerging" aria-label="Emerging research collaborations">
+            {EMERGING.map((r) => (
+              <li key={r.id}>{r.country}</li>
+            ))}
+          </ul>
+          <p className="been-emerging-note">{EMERGING_NOTE}</p>
+        </div>
       </div>
     </section>
   );

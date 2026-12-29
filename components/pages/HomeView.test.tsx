@@ -13,7 +13,6 @@ describe("HomePage", () => {
       "hero",
       "bp-theme",
       "who",
-      "figures",
       "bp-sec",
       "wwd",
       "bp-sec",

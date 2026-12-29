@@ -531,3 +531,60 @@
     background: var(--brand-soft);
   }
 }
+
+/* ---------- emerging research collaborations (Revision Brief, 29 Dec 2026): a separate, quieter tier ---------- */
+.rpin.is-emerging i {
+  width: 9px;
+  height: 9px;
+  background: transparent;
+  border: 2px solid var(--brand-soft);
+  box-shadow: none;
+}
+.rpin.is-emerging i::after {
+  display: none;
+}
+.rglobe-caption {
+  margin: 16px 0 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: rgba(var(--white-rgb), 0.82);
+  text-wrap: balance;
+}
+.been-emerging {
+  margin-top: 24px;
+}
+.been-emerging-label {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--brand-soft);
+}
+.been-countries.is-emerging {
+  justify-content: flex-start;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  font-weight: var(--fw-medium);
+  color: rgba(var(--white-rgb), 0.82);
+}
+.been-emerging-note {
+  margin: 12px 0 0;
+  font-size: var(--fs-2xs);
+  color: rgba(var(--white-rgb), 0.6);
+}
+.region-card.is-emerging {
+  border-style: dashed;
+}
+/* phones: emerging countries use the same two-column list as the main one; hollow markers set them apart */
+@media (max-width: 560px) {
+  .been-countries.is-emerging {
+    margin-top: 0;
+  }
+  .been-countries.is-emerging li::before {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--brand-soft);
+  }
+}
