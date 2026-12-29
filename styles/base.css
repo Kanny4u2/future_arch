@@ -97,8 +97,9 @@
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
-  /* headings one step bolder (client, Dec 2026); Manrope loads 700 */
-  --fw-heading: var(--fw-bold);
+  --fw-heading: var(--fw-semibold);
+  /* h1 and h2 one step bolder (client, Dec 2026); h3 and below stay at --fw-heading. Manrope loads 700 */
+  --fw-heading-strong: var(--fw-bold);
   /* every heading */
   /* line heights */
   --lh-none: 1;
@@ -175,6 +176,10 @@ h4 {
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-heading);
   color: var(--text);
+}
+h1,
+h2 {
+  font-weight: var(--fw-heading-strong);
 }
 /* client request (Dec 2026): every word of a heading starts with a capital letter */
 h1,

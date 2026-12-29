@@ -117,7 +117,7 @@
   margin: 0 0 12px;
   font-family: var(--font-heading);
   font-size: var(--fs-h3);
-  font-weight: var(--fw-heading);
+  font-weight: var(--fw-heading-strong);
   letter-spacing: var(--ls-heading);
   color: var(--white);
 }
@@ -379,6 +379,9 @@
   font-weight: var(--fw-heading);
   line-height: var(--lh-snug);
   color: var(--text);
+}
+.prose h2 {
+  font-weight: var(--fw-heading-strong);
 }
 .prose h2 {
   font-size: var(--fs-h3);

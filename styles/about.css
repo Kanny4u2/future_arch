@@ -52,7 +52,7 @@
   margin: 0 0 28px;
   font-family: var(--font-heading);
   font-size: var(--fs-h2);
-  font-weight: var(--fw-heading);
+  font-weight: var(--fw-heading-strong);
   line-height: 1.12;
   letter-spacing: var(--ls-heading);
   color: var(--white);
