@@ -16,6 +16,7 @@ import { FALLBACK_POSTS } from "@/content/posts";
 import { EVENTS, type FutureEvent } from "@/content/events";
 import { PRIVACY_SECTIONS, PRIVACY_UPDATED } from "@/content/privacy";
 import { HOME_SECTIONS, type HomeSections } from "@/content/home-sections";
+import { PAGE_SECTIONS, type PageKey, type PageSections } from "@/content/page-sections";
 import { mergeContent } from "@/lib/merge-content";
 
 export type { AboutContent, HomeContent, Post, PrivacyContent, SiteSettings, WorkTheme };
@@ -211,6 +212,25 @@ export async function getHomeSections(): Promise<HomeSections> {
     },
   };
   return mergeContent(mergeContent(HOME_SECTIONS, legacy), edits);
+}
+
+/**
+ * One inner page's sections, editable in WordPress under FutureARCH → Page sections.
+ * The built-in content in content/page-sections.ts, with WordPress edits laid over it.
+ */
+export async function getPageSections<K extends PageKey>(page: K): Promise<PageSections[K]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(WP_TAG);
+  if (!WP) return PAGE_SECTIONS[page];
+  let edits: unknown = null;
+  try {
+    const res = await fetch(`${WP}/wp-json/futurearch/v1/page-sections/${page}`, { signal: AbortSignal.timeout(5000) });
+    edits = res.ok ? await res.json() : null;
+  } catch {
+    edits = null;
+  }
+  return mergeContent(PAGE_SECTIONS[page], edits);
 }
 
 async function wpHomeSections(): Promise<unknown> {

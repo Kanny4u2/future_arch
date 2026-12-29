@@ -6,12 +6,12 @@ import { PILLARS, PROGRAMMES, pillarHref } from "@/content/focus";
 import { titleCase } from "@/lib/title-case";
 
 /** Seven pillars around one purpose (blueprint page 04). Every node opens its pillar page. */
-export function PillarHub() {
+export function PillarHub({ title = "FutureARCH", text = "People, places and planet" }: { title?: string; text?: string }) {
   return (
-    <figure className="bp-hub" aria-label="Seven pillars around one purpose: people, places and planet">
+    <figure className="bp-hub" aria-label={`Seven pillars around one purpose: ${text.toLowerCase()}`}>
       <div className="bp-hub-core">
-        <strong>FutureARCH</strong>
-        <span>People, places and planet</span>
+        <strong>{title}</strong>
+        <span>{text}</span>
       </div>
       <ul>
         {PILLARS.map((p, i) => (

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageShell from "@/components/blocks/PageShell";
 import { PageHero, Section, SdgNotice, SdgRow } from "@/components/blocks/blocks";
 import { COMPLEMENTARY_SDGS, CORE_SDGS } from "@/content/sdg";
+import { getPageSections } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "Sustainable Development Goals | FutureARCH",
@@ -10,40 +11,23 @@ export const metadata: Metadata = {
 };
 
 /** Blueprint page 20. Icons intact; goals are alignment, not proof of impact. */
-export default function SdgPage() {
+/** Icons intact; goals are alignment, not proof of impact. Text edited under Page sections → SDGs; the goal lists stay fixed. */
+export default async function SdgPage() {
+  const { hero, core, complementary, guidelines } = await getPageSections("sdg");
   return (
     <PageShell current="/sdg">
-      <PageHero
-        eyebrow="Sustainable Development Goals"
-        title="Our contribution to the global goals"
-        lead="FutureARCH supports the UN Sustainable Development Goals through research, policy advice and international cooperation."
-      />
+      <PageHero eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} />
 
-      <Section
-        id="core"
-        eyebrow="Core alignment"
-        title="Where our work sits"
-        lead="Water, energy, infrastructure, inclusion, settlements, responsible resource use, climate, land, institutions and cooperation."
-      >
+      <Section id="core" eyebrow={core.eyebrow} title={core.title} lead={core.lead}>
         <SdgRow goals={CORE_SDGS} />
       </Section>
 
-      <Section
-        id="complementary"
-        tone="tint"
-        eyebrow="Complementary and context-dependent"
-        title="Connected through specific questions"
-        lead="Poverty, food security, health, education, gender, livelihoods and aquatic ecosystems connect through specific research questions. Goal 14 is indirect unless work concerns coastal or aquatic environments."
-      >
+      <Section id="complementary" tone="tint" eyebrow={complementary.eyebrow} title={complementary.title} lead={complementary.lead}>
         <SdgRow goals={COMPLEMENTARY_SDGS} />
       </Section>
 
-      <Section id="guidelines" eyebrow="United Nations Sustainable Development Goals" title="How we use the goals">
-        <p className="text-body">
-          We use the original UN artwork and keep each icon intact: number, wording, colour and pictogram. We do not
-          combine the icons with the FutureARCH logo or use the UN emblem. Each pillar and project page shows only its
-          relevant goals. Goals are alignment, not proof of impact.
-        </p>
+      <Section id="guidelines" eyebrow={guidelines.eyebrow} title={guidelines.title}>
+        <p className="text-body">{guidelines.text}</p>
         <SdgNotice />
       </Section>
     </PageShell>

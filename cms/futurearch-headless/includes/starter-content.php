@@ -151,7 +151,10 @@ function fah_import_starter_content( $replace = false ) {
 	if ( $replace && defined( 'FAH_HOME_OPTION' ) ) {
 		delete_option( FAH_HOME_OPTION ); // every homepage section back to the website's own text and photos
 	}
-	$done[] = $replace ? 'Home, Homepage sections, About and Site settings now match the website.' : 'Filled empty fields on Home, About and Site settings.';
+	if ( $replace && function_exists( 'fah_page_reset_all' ) ) {
+		fah_page_reset_all(); // and every inner page's sections
+	}
+	$done[] = $replace ? 'Home, Homepage sections, Page sections, About and Site settings now match the website.' : 'Filled empty fields on Home, About and Site settings.';
 
 	/* Events */
 	if ( $replace ) {

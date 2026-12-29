@@ -4,8 +4,8 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { Cards, Section, ThemeLine, Actions } from "@/components/blocks/blocks";
-import { SUPPORT, THEME_LINE } from "@/content/focus";
-import { getSiteSettings } from "@/lib/wp";
+import { SUPPORT } from "@/content/focus";
+import { getPageSections, getSiteSettings } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
@@ -13,33 +13,15 @@ export const metadata: Metadata = {
   description: SUPPORT.text,
 };
 
-/** How support is used: only uses already stated on the site. FutureARCH is not a registered charity. */
-const USES = [
-  {
-    title: "Research and advice",
-    text: "We research how homes can withstand floods, heat and drought, and publish what we learn. We do not build homes or provide loans.",
-    img: "/images/donate/flood-rescue.webp",
-  },
-  {
-    title: "Global dialogue and events",
-    text: "Convening policymakers, academics and professionals to examine affordable housing and climate resilience.",
-    img: "/images/gallery/wuf13-partners.webp",
-  },
-  {
-    title: "Education and training",
-    text: "Developing the proposed 2027 international summer school and specialist training for professionals.",
-    img: "/images/gallery/working-session.webp",
-  },
-];
-
+/** Support Our Mission: enquiries only. Every text and photo is edited under WordPress → Page sections → Support Our Mission. */
 export default async function DonatePage() {
-  const settings = await getSiteSettings();
+  const [settings, { hero, ways, uses, enquiry, theme }] = await Promise.all([getSiteSettings(), getPageSections("donate")]);
   return (
     <>
       <SiteHeader current="/donate" />
       <main id="main">
         <section className="work-hero has-photo on-dark">
-          <img className="hero-bg" src="/images/donate/morpeth-flood.webp" alt="" decoding="async" />
+          {hero.photo && <img className="hero-bg" src={hero.photo} alt="" decoding="async" />}
           <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
@@ -48,54 +30,28 @@ export default async function DonatePage() {
               tone="dark"
               title={
                 <>
-                  {"Support Our "}
-                  <span className="accent">Mission</span>
+                  {`${hero.title} `}
+                  <span className="accent">{hero.accent}</span>
                 </>
               }
-              description={SUPPORT.text}
+              description={hero.lead}
             />
           </div>
         </section>
 
-        <Section
-          id="ways"
-          eyebrow="Ways to support"
-          title="Funding, sponsorship and collaboration"
-          photo={{ src: "/images/site/plot-3-house-for-sale.webp", alt: "A newly built brick family home" }}
-        >
-          <Cards
-            items={[
-              {
-                title: "Funding",
-                text: "Support research towards affordable housing, environmental protection and resilient communities.",
-                href: "/contact?topic=support",
-                cta: "Discuss funding",
-              },
-              {
-                title: "Sponsorship",
-                text: "Sponsor a global dialogue, an event or the proposed 2027 summer school.",
-                href: "/contact?topic=support",
-                cta: "Discuss sponsorship",
-              },
-              {
-                title: "Institutional collaboration",
-                text: "Work with us on a specific research or policy question, with shared objectives.",
-                href: "/work-with-us",
-                cta: "Work with us",
-              },
-            ]}
-          />
-          <Actions items={[{ label: "Support Our Initiatives", href: "/contact?topic=support" }]} />
+        <Section id="ways" eyebrow={ways.eyebrow} title={ways.title} photo={ways.photo.src ? ways.photo : undefined}>
+          <Cards items={ways.cards} />
+          <Actions items={[ways.button]} />
         </Section>
 
         <section className="dn" id="give">
           <div className="container">
-            <h2 className="heading-section dn-title reveal">How support is used</h2>
+            <h2 className="heading-section dn-title reveal">{titleCase(uses.title)}</h2>
             <div className="dn-grid has-uses">
               <div className="dn-uses">
-                {USES.map((u, i) => (
-                  <article key={u.title} className={`dn-use reveal d${i + 1}`}>
-                    <img src={u.img} alt="" loading="lazy" decoding="async" />
+                {uses.items.map((u, i) => (
+                  <article key={u.title + i} className={`dn-use reveal d${(i % 3) + 1}`}>
+                    {u.image && <img src={u.image} alt="" loading="lazy" decoding="async" />}
                     <div className="dn-use-text">
                       <h3 className="heading-card">{titleCase(u.title)}</h3>
                       <p>{u.text}</p>
@@ -106,26 +62,18 @@ export default async function DonatePage() {
               {/* enquiries only: no amounts, recurring giving or payment details until the client's banking and
                   fundraising arrangements are in place (Revision Brief, 29 Dec 2026) */}
               <div className="dn-card reveal d2">
-                <h3 className="heading-card">{titleCase("Make a Support Enquiry")}</h3>
-                <p className="dn-lead">
-                  Funding, sponsorship and institutional collaboration are arranged by enquiry. Tell us how you would
-                  like to support our work and we will be in touch to discuss it.
-                </p>
-                <Actions
-                  items={[
-                    { label: "Enquire About Funding or Sponsorship", href: "/contact?topic=support" },
-                    { label: "Discuss Institutional Collaboration", href: "/contact?topic=working-together", variant: "outline" },
-                  ]}
-                />
+                <h3 className="heading-card">{titleCase(enquiry.title)}</h3>
+                <p className="dn-lead">{enquiry.text}</p>
+                <Actions items={enquiry.actions.map((a, i) => (i === 0 ? a : { ...a, variant: "outline" as const }))} />
               </div>
             </div>
             <p className="dn-legal reveal">
-              {"Questions? "}
+              {`${enquiry.questions} `}
               <a href={`mailto:${settings.contact.email}`}>{settings.contact.email}</a>
             </p>
           </div>
         </section>
-        <ThemeLine>{THEME_LINE}</ThemeLine>
+        <ThemeLine label={theme.label}>{theme.line}</ThemeLine>
       </main>
       <SiteFooter settings={settings} />
       <RevealOnScroll />

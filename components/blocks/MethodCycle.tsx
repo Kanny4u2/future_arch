@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { cx } from "@/lib/classnames";
-import { METHOD_STAGES } from "@/content/focus";
+import type { PageSections } from "@/content/page-sections";
 import { titleCase } from "@/lib/title-case";
 
 /**
@@ -10,20 +10,24 @@ import { titleCase } from "@/lib/title-case";
  * Each card shows its stage and expected output; choosing a card opens what the stage involves,
  * in a panel under the cycle on wide screens and inside the card on phones.
  */
-export function MethodCycle() {
+type CycleContent = PageSections["our-approach"]["cycle"];
+
+export function MethodCycle({ content }: { content: CycleContent }) {
+  const stages = content.stages;
   const [open, setOpen] = useState(0);
-  const current = METHOD_STAGES[open];
+  const current = stages[Math.min(open, stages.length - 1)];
+  if (!current) return null;
   return (
     <figure className="mc">
       <div className="mc-ring">
         <div className="mc-core" aria-hidden="true">
-          <strong>FutureARCH</strong>
-          <span>Research</span>
-          <span>Policy</span>
-          <span>Implementation</span>
+          <strong>{content.centreTitle}</strong>
+          {content.centreLines.map((l, i) => (
+            <span key={l.text + i}>{l.text}</span>
+          ))}
         </div>
         <ol aria-label="Research-to-delivery cycle, six stages">
-          {METHOD_STAGES.map((s, i) => {
+          {stages.slice(0, 6).map((s, i) => {
             const n = String(i + 1).padStart(2, "0");
             const selected = i === open;
             return (
@@ -54,11 +58,11 @@ export function MethodCycle() {
           <p className="mc-panel-title">{titleCase(current.title)}</p>
           <p className="mc-panel-text">{current.detail}</p>
           <p className="mc-panel-output">
-            <span>Expected output</span> {current.output}
+            <span>{content.outputLabel}</span> {current.output}
           </p>
         </div>
       </div>
-      <figcaption>Continuous learning informs the next cycle.</figcaption>
+      {content.caption && <figcaption>{content.caption}</figcaption>}
     </figure>
   );
 }

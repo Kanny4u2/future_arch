@@ -10,7 +10,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { CATEGORY_ICONS } from "@/components/icons/services";
 import { cx, reveal } from "@/lib/classnames";
-import { getHomeSections, getSiteSettings, getThemes } from "@/lib/wp";
+import { getHomeSections, getPageSections, getSiteSettings, getThemes } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const [themes, home, settings] = await Promise.all([getThemes(), getHomeSections(), getSiteSettings()]);
+  const [themes, home, settings, { hero }] = await Promise.all([getThemes(), getHomeSections(), getSiteSettings(), getPageSections("work")]);
   return (
     <>
       <SiteHeader current="/work" />
       <main id="main">
         <section className="work-hero has-photo on-dark">
-          <img className="hero-bg" src="/images/gallery/working-session.webp" alt="" decoding="async" />
+          {hero.photo && <img className="hero-bg" src={hero.photo} alt="" decoding="async" />}
           <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
@@ -34,11 +34,11 @@ export default async function WorkPage() {
               tone="dark"
               title={
                 <>
-                  {"Our "}
-                  <span className="accent">work</span>
+                  {`${hero.title} `}
+                  <span className="accent">{hero.accent}</span>
                 </>
               }
-              description="Five areas where research and policy advice help make homes and communities safer, more affordable and more resilient. We do not build homes."
+              description={hero.lead}
             />
           </div>
         </section>

@@ -29,6 +29,7 @@ Once connected:
 | Events page, and the engagements on the About page     | **Events**                                                                                    |
 | Our Work cards, and the themes on the homepage         | **Our Work themes**. The featured image is the photo; Page Attributes → Order sets the order. |
 | Every homepage section: text, links, lists and photos  | **FutureARCH → Homepage sections** (one tab per section; add, remove and reorder rows; image picker) |
+| Inner pages: text, links, lists and photos             | **FutureARCH → Page sections** (choose the page, then a tab per section): Our Approach, Our Focus, the seven pillar pages, Research, Knowledge Hub, SDGs, Academy, Work With Us, the visits gallery, Global Engagement, Global Dialogue, Support Our Mission, the Events, Our Work and Contact banners, Leadership |
 | Older homepage fields ("Who we are", closing band)     | **FutureARCH → Homepage** (still read; Homepage sections wins where both are filled)          |
 | About page: intro, portrait, vision, mission, founder  | **FutureARCH → About page**                                                                   |
 | Email, phone, address, social media links, footer text | **FutureARCH → Site settings**                                                                |
@@ -38,7 +39,7 @@ A saved change shows on the website on its next page load.
 
 On **Homepage sections**, a field left empty shows the website's own text (shown in grey), so the page is never blank; "Reset this section" drops the edits for one section, and **Replace with the website's current content** on the FutureARCH screen drops them all. The design (layout, colours, fonts) is not editable, so the site cannot be broken from WordPress.
 
-Still written in code (`content/`): the inner pages beyond those listed above (Our Approach, Our Focus and the pillar pages, Research, Work With Us, Support, SDGs, Academy), the globe's countries, and the visits gallery. These are the next round.
+Still written in code (`content/`): the SDG goal lists and icons (official UN artwork rules), the globe's countries, and the design. In lists, an edited list replaces the website's list, so after adding, removing or moving rows each row is saved in full.
 
 ## Local development
 

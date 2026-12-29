@@ -4,7 +4,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import ContactForm from "@/components/sections/ContactForm";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { telHref } from "@/lib/maps";
-import { getSiteSettings } from "@/lib/wp";
+import { getPageSections, getSiteSettings } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "Contact | FutureARCH",
@@ -12,23 +12,20 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const settings = await getSiteSettings();
+  const [settings, { panel }] = await Promise.all([getSiteSettings(), getPageSections("contact")]);
   const CONTACT = settings.contact;
   return (
     <>
       <SiteHeader current="/contact" />
       <main id="main">
         <section className="contact has-photo" id="get-involved">
-          <img className="contact-bg" src="/images/site/brick-semis-scaffolding-sunny.webp" alt="" decoding="async" />
+          {panel.photo && <img className="contact-bg" src={panel.photo} alt="" decoding="async" />}
           <div className="contact-shade" aria-hidden="true" />
           <div className="container">
             <div className="contact-panel reveal">
               <aside className="contact-info">
-                <h1>Start a Conversation</h1>
-                <p>
-                  We welcome governments, universities, development institutions, researchers and professionals to
-                  collaborate on practical solutions for people, places and the planet. We’ll reply as soon as we can.
-                </p>
+                <h1>{panel.title}</h1>
+                <p>{panel.text}</p>
                 <dl>
                   <div>
                     <dt>Email</dt>

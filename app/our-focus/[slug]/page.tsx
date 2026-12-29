@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import PageShell from "@/components/blocks/PageShell";
 import { Actions, Cards, Flow, PageHero, RelatedGoals, Section } from "@/components/blocks/blocks";
 import { PILLARS, pillarHref } from "@/content/focus";
+import type { PillarPage } from "@/content/page-sections";
+import { getPageSections } from "@/lib/wp";
 
 /** One template for all seven pillar pages (blueprint pages 05–11). */
 export function generateStaticParams() {
@@ -31,52 +33,58 @@ async function PillarContent({ params }: Pick<PageProps<"/our-focus/[slug]">, "p
   const pillar = find((await params).slug);
   if (!pillar) notFound();
   const i = PILLARS.indexOf(pillar);
-  const next = PILLARS[(i + 1) % PILLARS.length];
+  const nextPillar = PILLARS[(i + 1) % PILLARS.length];
+  // text and photos edited in WordPress → FutureARCH → Page sections → Pillar pages (one tab per pillar)
+  const all = await getPageSections("pillar");
+  const labels = all.labels;
+  const p = all[pillar.slug] as PillarPage;
+  const next = all[nextPillar.slug] as PillarPage;
+  const hasChain = p.connects.length > 0;
 
   return (
     <>
       <PageHero
-        eyebrow={pillar.name}
-        title={pillar.title}
-        lead={pillar.lead}
-        photo={pillar.photo ? { src: pillar.photo.src, credit: pillar.photo.credit } : undefined}
+        eyebrow={p.name}
+        title={p.title}
+        lead={p.lead}
+        photo={p.photo.src ? { src: p.photo.src, credit: p.photo.credit } : undefined}
       />
 
-      {pillar.connects && (
-        <Section eyebrow="How the challenge connects" title="From Pressure to Response">
-          <Flow steps={pillar.connects} label={`How the challenge connects: ${pillar.name}`} />
+      {hasChain && (
+        <Section eyebrow={labels.connectsEyebrow} title={labels.connectsTitle}>
+          <Flow steps={p.connects} label={`${labels.connectsEyebrow}: ${p.name}`} />
         </Section>
       )}
 
       <Section
-        tone={pillar.connects ? "tint" : "white"}
-        eyebrow={pillar.name}
-        title="Research Priorities"
-        photo={pillar.side}
+        tone={hasChain ? "tint" : "white"}
+        eyebrow={p.name}
+        title={labels.prioritiesTitle}
+        photo={p.side.src ? p.side : undefined}
         photoSide="left"
       >
-        <Cards items={pillar.priorities} />
+        <Cards items={p.priorities} />
       </Section>
 
-      <Section tone={pillar.connects ? "white" : "tint"}>
+      <Section tone={hasChain ? "white" : "tint"}>
         <RelatedGoals
           goals={pillar.sdgs}
           actions={[
-            { label: "Explore Related Research", href: "/research" },
+            { label: labels.exploreLabel, href: labels.exploreHref },
             {
-              label: "Become a Research Collaborator",
-              href: `/contact?topic=research&about=${encodeURIComponent(pillar.name)}`,
+              label: labels.collaborateLabel,
+              href: `/contact?topic=research&about=${encodeURIComponent(p.name)}`,
             },
           ]}
         />
       </Section>
 
-      <Section tone="navy" title={`Next: ${next.name}`} lead={next.title}>
+      <Section tone="navy" title={`${labels.nextPrefix} ${next.name}`} lead={next.title}>
         <Actions
           dark
           items={[
-            { label: "Next Pillar", href: pillarHref(next) },
-            { label: "All Seven Pillars", href: "/our-focus" },
+            { label: labels.nextLabel, href: pillarHref(nextPillar) },
+            { label: labels.allLabel, href: "/our-focus" },
           ]}
         />
       </Section>

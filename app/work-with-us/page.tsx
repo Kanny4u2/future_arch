@@ -3,6 +3,7 @@ import PageShell from "@/components/blocks/PageShell";
 import { Actions, Cards, Flow, PageHero, Section, SupportBand } from "@/components/blocks/blocks";
 import { Programmes } from "@/components/blocks/diagrams";
 import EngagementGallery from "@/components/sections/EngagementGallery";
+import { getPageSections } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "Work With Us | FutureARCH",
@@ -11,66 +12,39 @@ export const metadata: Metadata = {
 };
 
 /** Blueprint page 18. No promises of consulting capacity, grant funding or partner commitments. */
-export default function WorkWithUsPage() {
+/** Blueprint page 18. No promises of consulting capacity, grant funding or partner commitments. Edited under Page sections → Work With Us. */
+export default async function WorkWithUsPage() {
+  const [{ hero, collaboration, partners, start, support }, { gallery }] = await Promise.all([
+    getPageSections("work-with-us"),
+    getPageSections("visits"),
+  ]);
   return (
     <PageShell current="/work-with-us">
-      <PageHero
-        eyebrow="Work with us"
-        title="Let’s Work on a Real Challenge"
-        lead="We welcome research and policy cooperation grounded in a specific question, shared objectives and clear responsibilities."
-        actions={[{ label: "Start a Conversation", href: "/contact" }]}
-      />
+      <PageHero eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} actions={[hero.button]} />
 
-      <Section
-        id="collaboration"
-        eyebrow="Programmes"
-        title="Collaborate. Learn. Make a Difference."
-        lead="Connecting institutions, researchers and emerging professionals to address global development challenges."
-        align="center"
-      >
-        <Programmes />
+      <Section id="collaboration" eyebrow={collaboration.eyebrow} title={collaboration.title} lead={collaboration.lead} align="center">
+        <Programmes items={collaboration.items} />
       </Section>
 
-      <EngagementGallery />
+      <EngagementGallery content={gallery} />
 
       <Section
         id="who"
         tone="tint"
-        eyebrow="Who we work with"
-        title="Four kinds of partner"
-        photo={{
-          src: "/images/site/man-hivis-completed-housing-street.webp",
-          alt: "A site manager in hi-vis on a street of newly built homes",
-        }}
+        eyebrow={partners.eyebrow}
+        title={partners.title}
+        photo={partners.photo.src ? partners.photo : undefined}
         photoSide="left"
       >
-        <Cards
-          cols={4}
-          items={[
-            {
-              title: "Government & development institutions",
-              text: "Evidence, policy questions and pilot feasibility",
-            },
-            { title: "Universities & researchers", text: "Comparative research and academic exchange" },
-            { title: "Industry & professionals", text: "Practical innovation, construction and evaluation" },
-            { title: "Civil society & communities", text: "Local priorities, knowledge and meaningful participation" },
-          ]}
-        />
+        <Cards cols={4} items={partners.cards} />
       </Section>
 
-      <Section id="start" eyebrow="How to start" title="Three steps to begin">
-        <Flow
-          label="How to start"
-          steps={[
-            { title: "Share the challenge", text: "Tell us the problem and context" },
-            { title: "Explore together", text: "Agree scope and potential contribution" },
-            { title: "Plan next steps", text: "Define resources, roles and outcomes" },
-          ]}
-        />
-        <Actions items={[{ label: "Start a Conversation", href: "/contact" }]} />
+      <Section id="start" eyebrow={start.eyebrow} title={start.title}>
+        <Flow label={start.eyebrow} steps={start.steps} />
+        <Actions items={[start.button]} />
       </Section>
 
-      <SupportBand />
+      <SupportBand content={support} />
     </PageShell>
   );
 }

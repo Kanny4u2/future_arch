@@ -7,7 +7,7 @@ import EngagementGallery from "@/components/sections/EngagementGallery";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { cx, reveal } from "@/lib/classnames";
-import { getEvents, getHomeSections, getSiteSettings } from "@/lib/wp";
+import { getEvents, getHomeSections, getPageSections, getSiteSettings } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
@@ -20,13 +20,19 @@ const EVENT_PHOTOS = ["/images/gallery/working-session.webp", "/images/gallery/w
 const TODAY = new Date().toISOString().slice(0, 10);
 
 export default async function EventsPage() {
-  const [EVENTS, home, settings] = await Promise.all([getEvents(), getHomeSections(), getSiteSettings()]);
+  const [EVENTS, home, settings, { hero }, { gallery }] = await Promise.all([
+    getEvents(),
+    getHomeSections(),
+    getSiteSettings(),
+    getPageSections("events"),
+    getPageSections("visits"),
+  ]);
   return (
     <>
       <SiteHeader current="/events" />
       <main id="main">
         <section className="work-hero has-photo on-dark">
-          <img className="hero-bg hero-bg-faces" src="/images/gallery/wuf13-delegation.webp" alt="" decoding="async" />
+          {hero.photo && <img className="hero-bg hero-bg-faces" src={hero.photo} alt="" decoding="async" />}
           <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
@@ -35,11 +41,11 @@ export default async function EventsPage() {
               tone="dark"
               title={
                 <>
-                  {"Our "}
-                  <span className="accent">events</span>
+                  {`${hero.title} `}
+                  <span className="accent">{hero.accent}</span>
                 </>
               }
-              description="Connecting international expertise, research and policy dialogue to address shared development challenges."
+              description={hero.lead}
             />
           </div>
         </section>
@@ -73,7 +79,7 @@ export default async function EventsPage() {
             </ol>
           </div>
         </section>
-        <EngagementGallery />
+        <EngagementGallery content={gallery} />
         <Aiser />
         <Closing section={home.closing} />
       </main>

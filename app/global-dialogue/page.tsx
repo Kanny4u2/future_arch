@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/blocks/PageShell";
 import { Actions, Cards, Flow, PageHero, Section } from "@/components/blocks/blocks";
+import { getPageSections } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "Global Dialogue | FutureARCH",
@@ -9,65 +10,33 @@ export const metadata: Metadata = {
 };
 
 /** Blueprint page 14. The 2027 summit stays "proposed" until dates, venue and participation are confirmed. */
-export default function GlobalDialoguePage() {
+export default async function GlobalDialoguePage() {
+  const { hero, events, structure } = await getPageSections("global-dialogue");
   return (
     <PageShell current="/global-engagement">
-      <PageHero
-        eyebrow="Global dialogue"
-        title="Conversations that lead somewhere"
-        lead="FutureARCH brings policy, research and professional perspectives together to examine practical development challenges."
-      />
+      <PageHero eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} />
 
-      <Section id="events" eyebrow="Featured events" title="Dialogues and forums">
+      <Section id="events" eyebrow={events.eyebrow} title={events.title}>
         <Cards
-          items={[
-            {
-              title: "Global Dialogue — Housing Affordability & Climate Resilience",
-              text: "Bringing together policymakers, academics and professionals to examine sustainable housing, climate resilience and financial accessibility",
-              tag: "August 2026, online",
-              img: { src: "/images/gallery/global-dialogue-poster.webp", alt: "Global Dialogue event poster" },
-            },
-            {
-              title: "World Cities Day",
-              text: "AI and urban resilience",
-              tag: "2026",
-              img: { src: "/images/gallery/world-cities-day-poster.webp", alt: "World Cities Day talk poster" },
-            },
-            {
-              title: "International summit",
-              text: "Proposed climate-resilient housing and sustainable cities forum",
-              tag: "Proposed, 2027",
-              img: { src: "/images/theme/cop31-venue-hall.webp", alt: "An international conference hall" },
-            },
-          ]}
+          items={events.cards.map((c) => ({
+            title: c.title,
+            text: c.text,
+            tag: c.tag || undefined,
+            img: c.image ? { src: c.image, alt: c.alt } : undefined,
+          }))}
         />
       </Section>
 
       <Section
         id="structure"
         tone="tint"
-        eyebrow="How each event works"
-        title="Before, During and After"
-        photo={{
-          src: "/images/theme/cop31-sign-antalya.webp",
-          alt: "The COP31 sign at the climate conference in Antalya",
-        }}
+        eyebrow={structure.eyebrow}
+        title={structure.title}
+        photo={structure.photo.src ? structure.photo : undefined}
         photoSide="left"
       >
-        <Flow
-          label="What each event page shows"
-          steps={[
-            { title: "Before", text: "Topic, programme, confirmed speakers" },
-            { title: "During", text: "Materials and consented photographs" },
-            { title: "After", text: "Summary, conclusions and next steps" },
-          ]}
-        />
-        <Actions
-          items={[
-            { label: "See All Events", href: "/events" },
-            { label: "Register Your Interest", href: "/contact?topic=events" },
-          ]}
-        />
+        <Flow label={structure.eyebrow} steps={structure.steps} />
+        <Actions items={structure.actions} />
       </Section>
     </PageShell>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageShell from "@/components/blocks/PageShell";
 import { Note, PageHero, Section, SupportBand, ThemeLine } from "@/components/blocks/blocks";
 import { PillarCards, PillarHub } from "@/components/blocks/diagrams";
-import { THEME_LINE } from "@/content/focus";
+import { getPageSections } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "Our Focus | FutureARCH",
@@ -10,23 +10,21 @@ export const metadata: Metadata = {
     "Seven pillars. One shared future. Our interconnected research pillars bring together people, places and the planet, translating knowledge into policy and practical solutions.",
 };
 
-export default function OurFocusPage() {
+/** Text, pillar rows and the support band are edited in WordPress → FutureARCH → Page sections → Our Focus. */
+export default async function OurFocusPage() {
+  const { hero, pillars, theme, support } = await getPageSections("our-focus");
   return (
     <PageShell current="/our-focus">
-      <PageHero
-        eyebrow="Our focus"
-        title="Seven Pillars. One Shared Future."
-        lead="Our seven interconnected research pillars bring together people, places and the planet, translating knowledge into policy and practical solutions for sustainable development."
-      />
+      <PageHero eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} />
 
-      <Section id="pillars" align="center" eyebrow="Research areas" title="Explore All Seven Pillars">
-        <PillarHub />
-        <PillarCards />
-        <Note>The pillars show how the themes connect, not how much weight each one carries.</Note>
+      <Section id="pillars" align="center" eyebrow={pillars.eyebrow} title={pillars.title}>
+        <PillarHub title={pillars.hubTitle} text={pillars.hubText} />
+        <PillarCards items={pillars.items} />
+        {pillars.note && <Note>{pillars.note}</Note>}
       </Section>
 
-      <ThemeLine>{THEME_LINE}</ThemeLine>
-      <SupportBand />
+      <ThemeLine label={theme.label}>{theme.line}</ThemeLine>
+      <SupportBand content={support} />
     </PageShell>
   );
 }

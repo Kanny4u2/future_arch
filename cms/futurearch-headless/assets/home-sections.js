@@ -26,14 +26,45 @@
     support: "Support Our Mission",
     goals: "Global Goals",
     closing: "Closing band",
+    cycle: "Six-stage cycle",
+    labels: "Shared labels",
+    evidence: "Featured evidence",
+    types: "Resource types",
+    data: "Visual data",
+    perspectives: "Perspectives",
+    core: "Core goals",
+    complementary: "Complementary goals",
+    guidelines: "How we use the goals",
+    learning: "Ways to learn",
+    summer: "Summer school",
+    how: "How learning works",
+    collaboration: "Programmes",
+    partners: "Who we work with",
+    start: "How to start",
+    gallery: "Gallery",
+    regions: "Regions",
+    documented: "Documented engagement",
+    events: "Featured events",
+    structure: "How each event works",
+    ways: "Ways to support",
+    uses: "How support is used",
+    enquiry: "Enquiry card",
+    panel: "Contact panel",
+    person: "Founder",
+    principles: "Principles",
   };
   const SECTION_HELP = {
     services: "The five cards themselves are edited under Our Work themes.",
     engagement: "The globe's countries are fixed in the website's design.",
     goals: "Each goal shows the official UN icon for its number (1–17), with your line beside it.",
     research: "Chart values are percentages from 0 to 100.",
-    hero: "The four theme labels keep their icons, in this order: homes, floods and heat, greener towns, water.",
+    hero: "The top of the page.",
+    cycle: "The ring holds six stages: keep it at six.",
+    labels: "Words used on all seven pillar pages.",
+    gallery: "Shown on the Events and Work With Us pages.",
   };
+  // the homepage hero has the four theme labels; inner-page heroes do not
+  if (DEFAULTS.hero && DEFAULTS.hero.focus) SECTION_HELP.hero = "The four theme labels keep their icons, in this order: homes, floods and heat, greener towns, water.";
   const FIELD_NAMES = {
     src: "Image",
     image: "Image",
@@ -78,6 +109,37 @@
     date: "Date",
     place: "Place",
     name: "Name",
+    centreTitle: "Centre heading",
+    centreLines: "Centre lines",
+    stages: "Stages",
+    output: "Expected output",
+    detail: "What the stage involves",
+    outputLabel: "Label before the output",
+    note: "Note",
+    hubTitle: "Centre heading",
+    hubText: "Centre text",
+    status: "Status label",
+    topicsTitle: "Topics heading",
+    topics: "Topics",
+    pendingPlace: "Reserved space: place",
+    pendingText: "Reserved space: text",
+    referencesLabel: "References label",
+    references: "References",
+    connects: "From pressure to response (three steps)",
+    priorities: "Research priorities",
+    side: "Side photo",
+    credit: "Credit",
+    questions: "Questions line",
+    tag: "Tag",
+    connectsEyebrow: "Chain label",
+    connectsTitle: "Chain heading",
+    prioritiesTitle: "Priorities heading",
+    exploreLabel: "Research button text",
+    exploreHref: "Research button link",
+    collaborateLabel: "Collaborate button text",
+    nextPrefix: "Before the next pillar's name",
+    nextLabel: "Next pillar button",
+    allLabel: "All pillars button",
   };
   const IMAGE_KEYS = ["src", "image", "photo"];
   const LONG_KEYS = ["text", "body", "lead", "description", "caption", "role", "source", "closing", "contribution", "line"];
@@ -100,7 +162,11 @@
 
   /* ---------------------------------------------------------------- fields */
 
+  const put = (parent, node) => node && parent.append(node);
+
   function field(key, def, val) {
+    // an empty list has no shape to follow (e.g. a pillar shown with a photo instead of a chain): nothing to edit
+    if (Array.isArray(def) && def.length === 0) return null;
     if (Array.isArray(def)) return listField(key, def, Array.isArray(val) ? val : null);
     if (isObj(def)) return groupField(key, def, isObj(val) ? val : {});
     if (IMAGE_KEYS.includes(key)) return imageField(key, def, val);
@@ -161,7 +227,7 @@
     box.dataset.key = key;
     box.dataset.kind = "object";
     if (key) box.append(el("legend", { text: words(key) }));
-    for (const [k, d] of Object.entries(def)) box.append(field(k, d, val[k]));
+    for (const [k, d] of Object.entries(def)) put(box, field(k, d, val[k]));
     return box;
   }
 
@@ -191,8 +257,10 @@
     const btn = (text, title, fn) => {
       const b = el("button", { type: "button", class: "button button-small", text, title, "aria-label": title });
       b.addEventListener("click", () => {
+        // mark the list first: after "Remove" the row is no longer on the page
+        const list = r.closest(".fah-h-list");
+        if (list) list.dataset.touched = "1";
         fn();
-        r.closest(".fah-h-list").dataset.touched = "1";
       });
       return b;
     };
@@ -203,8 +271,8 @@
     );
     r.append(tools);
     const d = def === undefined ? blank(template) : def;
-    if (isObj(template)) for (const [k, t] of Object.entries(template)) r.append(field(k, d[k] ?? blank(t), val ? val[k] : undefined));
-    else r.append(field("text", d, val));
+    if (isObj(template)) for (const [k, t] of Object.entries(template)) put(r, field(k, d[k] ?? blank(t), val ? val[k] : undefined));
+    else put(r, field("text", d, val));
     return r;
   }
 
@@ -220,9 +288,12 @@
   function read(node) {
     const kind = node.dataset.kind;
     if (kind === "list") {
-      const items = [...node.querySelector(".fah-h-rows").children].map(readRow);
+      const touched = node.dataset.touched === "1";
+      // once rows are added, removed or moved, positions no longer line up with the website's rows,
+      // so every row is saved with its own full content (an empty field takes the text it was showing)
+      const items = [...node.querySelector(".fah-h-rows").children].map((r) => readRow(r, touched));
       // an untouched list with only empty fields is not an edit: the website keeps its own list
-      const untouched = node.dataset.touched !== "1" && items.length === Number(node.dataset.defaultCount) && items.every(isEmpty);
+      const untouched = !touched && items.length === Number(node.dataset.defaultCount) && items.every(isEmpty);
       return untouched ? undefined : items;
     }
     if (kind === "object") {
@@ -238,13 +309,27 @@
     return kind === "number" ? Number(raw) : raw;
   }
 
+  /** A field's value, or (when asked) the website text it shows as placeholder. */
+  function readFull(node) {
+    const kind = node.dataset.kind;
+    if (kind === "list" || kind === "object") {
+      if (kind === "list") return [...node.querySelector(".fah-h-rows").children].map((r) => readRow(r, true));
+      const out = {};
+      for (const n of own(node)) out[n.dataset.key] = readFull(n);
+      return out;
+    }
+    const raw = node.value.trim() || (node.placeholder || "").trim();
+    return kind === "number" ? (raw === "" ? "" : Number(raw)) : raw;
+  }
+
   /** A row keeps every field, empty or not, so it keeps its place; empty fields fall back on the site. */
-  function readRow(r) {
+  function readRow(r, full = false) {
     const fields = own(r);
-    if (fields.length === 1 && fields[0].dataset.key === "text" && fields[0].dataset.kind !== "object") return read(fields[0]) ?? "";
+    const get = (n) => (full ? readFull(n) : read(n));
+    if (fields.length === 1 && fields[0].dataset.key === "text" && fields[0].dataset.kind !== "object") return get(fields[0]) ?? "";
     const out = {};
     for (const n of fields) {
-      const v = read(n);
+      const v = get(n);
       out[n.dataset.key] = v === undefined ? "" : v;
     }
     return out;
@@ -258,18 +343,19 @@
   const want = root.dataset.tab && keys.includes(root.dataset.tab) ? root.dataset.tab : keys[0];
 
   keys.forEach((k) => {
-    const tab = el("a", { href: "#" + k, class: "nav-tab" + (k === want ? " nav-tab-active" : ""), text: SECTION_NAMES[k] || words(k) });
+    const name = SECTION_NAMES[k] || (isObj(DEFAULTS[k]) && typeof DEFAULTS[k].name === "string" ? DEFAULTS[k].name : words(k));
+    const tab = el("a", { href: "#" + k, class: "nav-tab" + (k === want ? " nav-tab-active" : ""), text: name });
     const panel = el("div", { class: "fah-h-section", id: "fah-h-" + k });
     panel.dataset.key = k;
     panel.dataset.kind = "object";
     panel.hidden = k !== want;
     if (SECTION_HELP[k]) panel.append(el("p", { class: "description", text: SECTION_HELP[k] }));
-    for (const [fk, d] of Object.entries(DEFAULTS[k])) panel.append(field(fk, d, (VALUES[k] || {})[fk]));
+    for (const [fk, d] of Object.entries(DEFAULTS[k])) put(panel, field(fk, d, (VALUES[k] || {})[fk]));
     const reset = el("button", { type: "button", class: "button-link fah-h-reset", text: "Reset this section to the website's text" });
     reset.addEventListener("click", () => {
       // drop every edit in this section: fields empty, lists back to the website's rows
       for (const n of own(panel)) n.closest(".fah-h-field, .fah-h-group, .fah-h-list, .fah-h-image")?.remove();
-      for (const [fk, d] of Object.entries(DEFAULTS[k])) panel.insertBefore(field(fk, d, undefined), reset);
+      for (const [fk, d] of Object.entries(DEFAULTS[k])) { const f = field(fk, d, undefined); if (f) panel.insertBefore(f, reset); }
     });
     panel.append(reset);
     tab.addEventListener("click", (e) => {

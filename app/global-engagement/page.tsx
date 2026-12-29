@@ -1,76 +1,42 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/blocks/PageShell";
 import { Actions, Cards, PageHero, Section } from "@/components/blocks/blocks";
+import { getPageSections } from "@/lib/wp";
 
 export const metadata: Metadata = {
   title: "Global Engagement | FutureARCH",
   description: "Connecting international expertise, research and policy dialogue to address shared development challenges.",
 };
 
+type DocCard = { title: string; text: string; tag: string; image: string; alt: string; href: string; cta: string };
+const docCard = (c: DocCard) => ({
+  title: c.title,
+  text: c.text,
+  tag: c.tag || undefined,
+  img: c.image ? { src: c.image, alt: c.alt } : undefined,
+  href: c.href || undefined,
+  cta: c.cta || undefined,
+});
+
 /** Blueprint page 13. Distinguish individual participation, FutureARCH-organised events and formal partnerships. */
-export default function GlobalEngagementPage() {
+export default async function GlobalEngagementPage() {
+  const { hero, regions, documented } = await getPageSections("global-engagement");
   return (
     <PageShell current="/global-engagement">
       <PageHero
-        eyebrow="Global engagement"
-        title="Local challenges. Shared learning."
-        lead="Connecting international expertise, research and policy dialogue to address shared development challenges, informed by the places and communities they serve."
-        photo={{ src: "/images/gallery/wuf13-partners.webp", position: "50% 30%" }}
+        eyebrow={hero.eyebrow}
+        title={hero.title}
+        lead={hero.lead}
+        photo={hero.photo ? { src: hero.photo, position: "50% 30%" } : undefined}
       />
 
-      <Section
-        id="regions"
-        eyebrow="Where we work"
-        title="Four regions, one conversation"
-        photo={{ src: "/images/theme/cop31-expo-tower.webp", alt: "The Expo tower at the COP31 venue in Antalya" }}
-      >
-        <Cards
-          cols={4}
-          items={[
-            { title: "United Kingdom", text: "Housing, built environment and local-government experience" },
-            { title: "Middle East", text: "Exploratory research on arid-region resilience and sustainable housing" },
-            { title: "South Asia", text: "Founder contributions to housing policy and comparative urban research" },
-            { title: "Latin America", text: "Developing enquiry into semi-arid development and water resilience" },
-          ]}
-        />
+      <Section id="regions" eyebrow={regions.eyebrow} title={regions.title} photo={regions.photo.src ? regions.photo : undefined}>
+        <Cards cols={4} items={regions.cards} />
       </Section>
 
-      <Section id="documented" tone="tint" eyebrow="Documented engagement" title="Where we have taken part">
-        <Cards
-          items={[
-            {
-              title: "World Urban Forum — WUF13",
-              text: "Contributing to international discussions on affordable housing, sustainable urban development and resilient human settlements",
-              tag: "Individual participation",
-              img: { src: "/images/gallery/wuf13-delegation.webp", alt: "Delegates at the World Urban Forum in Baku" },
-            },
-            {
-              title: "Global Dialogue — Housing Affordability & Climate Resilience",
-              text: "Bringing together policymakers, academics and professionals to examine sustainable housing, climate resilience and financial accessibility",
-              tag: "FutureARCH-organised",
-              img: {
-                src: "/images/gallery/global-dialogue-poster.webp",
-                alt: "Poster for the FutureARCH global dialogue",
-              },
-              href: "/global-dialogue",
-              cta: "Explore the Global Dialogue",
-            },
-            {
-              title: "Academic collaboration",
-              text: "Research enquiries and developing proposals",
-              tag: "Developing",
-              img: { src: "/images/gallery/working-session.webp", alt: "Researchers in a working session" },
-              href: "/work-with-us#collaboration",
-              cta: "Become a Research Collaborator",
-            },
-          ]}
-        />
-        <Actions
-          items={[
-            { label: "Explore Opportunities", href: "/work-with-us" },
-            { label: "Start a Conversation", href: "/contact" },
-          ]}
-        />
+      <Section id="documented" tone="tint" eyebrow={documented.eyebrow} title={documented.title}>
+        <Cards items={documented.cards.map(docCard)} />
+        <Actions items={documented.actions} />
       </Section>
     </PageShell>
   );
