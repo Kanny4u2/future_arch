@@ -501,3 +501,33 @@
     aspect-ratio: 16 / 9;
   }
 }
+
+/* phones: the countries read as a tidy two-column list with hairlines, like the event rows above */
+@media (max-width: 560px) {
+  .been-countries {
+    display: grid;
+    /* the first column is a little wider: "United Arab Emirates" sits there and keeps to one line */
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 0 16px;
+    margin-top: 32px;
+    padding-top: 0;
+    border-top: 0;
+    font-size: var(--fs-xs);
+  }
+  .been-countries li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 12px;
+    border-top: 1px solid rgba(var(--white-rgb), 0.12);
+    white-space: nowrap;
+  }
+  /* the logo's small green square marks each country */
+  .been-countries li::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: var(--brand-soft);
+  }
+}
