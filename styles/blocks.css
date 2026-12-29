@@ -1485,3 +1485,12 @@ main {
     text-wrap: pretty;
   }
 }
+
+/* featured research: the long title sits in a half-width column, so it steps down a size
+   and breaks into three even lines instead of five ragged ones */
+.fe-text .heading-block > :is(h1, h2, h3) {
+  font-size: clamp(2rem, 2.9vw, 2.75rem);
+  line-height: 1.12;
+  text-wrap: balance;
+  max-width: 20ch;
+}

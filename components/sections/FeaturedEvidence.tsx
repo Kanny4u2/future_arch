@@ -26,10 +26,7 @@ export default function FeaturedEvidence() {
 
         <div className="fe-side">
           <figure className="fe-chart reveal">
-            <figcaption className="fe-chart-title">
-              <span>Figure 1</span>
-              {chart.label}, Pakistan (n = 1,016)
-            </figcaption>
+            <figcaption className="fe-chart-title">{chart.label}, Pakistan (n = 1,016)</figcaption>
             <ul>
               {chart.rows.map((r) => (
                 <li key={r.label}>
