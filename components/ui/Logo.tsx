@@ -1,12 +1,13 @@
 import { cx } from "@/lib/classnames";
 
 /**
- * The FutureARCH symbol: the blue tile with two green squares (public/logo-mark.png).
+ * The FutureARCH symbol: the blue tile with two green squares.
+ * Clean rebuild with solid edges; a new file name so browsers and the CDN drop the old copy with the white fringe.
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={className} src="/logo-mark.png" width={287} height={283} alt="" aria-hidden="true" />
+    <img className={className} src="/images/brand/futurearch-mark.png" width={574} height={566} alt="" aria-hidden="true" />
   );
 }
 
