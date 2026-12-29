@@ -115,8 +115,9 @@
 
 /* phones: every theme card title shares one size */
 @media (max-width: 560px) {
+  .cat h3,
   .cat:first-child h3 {
-    font-size: var(--fs-h4);
+    font-size: var(--fs-lg);
     line-height: var(--lh-snug);
   }
   .cat:first-child p {

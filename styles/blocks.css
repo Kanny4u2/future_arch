@@ -1498,7 +1498,7 @@ main {
 /* "We Know the Problem. Find the Solution. Implement It.": on phones each sentence takes its own line,
    at a size where the longest one fits, so the slogan never splits mid-sentence */
 @media (max-width: 560px) {
-  #method .title-line,
+  /* the slogan now fits in two lines at the phone --fs-h2, so only "Better Homes…" keeps one phrase per line */
   #focus .title-line {
     display: block;
   }
