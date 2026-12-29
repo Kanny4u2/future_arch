@@ -35,7 +35,7 @@ const ARCS = REGIONS.filter((r) => !r.hub).map((r) => ({
 
 /**
  * Interactive 3D globe for "Where we work": FutureARCH locations as glowing markers with arcs from London.
- * Turns slowly, can be dragged, pauses off screen, and stays still for reduced-motion visitors.
+ * Rests facing the Indian subcontinent, can be dragged and eases back on release.
  * Phones and touch tablets get the flat animated map instead; so does any browser without WebGL.
  */
 export default function RegionsGlobe() {
@@ -56,7 +56,10 @@ export default function RegionsGlobe() {
       if (!canvas) return undefined;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let phi = facing(70); // the Indian subcontinent faces the viewer first, with the Gulf, Africa and the UK towards the edge
+      // the Indian subcontinent faces the viewer, with the Gulf, Africa and the UK towards the edge (client request).
+      // The globe rests there instead of spinning away; a drag turns it, and on release it eases back.
+      const home = facing(70);
+      let phi = home;
       let size = canvas.offsetWidth;
       let dragX: number | null = null;
       let dragPhi = 0;
@@ -96,7 +99,11 @@ export default function RegionsGlobe() {
       }
 
       const tick = () => {
-        if (visible && dragX === null && !reduced) phi += 0.0022;
+        if (visible && dragX === null) {
+          // shortest way back to the subcontinent, a little each frame (instantly for reduced motion)
+          const diff = Math.atan2(Math.sin(home - phi), Math.cos(home - phi));
+          phi += reduced ? diff : diff * 0.04;
+        }
         globe.update({ phi, width: size * dpr, height: size * dpr });
         raf = requestAnimationFrame(tick);
       };

@@ -23,10 +23,6 @@ export default function WhoWeAre({ content = FALLBACK_HOME.who }: { content?: Ho
           />
           <dl className="who-facts reveal d2">
             <div>
-              <dt>Started</dt>
-              <dd>London, 2022</dd>
-            </div>
-            <div>
               <dt>We support</dt>
               <dd>Governments, councils and NGOs</dd>
             </div>

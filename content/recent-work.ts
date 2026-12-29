@@ -8,6 +8,16 @@ export const RECENT_WORK = [
     image: { src: "/images/theme/cop31-expo-tower.webp", alt: "The Expo tower at the COP31 venue in Antalya" },
   },
   {
+    date: "November 2026 | Nizwa, Oman",
+    title: "University of Nizwa — AI‑Powered Applications Meetup",
+    text: "Academic and professional exchange at the University of Nizwa, exploring how AI-powered applications can support research, education and sustainable development.",
+    href: "/events#visits",
+    image: {
+      src: "/images/engagement/nizwa-ai-applications-meetup.webp",
+      alt: "Organisers at the AI-Powered Applications Meetup, University of Nizwa",
+    },
+  },
+  {
     date: "August 2026 | International Online Dialogue",
     title: "Global Dialogue — Housing Affordability & Climate Resilience",
     text: "Bringing together policymakers, academics and professionals to examine sustainable housing, climate resilience and financial accessibility.",

@@ -28,6 +28,16 @@ export const VISITS: Visit[] = [
     caption: "University of Nizwa – AI-Powered Applications Meetup, November 2026",
   },
   {
+    src: "/images/engagement/nizwa-with-academic-colleagues.webp",
+    alt: "Four colleagues standing together in a seminar room at the University of Nizwa",
+    caption: "University of Nizwa – with academic colleagues",
+  },
+  {
+    src: "/images/engagement/nizwa-lecture-hall-session.webp",
+    alt: "Academics seated in a lecture hall at the University of Nizwa",
+    caption: "University of Nizwa – lecture hall session",
+  },
+  {
     src: "/images/theme/cop31-sign-antalya.webp",
     alt: "The COP31 sign at the climate conference venue in Antalya",
     caption: "COP31 – Antalya, Türkiye, November 2026",

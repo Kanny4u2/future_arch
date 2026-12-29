@@ -61,7 +61,7 @@ export const CONTACT = {
  * while this list is empty. Add entries like { label: "LinkedIn", href: "https://www.linkedin.com/company/…", icon: "linkedin" }.
  */
 export const SOCIAL_LINKS: { label: string; href: string; icon: SocialIconName }[] = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/future-arch/", icon: "linkedin" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/futurearchofficial/", icon: "linkedin" },
   { label: "Instagram", href: "https://www.instagram.com/future.arch.uk/", icon: "instagram" },
 ];
 
