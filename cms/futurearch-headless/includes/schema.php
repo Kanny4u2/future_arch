@@ -77,6 +77,7 @@ function fah_schema() {
 				'Who we are' => array(
 					array( 'name' => 'who_title', 'label' => 'Headline' ),
 					array( 'name' => 'who_accent', 'label' => 'Headline, green part' ),
+					array( 'name' => 'who_heading', 'label' => 'Section heading (e.g. Research and Advice for Safer, Affordable Homes)' ),
 					array( 'name' => 'who_text', 'label' => 'Intro', 'type' => 'textarea', 'rows' => 2 ),
 				),
 				'Closing band (bottom of every page)' => array(

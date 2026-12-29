@@ -19,7 +19,7 @@ const events = await import("../content/events.ts");
 const site = await import("../content/site.ts");
 const work = await import("../content/what-we-do.ts");
 const privacy = await import("../content/privacy.ts");
-const { FALLBACK_HOME: h } = await import("../content/defaults.ts");
+const { FALLBACK_HOME: h, FALLBACK_SITE, FALLBACK_ABOUT } = await import("../content/defaults.ts");
 
 // Homepage fields, named as in the plugin's schema.
 const home = {
@@ -30,6 +30,7 @@ const home = {
   hero_secondary_label: h.hero.secondary,
   who_title: h.who.title,
   who_accent: h.who.accent,
+  who_heading: h.who.heading,
   who_text: h.who.text,
   closing_title: h.closing.title,
   closing_accent: h.closing.accent,
@@ -37,4 +38,12 @@ const home = {
   closing_text: h.closing.text,
 };
 
-console.log(JSON.stringify({ about, events, site, work, privacy, home }, null, 2));
+// Values the site shows that live in defaults.ts rather than the content/ files.
+const defaults = {
+  footer_about: FALLBACK_SITE.footerAbout,
+  copyright: FALLBACK_SITE.copyright,
+  intro_title: FALLBACK_ABOUT.intro.title,
+  intro_accent: FALLBACK_ABOUT.intro.accent,
+};
+
+console.log(JSON.stringify({ about, events, site, work, privacy, home, defaults }, null, 2));

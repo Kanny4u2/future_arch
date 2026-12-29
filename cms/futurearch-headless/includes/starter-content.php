@@ -38,9 +38,15 @@ function fah_starter_image( $path, $alt ) {
 }
 
 /** Set fields that are still empty. */
-function fah_fill( $post_id, $values ) {
+/**
+ * Writes the starter values. Normally only into empty fields, so nothing an editor wrote is lost.
+ * With $replace, every field is set to the website's current value, including clearing fields the
+ * website leaves empty (such as social links that are not set up yet).
+ */
+function fah_fill( $post_id, $values, $replace = false ) {
 	foreach ( $values as $k => $v ) {
-		if ( '' === (string) get_post_meta( $post_id, $k, true ) && '' !== (string) $v ) {
+		$current = (string) get_post_meta( $post_id, $k, true );
+		if ( $replace ? $current !== (string) $v : ( '' === $current && '' !== (string) $v ) ) {
 			update_post_meta( $post_id, $k, $v );
 		}
 	}
@@ -58,8 +64,13 @@ function fah_ensure_page( $slug, $title, $content = '' ) {
 	return array( (int) $id, true );
 }
 
-/** Returns a short summary for the admin notice. */
-function fah_import_starter_content() {
+/**
+ * Returns a short summary for the admin notice.
+ * $replace: bring WordPress in line with the website's current content (the "Replace" button) instead of
+ * only filling gaps. Events are matched by title: existing ones are updated, missing ones added, and ones the
+ * website no longer lists are moved to the Bin (recoverable), never deleted outright.
+ */
+function fah_import_starter_content( $replace = false ) {
 	$GLOBALS['fah_importing'] = true; // one refresh at the end, not one per item
 	@set_time_limit( 120 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors -- images can take a moment on shared hosting
 	$c    = fah_starter_data();
@@ -83,6 +94,7 @@ function fah_import_starter_content() {
 	foreach ( $site['SOCIAL_LINKS'] as $s ) {
 		$social[ $s['icon'] ] = $s['href'];
 	}
+	$defaults = $c['defaults'] ?? array();
 	fah_fill( get_page_by_path( 'site-settings' )->ID, array(
 		'email'         => $contact['email'],
 		'phone'         => $contact['phones'][0]['number'] ?? '',
@@ -94,19 +106,19 @@ function fah_import_starter_content() {
 		'facebook'      => $social['facebook'] ?? '',
 		'instagram'     => $social['instagram'] ?? '',
 		'youtube'       => $social['youtube'] ?? '',
-		'footer_about'  => 'Research, policy and practice for resilient housing and sustainable communities.',
-		'copyright'     => $site['COPYRIGHT'],
-	) );
+		'footer_about'  => $defaults['footer_about'] ?? 'Research, policy and practice for resilient housing and sustainable communities.',
+		'copyright'     => $defaults['copyright'] ?? $site['COPYRIGHT'],
+	), $replace );
 
 	/* Home */
-	fah_fill( get_page_by_path( 'home' )->ID, $c['home'] );
+	fah_fill( get_page_by_path( 'home' )->ID, $c['home'], $replace );
 
 	/* About */
 	$a        = $c['about'];
 	$about_id = get_page_by_path( 'about' )->ID;
 	$about    = array(
-		'intro_title'         => 'One question.',
-		'intro_accent'        => 'How resilient housing gets delivered in practice.',
+		'intro_title'         => $defaults['intro_title'] ?? 'One question.',
+		'intro_accent'        => $defaults['intro_accent'] ?? 'How resilient housing gets delivered in practice.',
 		'intro'               => $a['FOUNDER']['intro'],
 		'profile'             => $a['FOUNDER']['profile'],
 		'founder_name'        => $a['FOUNDER']['name'],
@@ -135,11 +147,43 @@ function fah_import_starter_content() {
 	if ( ! get_post_meta( $about_id, 'portrait', true ) ) {
 		$about['portrait'] = (string) fah_starter_image( '/images/founder-strategist.webp', $a['FOUNDER']['name'] );
 	}
-	fah_fill( $about_id, $about );
-	$done[] = 'Filled empty fields on Home, About and Site settings.';
+	fah_fill( $about_id, $about, $replace );
+	$done[] = $replace ? 'Home, About and Site settings now match the website.' : 'Filled empty fields on Home, About and Site settings.';
 
 	/* Events */
-	if ( ! get_posts( array( 'post_type' => 'fa_event', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+	if ( $replace ) {
+		$existing = array();
+		foreach ( get_posts( array( 'post_type' => 'fa_event', 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'numberposts' => -1 ) ) as $p ) {
+			$existing[ html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ) ] = $p->ID;
+		}
+		$keep  = array();
+		$added = 0;
+		foreach ( $c['events']['EVENTS'] as $e ) {
+			$id = $existing[ $e['title'] ] ?? 0;
+			if ( ! $id ) {
+				$id = wp_insert_post( array( 'post_type' => 'fa_event', 'post_status' => 'publish', 'post_title' => $e['title'] ) );
+				++$added;
+			} elseif ( 'publish' !== get_post_status( $id ) ) {
+				wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ) );
+			}
+			$keep[] = (int) $id;
+			fah_fill( $id, array(
+				'event_date'  => str_replace( '-', '', $e['iso'] ),
+				'format'      => $e['format'],
+				'role'        => $e['role'],
+				'description' => $e['text'],
+				'host'        => $e['host'] ?? '',
+			), true );
+		}
+		$binned = 0;
+		foreach ( $existing as $id ) {
+			if ( ! in_array( (int) $id, $keep, true ) ) {
+				wp_trash_post( $id );
+				++$binned;
+			}
+		}
+		$done[] = sprintf( 'Events now match the website: %d added, %d moved to the Bin.', $added, $binned );
+	} elseif ( ! get_posts( array( 'post_type' => 'fa_event', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
 		foreach ( $c['events']['EVENTS'] as $e ) {
 			$id = wp_insert_post( array( 'post_type' => 'fa_event', 'post_status' => 'publish', 'post_title' => $e['title'] ) );
 			fah_fill( $id, array(

@@ -114,6 +114,16 @@ add_action( 'admin_post_fah_new_secret', function () {
 	fah_back( 'secret' );
 } );
 
+add_action( 'admin_post_fah_replace', function () {
+	check_admin_referer( 'fah_replace' );
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'Not allowed.' );
+	}
+	set_transient( 'fah_import_result', fah_import_starter_content( true ), 60 );
+	fah_queue_refresh();
+	fah_back( 'imported' );
+} );
+
 add_action( 'admin_post_fah_import', function () {
 	check_admin_referer( 'fah_import' );
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -217,6 +227,12 @@ function fah_render_connection() {
 				<input type="hidden" name="action" value="fah_import">
 				<button class="button" type="submit">Restore missing starter content</button>
 				<span class="description">Recreates deleted website pages and fills empty fields with the original text. Never overwrites what you have written.</span>
+			</form>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:12px">
+				<?php wp_nonce_field( 'fah_replace' ); ?>
+				<input type="hidden" name="action" value="fah_replace">
+				<button class="button" type="submit">Replace with the website's current content</button>
+				<span class="description">Sets Home, About, Site settings and Events to the text the website ships with, overwriting edits made here. Events the website no longer lists go to the Bin, where they can be restored.</span>
 			</form>
 			<?php endif; ?>
 		</div>
