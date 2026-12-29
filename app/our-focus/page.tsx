@@ -19,10 +19,10 @@ export default function OurFocusPage() {
         lead="Housing, climate, nature, people, governance and technology are inseparable in development."
       />
 
-      <Section id="pillars" align="center" eyebrow="Thematic framework" title="Explore all seven pillars">
+      <Section id="pillars" align="center" eyebrow="Research areas" title="Explore All Seven Pillars">
         <PillarHub />
         <PillarCards />
-        <Note>FutureARCH thematic framework; conceptual connections, not relative weights.</Note>
+        <Note>The pillars show how the themes connect, not how much weight each one carries.</Note>
       </Section>
 
       <ThemeLine>{THEME_LINE}</ThemeLine>

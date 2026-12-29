@@ -2,7 +2,7 @@ import type { Link } from "./types";
 
 /** Category chips: link to the matching theme on the work page, or to the events page. */
 export const PROJECT_FILTERS: Link[] = [
-  { label: "All topics", href: "/work" },
+  { label: "All Topics", href: "/work" },
   { label: "Homes", href: "/work#housing" },
   { label: "Water", href: "/work#water" },
   { label: "Towns", href: "/work#planning" },

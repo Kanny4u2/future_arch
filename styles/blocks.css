@@ -1505,10 +1505,12 @@ main {
 /* "We Know the Problem. Find the Solution. Implement It.": on phones each sentence takes its own line,
    at a size where the longest one fits, so the slogan never splits mid-sentence */
 @media (max-width: 560px) {
-  #method .title-line {
+  #method .title-line,
+  #focus .title-line {
     display: block;
   }
-  #method .heading-block > :is(h1, h2, h3) {
+  #method .heading-block > :is(h1, h2, h3),
+  #focus .heading-block > :is(h1, h2, h3) {
     font-size: clamp(1.5rem, 7.6vw, 2.25rem);
   }
 }

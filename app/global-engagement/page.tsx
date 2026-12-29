@@ -4,7 +4,7 @@ import { Actions, Cards, PageHero, Section } from "@/components/blocks/blocks";
 
 export const metadata: Metadata = {
   title: "Global Engagement | FutureARCH",
-  description: "Local challenges. Shared learning. We connect perspectives across borders.",
+  description: "Connecting international expertise, research and policy dialogue to address shared development challenges.",
 };
 
 /** Blueprint page 13. Distinguish individual participation, FutureARCH-organised events and formal partnerships. */
@@ -14,7 +14,7 @@ export default function GlobalEngagementPage() {
       <PageHero
         eyebrow="Global engagement"
         title="Local challenges. Shared learning."
-        lead="We connect perspectives across borders because solutions must be informed by the places and communities they serve."
+        lead="Connecting international expertise, research and policy dialogue to address shared development challenges, informed by the places and communities they serve."
         photo={{ src: "/images/gallery/wuf13-partners.webp", position: "50% 30%" }}
       />
 
@@ -39,21 +39,21 @@ export default function GlobalEngagementPage() {
         <Cards
           items={[
             {
-              title: "World Urban Forum",
-              text: "Participation and knowledge exchange",
+              title: "World Urban Forum — WUF13",
+              text: "Contributing to international discussions on affordable housing, sustainable urban development and resilient human settlements",
               tag: "Individual participation",
               img: { src: "/images/gallery/wuf13-delegation.webp", alt: "Delegates at the World Urban Forum in Baku" },
             },
             {
-              title: "Climate dialogue",
-              text: "Housing affordability and resilience discussions",
+              title: "Global Dialogue — Housing Affordability & Climate Resilience",
+              text: "Bringing together policymakers, academics and professionals to examine sustainable housing, climate resilience and financial accessibility",
               tag: "FutureARCH-organised",
               img: {
                 src: "/images/gallery/global-dialogue-poster.webp",
                 alt: "Poster for the FutureARCH global dialogue",
               },
               href: "/global-dialogue",
-              cta: "Global dialogue",
+              cta: "Explore the Global Dialogue",
             },
             {
               title: "Academic collaboration",
@@ -61,14 +61,14 @@ export default function GlobalEngagementPage() {
               tag: "Developing",
               img: { src: "/images/gallery/working-session.webp", alt: "Researchers in a working session" },
               href: "/work-with-us#collaboration",
-              cta: "Research collaboration",
+              cta: "Become a Research Collaborator",
             },
           ]}
         />
         <Actions
           items={[
-            { label: "Explore opportunities", href: "/work-with-us" },
-            { label: "Start a conversation", href: "/contact" },
+            { label: "Explore Opportunities", href: "/work-with-us" },
+            { label: "Start a Conversation", href: "/contact" },
           ]}
         />
       </Section>

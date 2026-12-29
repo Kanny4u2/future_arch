@@ -56,5 +56,5 @@ export const RESOURCE_TYPES = [
   { title: "Research papers", text: "Methods, findings and academic sources" },
   { title: "Policy briefs", text: "Evidence, options and recommendations" },
   { title: "Visual data", text: "Accessible charts, maps and summaries" },
-  { title: "Perspectives", text: "Expert commentary and emerging questions", href: "/blog", cta: "Read perspectives" },
+  { title: "Perspectives", text: "Expert commentary and emerging questions", href: "/blog", cta: "Read Perspectives" },
 ];

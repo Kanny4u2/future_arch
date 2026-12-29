@@ -73,7 +73,7 @@ export default async function AboutPage() {
             </div>
             <div className="reveal d1">
               <h3>Our mission</h3>
-              <p>Connect seven research pillars through a practical research-to-delivery method.</p>
+              <p>Connect research, policy and international cooperation across seven pillars, from understanding the challenge to supporting implementation.</p>
             </div>
           </div>
         </Section>
@@ -177,7 +177,7 @@ export default async function AboutPage() {
                 title={
                   <>
                     {"How we "}
-                    <span className="accent">help</span>
+                    <span className="accent">support</span>
                   </>
                 }
               />
@@ -225,7 +225,7 @@ export default async function AboutPage() {
             items={[
               {
                 title: "Our approach",
-                text: "We know the problem. Find the solution. Implement it. Six stages connect evidence to practical action.",
+                text: "We know the problem. Find the solution. Implement it. Six connected stages turn evidence into practical action.",
                 href: "/our-approach",
                 cta: "Our approach",
               },
@@ -302,7 +302,7 @@ export default async function AboutPage() {
                   </ul>
                   {founder.engagementsNote && <p className="text-small">{founder.engagementsNote}</p>}
                   <a href="/events" className="txtlink">
-                    <WithArrow>See all events</WithArrow>
+                    <WithArrow>See All Events</WithArrow>
                   </a>
                 </dd>
               </div>
@@ -317,7 +317,7 @@ export default async function AboutPage() {
                 <dd>
                   <p className="text-body">{founder.contactText}</p>
                   <a href="/contact" className="txtlink">
-                    <WithArrow>Get a free consultation</WithArrow>
+                    <WithArrow>Request a Free Consultation</WithArrow>
                   </a>
                 </dd>
               </div>

@@ -87,7 +87,7 @@ export default async function DonatePage() {
               },
             ]}
           />
-          <Actions items={[{ label: "Contact us", href: "/contact?topic=support" }]} />
+          <Actions items={[{ label: "Support Our Initiatives", href: "/contact?topic=support" }]} />
         </Section>
 
         <section className="dn" id="give">

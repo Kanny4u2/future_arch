@@ -43,7 +43,7 @@ async function PillarContent({ params }: Pick<PageProps<"/our-focus/[slug]">, "p
       />
 
       {pillar.connects && (
-        <Section eyebrow="How the challenge connects" title="From pressure to response">
+        <Section eyebrow="How the challenge connects" title="From Pressure to Response">
           <Flow steps={pillar.connects} label={`How the challenge connects: ${pillar.name}`} />
         </Section>
       )}
@@ -62,9 +62,9 @@ async function PillarContent({ params }: Pick<PageProps<"/our-focus/[slug]">, "p
         <RelatedGoals
           goals={pillar.sdgs}
           actions={[
-            { label: "Explore related research", href: "/research" },
+            { label: "Explore Related Research", href: "/research" },
             {
-              label: "Discuss collaboration",
+              label: "Become a Research Collaborator",
               href: `/contact?topic=research&about=${encodeURIComponent(pillar.name)}`,
             },
           ]}
@@ -75,8 +75,8 @@ async function PillarContent({ params }: Pick<PageProps<"/our-focus/[slug]">, "p
         <Actions
           dark
           items={[
-            { label: "Next pillar", href: pillarHref(next) },
-            { label: "All seven pillars", href: "/our-focus" },
+            { label: "Next Pillar", href: pillarHref(next) },
+            { label: "All Seven Pillars", href: "/our-focus" },
           ]}
         />
       </Section>

@@ -22,9 +22,9 @@ export default function GlobalDialoguePage() {
         <Cards
           items={[
             {
-              title: "Global Dialogue",
-              text: "Building climate-resilient communities",
-              tag: "2026",
+              title: "Global Dialogue — Housing Affordability & Climate Resilience",
+              text: "Bringing together policymakers, academics and professionals to examine sustainable housing, climate resilience and financial accessibility",
+              tag: "August 2026, online",
               img: { src: "/images/gallery/global-dialogue-poster.webp", alt: "Global Dialogue event poster" },
             },
             {
@@ -46,8 +46,8 @@ export default function GlobalDialoguePage() {
       <Section
         id="structure"
         tone="tint"
-        eyebrow="Event page structure"
-        title="Before, during and after"
+        eyebrow="How each event works"
+        title="Before, During and After"
         photo={{
           src: "/images/theme/cop31-sign-antalya.webp",
           alt: "The COP31 sign at the climate conference in Antalya",
@@ -64,8 +64,8 @@ export default function GlobalDialoguePage() {
         />
         <Actions
           items={[
-            { label: "Explore dialogues", href: "/events" },
-            { label: "Register interest", href: "/contact?topic=events" },
+            { label: "See All Events", href: "/events" },
+            { label: "Register Your Interest", href: "/contact?topic=events" },
           ]}
         />
       </Section>

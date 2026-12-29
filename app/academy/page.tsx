@@ -32,7 +32,7 @@ export default function AcademyPage() {
       <PageHero
         eyebrow="FutureARCH Academy"
         title="Learning That Builds Capability"
-        lead="Proposed learning opportunities for professionals, researchers and institutions working towards resilient development."
+        lead="Proposed learning opportunities connecting students, researchers and professionals with international expertise in climate resilience, sustainable development and emerging technologies."
       />
 
       <Section
@@ -56,7 +56,7 @@ export default function AcademyPage() {
       <Section
         id="summer-school"
         tone="tint"
-        eyebrow="International Summer Schools & Climate Training"
+        eyebrow="International Summer Schools & Professional Development"
         title="UK International Summer School 2027"
       >
         <div className="bp-split is-even">
@@ -74,8 +74,8 @@ export default function AcademyPage() {
             <Actions
               className="reveal d2"
               items={[
-                { label: "Register your interest for 2027", href: "/contact?topic=summer-school" },
-                { label: "Download the expression of interest form", href: EOI_FORM, variant: "outline" },
+                { label: "Register Your Interest for 2027", href: "/contact?topic=summer-school" },
+                { label: "Download the Expression of Interest Form", href: EOI_FORM, variant: "outline" },
               ]}
             />
           </div>
@@ -103,7 +103,7 @@ export default function AcademyPage() {
             { title: "Evaluate", text: "Capture feedback and learning outcomes" },
           ]}
         />
-        <Actions items={[{ label: "Discuss a learning partnership", href: "/contact?topic=training" }]} />
+        <Actions items={[{ label: "Discuss a Learning Partnership", href: "/contact?topic=training" }]} />
       </Section>
     </PageShell>
   );

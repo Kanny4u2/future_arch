@@ -15,9 +15,9 @@ export default function WorkWithUsPage() {
     <PageShell current="/work-with-us">
       <PageHero
         eyebrow="Work with us"
-        title="Let’s work on a real challenge"
+        title="Let’s Work on a Real Challenge"
         lead="We welcome research and policy cooperation grounded in a specific question, shared objectives and clear responsibilities."
-        actions={[{ label: "Start a conversation", href: "/contact" }]}
+        actions={[{ label: "Start a Conversation", href: "/contact" }]}
       />
 
       <Section
@@ -64,7 +64,7 @@ export default function WorkWithUsPage() {
             { title: "Plan next steps", text: "Define resources, roles and outcomes" },
           ]}
         />
-        <Actions items={[{ label: "Start a conversation", href: "/contact" }]} />
+        <Actions items={[{ label: "Start a Conversation", href: "/contact" }]} />
       </Section>
 
       <SupportBand />

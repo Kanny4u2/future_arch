@@ -6,7 +6,7 @@ import { METHOD_STAGES } from "@/content/focus";
 
 export const metadata: Metadata = {
   title: "Our Approach | FutureARCH",
-  description: "From knowledge to action: six stages connect evidence to practical action.",
+  description: "From research to delivery: six connected stages turn evidence into practical action.",
 };
 
 export default function OurApproachPage() {
@@ -14,8 +14,8 @@ export default function OurApproachPage() {
     <PageShell current="/about">
       <PageHero
         eyebrow="Our approach"
-        title="From knowledge to action"
-        lead="We know the problem. Find the solution. Implement it. Six stages connect evidence to practical action."
+        title="From Research to Delivery"
+        lead="We know the problem. Find the solution. Implement it. Six connected stages turn evidence into practical action."
       />
 
       <Section
@@ -26,14 +26,14 @@ export default function OurApproachPage() {
       >
         <MethodCycle />
         <Note>
-          FutureARCH proposed research-to-delivery framework. Not a validated impact model. Implementation is
-          conditional on resources, permissions and evidence.
+          This is FutureARCH’s proposed research-to-delivery framework, not a validated impact model. Implementation
+          depends on resources, permissions and evidence.
         </Note>
       </Section>
 
-      <Section tone="tint" eyebrow="What the method produces" title="Each stage has an output">
+      <Section tone="tint" eyebrow="Outputs" title="What Each Stage Produces">
         <Cards items={METHOD_STAGES.map((s) => s.output)} numbered />
-        <Actions items={[{ label: "Explore research programmes", href: "/research" }]} />
+        <Actions items={[{ label: "Explore Our Research Programmes", href: "/research" }]} />
       </Section>
     </PageShell>
   );

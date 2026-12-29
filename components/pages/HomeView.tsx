@@ -55,7 +55,23 @@ export default function HomeView({ home, themes, settings }: Props) {
         <Section
           id="focus"
           eyebrow="People, Places and Planet"
-          title="Better Homes, Stronger Communities, a Healthier Planet"
+          title={
+            // one phrase per line on phones (see .title-line), so "a" never ends a line on its own
+            <>
+              {["Better Homes,", "Stronger Communities,", "a Healthier Planet"].map((line, i) => (
+                <span key={line} className="title-line">
+                  {i > 0 && " "}
+                  {i === 2 ? (
+                    <>
+                      <span className="tt-none">a</span> Healthier Planet
+                    </>
+                  ) : (
+                    titleCase(line)
+                  )}
+                </span>
+              ))}
+            </>
+          }
           photo={[
             {
               src: "/images/places/integrated-urban-development.webp",

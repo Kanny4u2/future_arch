@@ -16,8 +16,8 @@ export default async function LeadershipPage() {
     <PageShell current="/about">
       <PageHero
         eyebrow="Leadership & governance"
-        title="Expertise with accountability"
-        lead="Our approach draws on research, professional practice and public-policy experience."
+        title="Expertise with Accountability"
+        lead="Research and policy advice backed by professional practice and public-policy experience."
       />
 
       <Section id="founder">
@@ -59,7 +59,7 @@ export default async function LeadershipPage() {
             { title: "Public purpose", text: "Inclusion, environmental care and practical relevance" },
           ]}
         />
-        <Actions items={[{ label: "Explore our approach", href: "/our-approach" }]} />
+        <Actions items={[{ label: "Explore Our Research-to-Delivery Framework", href: "/our-approach" }]} />
       </Section>
     </PageShell>
   );

@@ -11,7 +11,7 @@ import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
   title: "Events | FutureARCH",
-  description: "Talks and events FutureARCH has held or joined.",
+  description: "Connecting international expertise, research and policy dialogue to address shared development challenges.",
 };
 
 const EVENT_PHOTOS = ["/images/gallery/working-session.webp", "/images/gallery/wuf13-partners.webp"];
@@ -38,7 +38,7 @@ export default async function EventsPage() {
                   <span className="accent">events</span>
                 </>
               }
-              description="Talks we have held and events we have joined."
+              description="Connecting international expertise, research and policy dialogue to address shared development challenges."
             />
           </div>
         </section>

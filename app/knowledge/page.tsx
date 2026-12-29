@@ -41,7 +41,7 @@ export default async function KnowledgePage() {
               text: p.excerpt,
               tag: p.date,
               href: `/blog/${p.slug}`,
-              cta: "Read",
+              cta: "Read More",
               img: p.image ?? undefined,
             }))}
           />

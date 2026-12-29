@@ -6,7 +6,7 @@ import { COMPLEMENTARY_SDGS, CORE_SDGS } from "@/content/sdg";
 export const metadata: Metadata = {
   title: "Sustainable Development Goals | FutureARCH",
   description:
-    "FutureARCH supports the Sustainable Development Goals through research and proposed collaborative work.",
+    "FutureARCH supports the UN Sustainable Development Goals through research, policy advice and international cooperation.",
 };
 
 /** Blueprint page 20. Icons intact; goals are alignment, not proof of impact. */
@@ -16,7 +16,7 @@ export default function SdgPage() {
       <PageHero
         eyebrow="Sustainable Development Goals"
         title="Our contribution to the global goals"
-        lead="FutureARCH supports the Sustainable Development Goals through research and proposed collaborative work."
+        lead="FutureARCH supports the UN Sustainable Development Goals through research, policy advice and international cooperation."
       />
 
       <Section

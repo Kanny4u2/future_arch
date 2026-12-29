@@ -6,7 +6,7 @@ import { titleCase } from "@/lib/title-case";
 
 export const metadata: Metadata = {
   title: "Research & Policy | FutureARCH",
-  description: "Evidence that leads to action: research questions, published contributions and emerging programmes.",
+  description: "Research and policy advice for safer, affordable homes and climate-resilient communities.",
 };
 
 export default function ResearchPage() {
@@ -15,12 +15,12 @@ export default function ResearchPage() {
       <PageHero
         eyebrow="Research & policy"
         title="Evidence that leads to action"
-        lead="Explore research questions, published contributions and emerging programmes."
+        lead="Research and policy advice for safer, affordable homes and climate-resilient communities: our contributions, developing programmes and the questions behind them."
       />
 
       <Section
         id="evidence"
-        eyebrow="Featured evidence"
+        eyebrow="Featured research"
         title={FEATURED_EVIDENCE.title}
         lead={FEATURED_EVIDENCE.lead}
         photo={{
@@ -31,7 +31,7 @@ export default function ResearchPage() {
         <Bars {...FEATURED_EVIDENCE.chart} />
       </Section>
 
-      <Section id="programmes" tone="tint" eyebrow="Research programmes" title="Contributions, Developing and Proposed Research">
+      <Section id="programmes" tone="tint" eyebrow="Research programmes" title="From Contribution to Developing Research">
         <ul className="bp-cards bp-cols-3">
           {RESEARCH_ITEMS.map((r, i) => (
             <li key={r.title} className={`bp-card reveal d${i + 1}`}>
@@ -45,8 +45,8 @@ export default function ResearchPage() {
         </ul>
         <Actions
           items={[
-            { label: "View research and publications", href: "/knowledge" },
-            { label: "Propose a research question", href: "/contact?topic=research" },
+            { label: "Explore the Knowledge Hub", href: "/knowledge" },
+            { label: "Become a Research Collaborator", href: "/contact?topic=research" },
           ]}
         />
       </Section>

@@ -38,7 +38,7 @@ export default async function WorkPage() {
                   <span className="accent">work</span>
                 </>
               }
-              description="We research five areas and advise on each. We do not build homes."
+              description="Five areas where research and policy advice help make homes and communities safer, more affordable and more resilient. We do not build homes."
             />
           </div>
         </section>
