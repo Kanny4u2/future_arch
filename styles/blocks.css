@@ -1494,3 +1494,21 @@ main {
   text-wrap: balance;
   max-width: 20ch;
 }
+@media (max-width: 560px) {
+  /* phones: the size follows the screen width so "Climate Vulnerability," keeps to one line, even at 320px */
+  .fe-text .heading-block > :is(h1, h2, h3) {
+    font-size: clamp(1.5rem, 7.4vw, 2rem);
+    max-width: none;
+  }
+}
+
+/* "We Know the Problem. Find the Solution. Implement It.": on phones each sentence takes its own line,
+   at a size where the longest one fits, so the slogan never splits mid-sentence */
+@media (max-width: 560px) {
+  #method .title-line {
+    display: block;
+  }
+  #method .heading-block > :is(h1, h2, h3) {
+    font-size: clamp(1.5rem, 7.6vw, 2.25rem);
+  }
+}

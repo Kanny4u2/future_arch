@@ -22,6 +22,7 @@ import { PillarCards, Programmes } from "@/components/blocks/diagrams";
 import { ADVICE_STORY } from "@/content/how-we-work";
 import { FOCUS_THEMES, METHOD_SHORT, SLOGAN, THEME_LINE } from "@/content/focus";
 import { HOME_GOALS } from "@/content/sdg";
+import { titleCase } from "@/lib/title-case";
 import { FALLBACK_HOME, type HomeContent, type SiteSettings, type WorkTheme } from "@/content/defaults";
 
 
@@ -92,7 +93,17 @@ export default function HomeView({ home, themes, settings }: Props) {
         <Section
           id="method"
           eyebrow="From research to delivery"
-          title="We know the problem. Find the solution. Implement it."
+          title={
+            // one sentence per line on phones (see .title-line), so the slogan reads in three clean lines
+            <>
+              {["We know the problem.", "Find the solution.", "Implement it."].map((line, i) => (
+                <span key={line} className="title-line">
+                  {i > 0 && " "}
+                  {titleCase(line)}
+                </span>
+              ))}
+            </>
+          }
           photoSide="left"
           photo={{
             src: "/images/site/foundation-groundworks-jcb-workers.webp",
