@@ -7,7 +7,7 @@ import { THEME_LINE } from "@/content/focus";
 export const metadata: Metadata = {
   title: "Our Focus | FutureARCH",
   description:
-    "Seven pillars. One purpose. Housing, climate, nature, people, governance and technology are inseparable in development.",
+    "Seven pillars. One shared future. Our interconnected research pillars bring together people, places and the planet, translating knowledge into policy and practical solutions.",
 };
 
 export default function OurFocusPage() {
@@ -15,8 +15,8 @@ export default function OurFocusPage() {
     <PageShell current="/our-focus">
       <PageHero
         eyebrow="Our focus"
-        title="Seven pillars. One purpose."
-        lead="Housing, climate, nature, people, governance and technology are inseparable in development."
+        title="Seven Pillars. One Shared Future."
+        lead="Our seven interconnected research pillars bring together people, places and the planet, translating knowledge into policy and practical solutions for sustainable development."
       />
 
       <Section id="pillars" align="center" eyebrow="Research areas" title="Explore All Seven Pillars">
