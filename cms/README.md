@@ -28,16 +28,16 @@ Once connected:
 | Blog list and articles                                 | **Posts**. The featured image becomes the card photo.                                         |
 | Events page, and the engagements on the About page     | **Events**                                                                                    |
 | Our Work cards, and the themes on the homepage         | **Our Work themes**. The featured image is the photo; Page Attributes → Order sets the order. |
-| Every homepage section: text, links, lists and photos  | **FutureARCH → Homepage sections** (one tab per section; add, remove and reorder rows; image picker) |
-| Inner pages: text, links, lists and photos             | **FutureARCH → Page sections** (choose the page, then a tab per section): Our Approach, Our Focus, the seven pillar pages, Research, Knowledge Hub, SDGs, Academy, Work With Us, the visits gallery, Global Engagement, Global Dialogue, Support Our Mission, the Events, Our Work and Contact banners, Leadership |
-| Older homepage fields ("Who we are", closing band)     | **FutureARCH → Homepage** (still read; Homepage sections wins where both are filled)          |
+| Every homepage section: text, links, lists and photos  | **FutureARCH → Homepage** (one tab per section; add, remove and reorder rows; image picker) |
+| Header menu and button, footer links, floating buttons, contact form, page titles and descriptions for search engines, small shared labels | **FutureARCH → Other pages → Site-wide** |
+| Inner pages: text, links, lists and photos             | **FutureARCH → Other pages** (choose the page, then a tab per section): About, Our Approach, Our Focus, the seven pillar pages, Research, Knowledge Hub, SDGs, Academy, Work With Us, the visits gallery, Global Engagement, Global Dialogue, Support Our Mission, Events (banner, event labels, event record), Our Work (banner, phone story, How We Work, Find out more, gallery), Blog (banner, article labels, book review), Contact, Leadership |
 | About page: intro, portrait, vision, mission, founder  | **FutureARCH → About page**                                                                   |
 | Email, phone, address, social media links, footer text | **FutureARCH → Site settings**                                                                |
 | Privacy Notice                                         | **FutureARCH → Privacy Notice** (the normal block editor)                                     |
 
 A saved change shows on the website on its next page load.
 
-On **Homepage sections**, a field left empty shows the website's own text (shown in grey), so the page is never blank; "Reset this section" drops the edits for one section, and **Replace with the website's current content** on the FutureARCH screen drops them all. The design (layout, colours, fonts) is not editable, so the site cannot be broken from WordPress.
+On **Homepage** and **Other pages**, every field shows what the website shows now. Only changes are saved, so updates to the website's own text still come through where nobody changed it; emptying a field and saving goes back to the website's text, so the page is never blank; "Reset this section" drops the edits for one section, and **Replace with the website's current content** on the FutureARCH screen drops them all. The design (layout, colours, fonts) is not editable, so the site cannot be broken from WordPress.
 
 Still written in code (`content/`): the SDG goal lists and icons (official UN artwork rules), the globe's countries, and the design. In lists, an edited list replaces the website's list, so after adding, removing or moving rows each row is saved in full.
 

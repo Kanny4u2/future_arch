@@ -1,8 +1,8 @@
 <?php
 /**
- * FutureARCH → Page sections: the inner pages' text, links, lists and photos, page by page.
+ * FutureARCH → Other pages: the inner pages' text, links, lists and photos, page by page.
  *
- * Works like Homepage sections (home-sections.php): the website ships with its own content
+ * Works like the Homepage editor (home-sections.php): the website ships with its own content
  * (content/page-sections.ts, bundled as data/content.json → pageSections), this screen stores only the edits
  * (one option per page), and the website lays them over its own content, so an empty field never blanks a page.
  *
@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 /** Names for the page switcher, in menu order. Pages the website adds later appear under their key. */
 function fah_page_names() {
 	return array(
+		'site'              => 'Site-wide: menu, footer, contact form, search engines',
+		'about'             => 'About',
 		'our-approach'      => 'Our Approach',
 		'our-focus'         => 'Our Focus',
 		'pillar'            => 'Pillar pages',
@@ -26,8 +28,9 @@ function fah_page_names() {
 		'global-engagement' => 'Global Engagement',
 		'global-dialogue'   => 'Global Dialogue',
 		'donate'            => 'Support Our Mission',
-		'events'            => 'Events (banner)',
-		'work'              => 'Our Work (banner)',
+		'events'            => 'Events',
+		'work'              => 'Our Work',
+		'blog'              => 'Blog',
 		'contact'           => 'Contact',
 		'leadership'        => 'Leadership',
 	);
@@ -98,7 +101,7 @@ add_action( 'admin_post_fah_save_page', function () {
 /* ------------------------------------------------------------------ the screen */
 
 add_action( 'admin_menu', function () {
-	add_submenu_page( 'futurearch', 'Page sections', 'Page sections', 'edit_pages', 'futurearch-pages', 'fah_render_page_sections', 2 );
+	add_submenu_page( 'futurearch', 'Other pages', 'Other pages', 'edit_pages', 'futurearch-pages', 'fah_render_page_sections', 2 );
 }, 20 );
 
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
@@ -127,11 +130,12 @@ function fah_render_page_sections() {
 	$site = untrailingslashit( (string) fah_next_url() );
 	?>
 	<div class="wrap fah-home">
-		<h1>Page sections</h1>
+		<h1>Other pages</h1>
 		<p class="fah-lead">
-			Choose a page, then edit its text, links, lists and photos section by section. A field left empty shows the
-			website's own text (in grey), so nothing on the page is ever blank. The homepage has its own screen,
-			<a href="<?php echo esc_url( admin_url( 'admin.php?page=futurearch-home' ) ); ?>">Homepage sections</a>.
+			Choose a page, then edit its text, links, lists and photos section by section. Each field shows what the
+			website shows now; change what you need and press <strong>Save changes</strong>. To go back to the
+			website's original text for a field, empty it and save. The homepage has its own screen,
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=futurearch-home' ) ); ?>">Homepage</a>.
 		</p>
 		<?php if ( ! $all ) : ?>
 			<div class="notice notice-error"><p>This copy of the plugin has no page content bundled. Rebuild it with <code>npm run cms:plugin</code>.</p></div>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { SiteText } from "@/components/layout/SiteContent";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Closing from "@/components/sections/Closing";
@@ -13,13 +15,17 @@ import { cx, reveal } from "@/lib/classnames";
 import { getHomeSections, getPageSections, getSiteSettings, getThemes } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
-export const metadata: Metadata = {
-  title: "Our Work | FutureARCH",
-  description: "The five areas FutureARCH researches and advises on, from climate-resilient housing to housing finance.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("work");
+}
 
 export default async function WorkPage() {
-  const [themes, home, settings, { hero }] = await Promise.all([getThemes(), getHomeSections(), getSiteSettings(), getPageSections("work")]);
+  const [themes, home, settings, { hero, story, howWeWork: how, projects, gallery }] = await Promise.all([
+    getThemes(),
+    getHomeSections(),
+    getSiteSettings(),
+    getPageSections("work"),
+  ]);
   return (
     <>
       <SiteHeader current="/work" />
@@ -43,7 +49,7 @@ export default async function WorkPage() {
           </div>
         </section>
 
-        <MobileStory />
+        <MobileStory content={story} />
 
         <section className="work">
           <div className="container work-grid">
@@ -65,8 +71,12 @@ export default async function WorkPage() {
                     {t.text && <p className="text-body">{t.text}</p>}
                     <details className="ab-more">
                       <summary>
-                        <span className="ab-open">See the details</span>
-                        <span className="ab-close">Show less</span>
+                        <span className="ab-open">
+                          <SiteText group="labels" name="seeDetails" />
+                        </span>
+                        <span className="ab-close">
+          <SiteText group="labels" name="showLess" />
+        </span>
                       </summary>
                       <ul className="work-list">
                         {t.focusAreas.map((s) => (
@@ -89,8 +99,12 @@ export default async function WorkPage() {
                     {t.text && <p className="text-body">{t.text}</p>}
                     <details className="ab-more">
                       <summary>
-                        <span className="ab-open">See the details</span>
-                        <span className="ab-close">Show less</span>
+                        <span className="ab-open">
+                          <SiteText group="labels" name="seeDetails" />
+                        </span>
+                        <span className="ab-close">
+          <SiteText group="labels" name="showLess" />
+        </span>
                       </summary>
                       <ul className="work-list">
                         {t.focusAreas.map((s) => (
@@ -105,9 +119,16 @@ export default async function WorkPage() {
           </div>
         </section>
 
-        <HowWeWork />
-        <FeaturedProjects />
-        <Gallery />
+        <HowWeWork
+          title={how.title}
+          kicker={how.kicker}
+          description={how.description}
+          steps={how.steps}
+          philosophyFirst={how.philosophyFirst}
+          philosophySecond={how.philosophySecond}
+        />
+        <FeaturedProjects content={projects} />
+        <Gallery content={gallery} />
 
         <Closing section={home.closing} />
       </main>

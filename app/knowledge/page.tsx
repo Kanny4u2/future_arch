@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageShell from "@/components/blocks/PageShell";
 import { Bars, Cards, PageHero, Section } from "@/components/blocks/blocks";
 import { getPageSections, getPosts } from "@/lib/wp";
 import { highlightLargest } from "@/lib/chart";
 
-export const metadata: Metadata = {
-  title: "Knowledge Hub | FutureARCH",
-  description: "Research papers, policy briefs, working papers and accessible perspectives on sustainable development.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("knowledge");
+}
 
 /** Blueprint page 15. Collections with nothing in them stay hidden; Perspectives lists the published posts. */
-/** Collections with nothing in them stay hidden; Perspectives lists the published posts. Edited under Page sections → Knowledge Hub. */
+/** Collections with nothing in them stay hidden; Perspectives lists the published posts. Edited under Other pages → Knowledge Hub. */
 export default async function KnowledgePage() {
   const [posts, { hero, types, data, perspectives }] = await Promise.all([getPosts(), getPageSections("knowledge")]);
   return (

@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import FloatingActions from "@/components/layout/FloatingActions";
+import { SiteContentProvider } from "@/components/layout/SiteContent";
+import { getPageSections } from "@/lib/wp";
+import { pageMetadata } from "@/lib/seo";
 import "@/styles/index.css";
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Anton&display=swap";
 
-export const metadata: Metadata = {
-  title: "FutureARCH: research into action for people, places and planet",
-  description:
-    "FutureARCH is a UK-based initiative connecting research, policy and international cooperation for sustainable human settlements.",
-  icons: {
+const ICONS: Metadata["icons"] = {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -17,12 +16,18 @@ export const metadata: Metadata = {
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
     apple: "/apple-touch-icon.png",
-  },
 };
+
+/** Homepage title and description (also the default for any page without its own): Site-wide → Search engines. */
+export async function generateMetadata(): Promise<Metadata> {
+  return { ...(await pageMetadata("home")), icons: ICONS };
+}
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0f1a14" };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // header, footer, floating buttons and the contact form read this (FutureARCH → Other pages → Site-wide)
+  const site = await getPageSections("site");
   return (
     <html lang="en">
       <head>
@@ -38,11 +43,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        {children}
-        <FloatingActions />
+        <SiteContentProvider value={site}>
+          <a className="skip-link" href="#main">
+            {site.header.skipLink}
+          </a>
+          {children}
+          <FloatingActions />
+        </SiteContentProvider>
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 <?php
 /**
- * FutureARCH → Homepage sections: every homepage section's text, links, lists and images.
+ * FutureARCH → Homepage: every homepage section's text, links, lists and images.
  *
  * The website ships with its own content (content/home-sections.ts, bundled here as data/content.json →
  * homeSections). This screen stores only the edits, as one JSON document in the option below, and the website
@@ -120,8 +120,21 @@ add_action( 'admin_post_fah_save_home', function () {
 /* ------------------------------------------------------------------ the screen */
 
 add_action( 'admin_menu', function () {
-	add_submenu_page( 'futurearch', 'Homepage sections', 'Homepage sections', 'edit_pages', 'futurearch-home', 'fah_render_home_sections', 1 );
+	add_submenu_page( 'futurearch', 'Homepage', 'Homepage', 'edit_pages', 'futurearch-home', 'fah_render_home_sections', 1 );
 }, 20 );
+
+/*
+ * The old Home page screen (a few fields for the hero, "Who we are" and the closing band) is replaced by this
+ * one. Anyone who opens it, from Pages or an old bookmark, lands here instead, so there is one homepage editor.
+ */
+add_action( 'load-post.php', function () {
+	$id   = (int) ( $_GET['post'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification
+	$home = get_page_by_path( 'home' );
+	if ( $home && $id === (int) $home->ID ) {
+		wp_safe_redirect( admin_url( 'admin.php?page=futurearch-home' ) );
+		exit;
+	}
+} );
 
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	if ( false === strpos( $hook, 'futurearch-home' ) ) {
@@ -137,11 +150,11 @@ function fah_render_home_sections() {
 	$site     = untrailingslashit( (string) fah_next_url() );
 	?>
 	<div class="wrap fah-home">
-		<h1>Homepage sections</h1>
+		<h1>Homepage</h1>
 		<p class="fah-lead">
-			Edit any text, link, list or photo on the homepage, section by section. A field left empty shows the
-			website's own text (in grey), so nothing on the page is ever blank. Press <strong>Save changes</strong>;
-			the website shows the change on its next page load.
+			Every text, link, list and photo on the homepage, section by section. Each field shows what the website
+			shows now: change what you need and press <strong>Save changes</strong>; the website shows it on its next
+			page load. To go back to the website's original text for a field, empty it and save.
 		</p>
 		<?php if ( ! empty( $_GET['saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 			<div class="notice notice-success is-dismissible"><p>Saved. The homepage will show your changes on its next load.</p></div>

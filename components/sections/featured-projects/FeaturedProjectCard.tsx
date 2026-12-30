@@ -1,34 +1,38 @@
 import WithArrow from "@/components/ui/WithArrow";
-import { FEATURED_PROJECT as p, projectHref } from "@/content/projects";
+import type { PageSections } from "@/content/page-sections";
 import ProjectLocation from "./ProjectLocation";
 
-/** Large lead card: category, name, location, key figures and a link to the project. */
-export default function FeaturedProjectCard() {
+type Featured = PageSections["work"]["projects"]["featured"];
+
+/** Large lead card: category, name, line, key figures and a link. */
+export default function FeaturedProjectCard({ project: p }: { project: Featured }) {
   return (
-    <article className="fp-featured reveal zoom" data-cat={p.dataCat}>
-      <img
-        loading="lazy"
-        decoding="async"
-        src={p.image.src}
-        alt={p.image.alt}
-        width={p.image.width}
-        height={p.image.height}
-        style={{ objectPosition: "center 33%" }}
-      />
-      <span className="fp-pill">{p.category}</span>
+    <article className="fp-featured reveal zoom">
+      {p.image && (
+        <img
+          loading="lazy"
+          decoding="async"
+          src={p.image}
+          alt={p.alt}
+          width={1200}
+          height={1600}
+          style={{ objectPosition: "center 33%" }}
+        />
+      )}
+      {p.category && <span className="fp-pill">{p.category}</span>}
       <div className="fp-feat-body">
         <h3>{p.name}</h3>
         <ProjectLocation location={p.location} />
         <dl className="fp-feat-stats">
-          {p.stats.map((s) => (
-            <div key={s.label}>
+          {p.stats.map((s, i) => (
+            <div key={s.label + i}>
               <dt>{s.label}</dt>
               <dd>{s.value}</dd>
             </div>
           ))}
         </dl>
-        <a href={projectHref(p.slug)} className="btn btn-primary fp-feat-btn">
-          <WithArrow>Read more</WithArrow>
+        <a href={p.href} className="btn btn-primary fp-feat-btn">
+          <WithArrow>{p.button}</WithArrow>
         </a>
       </div>
     </article>

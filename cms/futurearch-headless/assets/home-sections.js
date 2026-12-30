@@ -1,4 +1,4 @@
-/* FutureARCH → Homepage sections.
+/* FutureARCH → Homepage.
  * Builds the form from the website's own homepage content (data-defaults): one tab per section, a text box per
  * field, an image picker for photos, and add / remove / reorder for lists. Only what an editor changes is saved
  * (data-values); empty fields show the website's text as grey placeholder and fall back to it on the site. */
@@ -27,6 +27,25 @@
     goals: "Global Goals",
     closing: "Closing band",
     cycle: "Six-stage cycle",
+    header: "Header menu",
+    footer: "Footer",
+    floating: "Floating buttons",
+    contactForm: "Contact form",
+    seo: "Search engines",
+    story: "Phone story",
+    howWeWork: "How We Work",
+    projects: "Find out more",
+    record: "Event record",
+    pastLabel: "Event labels",
+    intro: "Introduction",
+    headings: "Headings",
+    founder: "Founder photo",
+    band: "Photo band",
+    contribute: "What we contribute",
+    details: "Founder details",
+    countries: "Where we work",
+    list: "Article list",
+    publication: "Book review",
     labels: "Shared labels",
     evidence: "Featured evidence",
     types: "Resource types",
@@ -60,7 +79,12 @@
     research: "Chart values are percentages from 0 to 100.",
     hero: "The top of the page.",
     cycle: "The ring holds six stages: keep it at six.",
-    labels: "Words used on all seven pillar pages.",
+    labels: DEFAULTS.seo ? "Small words used across the site." : "Words used on all seven pillar pages.",
+    seo: "The title shown in the browser tab and in search results, and the short description search engines show under it.",
+    contactForm: "Each topic's link code is what links use to pick it, e.g. /contact?topic=research. Leave it empty for topics nobody links to.",
+    record: "Write each event's status exactly as the completed or proposed word above.",
+    story: "Shown on phones only, under the Our Work banner.",
+    projects: "The cards link to topics on this site.",
     gallery: "Shown on the Events and Work With Us pages.",
   };
   // the homepage hero has the four theme labels; inner-page heroes do not
@@ -109,6 +133,53 @@
     date: "Date",
     place: "Place",
     name: "Name",
+    menu: "Menu links",
+    skipLink: "Skip link (for keyboard users)",
+    columns: "Link columns",
+    links: "Links",
+    contactTitle: "Contact heading",
+    privacyLabel: "Privacy link text",
+    supportLabel: "Support button text",
+    supportHref: "Support button link",
+    whatsappMessage: "WhatsApp opening message",
+    code: "Link code (?topic=)",
+    home: "Homepage",
+    about: "About",
+    leadership: "Leadership",
+    academy: "Academy",
+    blog: "Blog",
+    contact: "Contact",
+    donate: "Support Our Mission",
+    events: "Events",
+    "global-dialogue": "Global Dialogue",
+    "global-engagement": "Global Engagement",
+    knowledge: "Knowledge Hub",
+    "our-approach": "Our Approach",
+    "our-focus": "Our Focus",
+    privacy: "Privacy Notice",
+    research: "Research",
+    sdg: "SDGs",
+    "work-with-us": "Work With Us",
+    work: "Our Work",
+    hintGuided: "Hint while scrolling",
+    hintSwipe: "Hint when swiping",
+    endLabel: "Last card link text",
+    endHref: "Last card link",
+    philosophyFirst: "Closing line, bold part",
+    philosophySecond: "Closing line, rest",
+    filters: "Topic buttons",
+    featured: "Large card",
+    stats: "Figures",
+    allLabel: "Show-all button",
+    past: "Past event label",
+    upcoming: "Upcoming event label",
+    authors: "Authors",
+    cover: "Cover image",
+    coverAlt: "Cover description (for screen readers)",
+    subtitle: "Subtitle",
+    empty: "Text when there are no posts",
+    posted: "Before the date",
+    readLabel: "Link text",
     centreTitle: "Centre heading",
     centreLines: "Centre lines",
     stages: "Stages",
@@ -180,8 +251,13 @@
       : el("input", { type: typeof def === "number" ? "number" : "text", step: typeof def === "number" ? "any" : undefined, class: "regular-text" });
     input.dataset.key = key;
     input.dataset.kind = typeof def === "number" ? "number" : "text";
-    input.placeholder = def === "" || def === undefined ? "" : String(def);
-    input.value = val === undefined || val === null ? "" : String(val);
+    // the field shows what the website shows now: the saved edit, or else the website's own text.
+    // That own text is kept as the default (and as the grey hint when the field is emptied), and a value
+    // equal to it is not saved, so later updates to the website's text still come through.
+    const own = def === "" || def === undefined || def === null ? "" : String(def);
+    input.dataset.default = own;
+    input.placeholder = own;
+    input.value = val === undefined || val === null || val === "" ? own : String(val);
     return el("label", { class: "fah-h-field" }, [el("span", { class: "fah-h-label", text: words(key) }), input]);
   }
 
@@ -189,7 +265,8 @@
     const input = el("input", { type: "text", class: "regular-text fah-h-img-url", placeholder: def || "" });
     input.dataset.key = key;
     input.dataset.kind = "text";
-    input.value = val || "";
+    input.dataset.default = def || "";
+    input.value = val || def || "";
     const img = el("img", { class: "fah-h-img-preview", alt: "" });
     const show = () => {
       const src = preview(input.value || def);
@@ -213,7 +290,7 @@
     });
     const reset = el("button", { type: "button", class: "button-link", text: "Use the website's image" });
     reset.addEventListener("click", () => {
-      input.value = "";
+      input.value = def || "";
       show();
     });
     return el("div", { class: "fah-h-field fah-h-image" }, [
@@ -305,7 +382,8 @@
       return out;
     }
     const raw = node.value.trim();
-    if (raw === "") return undefined;
+    // empty, or still the website's own text: not an edit
+    if (raw === "" || raw === (node.dataset.default || "").trim()) return undefined;
     return kind === "number" ? Number(raw) : raw;
   }
 

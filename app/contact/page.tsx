@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ContactForm from "@/components/sections/ContactForm";
@@ -6,10 +7,9 @@ import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { telHref } from "@/lib/maps";
 import { getPageSections, getSiteSettings } from "@/lib/wp";
 
-export const metadata: Metadata = {
-  title: "Contact | FutureARCH",
-  description: "Collaborate with FutureARCH on research, policy and practical solutions. Email, call or send a message.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("contact");
+}
 
 export default async function ContactPage() {
   const [settings, { panel }] = await Promise.all([getSiteSettings(), getPageSections("contact")]);

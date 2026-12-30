@@ -7,7 +7,7 @@ type Gallery = PageSections["visits"]["gallery"];
 /**
  * A simple photographic record of visits and meetings (Revision Brief, 29 Dec 2026):
  * the photographs as supplied, each with a short caption, a reserved space while a set is still to come,
- * and published references. Edited under WordPress → FutureARCH → Page sections → Visits gallery.
+ * and published references. Edited under WordPress → FutureARCH → Other pages → Visits gallery.
  */
 export default function EngagementGallery({ id = "visits", content = PAGE_SECTIONS.visits.gallery }: { id?: string; content?: Gallery }) {
   const photos = content.photos.filter((v) => v.src);

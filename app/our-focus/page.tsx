@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageShell from "@/components/blocks/PageShell";
 import { Note, PageHero, Section, SupportBand, ThemeLine } from "@/components/blocks/blocks";
 import { PillarCards, PillarHub } from "@/components/blocks/diagrams";
 import { getPageSections } from "@/lib/wp";
 
-export const metadata: Metadata = {
-  title: "Our Focus | FutureARCH",
-  description:
-    "Seven pillars. One shared future. Our interconnected research pillars bring together people, places and the planet, translating knowledge into policy and practical solutions.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("our-focus");
+}
 
-/** Text, pillar rows and the support band are edited in WordPress → FutureARCH → Page sections → Our Focus. */
+/** Text, pillar rows and the support band are edited in WordPress → FutureARCH → Other pages → Our Focus. */
 export default async function OurFocusPage() {
   const { hero, pillars, theme, support } = await getPageSections("our-focus");
   return (

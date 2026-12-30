@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageShell from "@/components/blocks/PageShell";
 import { Actions, Bars, PageHero, Section, Status } from "@/components/blocks/blocks";
 import { getPageSections } from "@/lib/wp";
 import { highlightLargest } from "@/lib/chart";
 import { titleCase } from "@/lib/title-case";
 
-export const metadata: Metadata = {
-  title: "Research & Policy | FutureARCH",
-  description: "Research and policy advice for safer, affordable homes and climate-resilient communities.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("research");
+}
 
-/** Edited in WordPress → FutureARCH → Page sections → Research. */
+/** Edited in WordPress → FutureARCH → Other pages → Research. */
 export default async function ResearchPage() {
   const { hero, evidence, programmes } = await getPageSections("research");
   return (

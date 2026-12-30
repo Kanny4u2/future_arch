@@ -1,33 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { SendIcon } from "@/components/icons/ui";
-
-const TOPICS = [
-  "Collaboration enquiry",
-  "I have a question",
-  "Working together",
-  "Research",
-  "Policy",
-  "Events",
-  "Training",
-  "UK International Summer School 2027",
-  "Support Our Mission: funding and sponsorship",
-  "Membership",
-  "Speaking and events",
-  "Other",
-];
-
-/** ?topic= values used by links across the site, mapped to a topic above. */
-const TOPIC_PARAM: Record<string, string> = {
-  "working-together": "Collaboration enquiry",
-  research: "Research",
-  policy: "Policy",
-  events: "Events",
-  training: "Training",
-  "summer-school": "UK International Summer School 2027",
-  support: "Support Our Mission: funding and sponsorship",
-};
+import { useSite } from "@/components/layout/SiteContent";
 
 /** Opens the visitor's email app with the message ready to send. */
 export default function ContactForm({ email }: { email: string }) {
@@ -36,15 +11,20 @@ export default function ContactForm({ email }: { email: string }) {
   const [draft, setDraft] = useState("");
   const topicRef = useRef<HTMLSelectElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  // labels and topics are edited under FutureARCH → Other pages → Site-wide → Contact form
+  const { contactForm: t } = useSite();
+  const topics = useMemo(() => t.topics.filter((x) => x.label), [t.topics]);
 
   // links like /contact?topic=summer-school&about=… choose the topic and start the message for the visitor
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const t = TOPIC_PARAM[q.get("topic") ?? ""];
-    if (t && topicRef.current) topicRef.current.value = t;
+    // ?topic=research picks the topic whose code is "research"
+    const code = q.get("topic") ?? "";
+    const match = code ? topics.find((x) => x.code === code) : undefined;
+    if (match && topicRef.current) topicRef.current.value = match.label;
     const about = q.get("about");
     if (about && messageRef.current && !messageRef.current.value) messageRef.current.value = `About: ${about}\n\n`;
-  }, []);
+  }, [topics]);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -69,56 +49,51 @@ export default function ContactForm({ email }: { email: string }) {
   return (
     <form className="cf" onSubmit={onSubmit}>
       <label className="cf-field">
-        <span>Name</span>
-        <input name="name" type="text" placeholder="Your name" autoComplete="name" required />
+        <span>{t.nameLabel}</span>
+        <input name="name" type="text" placeholder={t.namePlaceholder} autoComplete="name" required />
       </label>
       <label className="cf-field">
-        <span>Email</span>
-        <input name="email" type="email" placeholder="you@example.com" autoComplete="email" required />
+        <span>{t.emailLabel}</span>
+        <input name="email" type="email" placeholder={t.emailPlaceholder} autoComplete="email" required />
       </label>
       <label className="cf-field">
-        <span>Organisation (for institutional enquiries)</span>
-        <input
-          name="organisation"
-          type="text"
-          placeholder="University, council, company…"
-          autoComplete="organization"
-        />
+        <span>{t.organisationLabel}</span>
+        <input name="organisation" type="text" placeholder={t.organisationPlaceholder} autoComplete="organization" />
       </label>
       <label className="cf-field">
-        <span>Country (optional)</span>
-        <input name="country" type="text" placeholder="United Kingdom" autoComplete="country-name" />
+        <span>{t.countryLabel}</span>
+        <input name="country" type="text" placeholder={t.countryPlaceholder} autoComplete="country-name" />
       </label>
       <label className="cf-field cf-full">
-        <span>Phone (optional)</span>
+        <span>{t.phoneLabel}</span>
         <input name="phone" type="tel" placeholder="+44…" autoComplete="tel" />
       </label>
       <label className="cf-field cf-full">
-        <span>What is it about?</span>
-        <select ref={topicRef} name="topic" defaultValue={TOPICS[0]}>
-          {TOPICS.map((t) => (
-            <option key={t}>{t}</option>
+        <span>{t.topicLabel}</span>
+        <select ref={topicRef} name="topic" defaultValue={topics[0]?.label}>
+          {topics.map((x, i) => (
+            <option key={x.label + i}>{x.label}</option>
           ))}
         </select>
       </label>
       <label className="cf-field cf-full">
-        <span>Message</span>
+        <span>{t.messageLabel}</span>
         <textarea
           ref={messageRef}
           name="message"
           rows={7}
-          placeholder="What challenge would you like to discuss?"
+          placeholder={t.messagePlaceholder}
           required
         />
       </label>
       <div className="cf-actions cf-full">
         <button type="submit" className="btn btn-primary">
           <SendIcon />
-          Send message
+          {t.sendLabel}
         </button>
         <p className="cf-note">
-          {"This opens your email app with the message ready to send. See our "}
-          <a href="/privacy">Privacy Notice</a>.
+          {`${t.note} `}
+          <a href="/privacy">{t.privacyLabel}</a>.
         </p>
       </div>
       {sent && (

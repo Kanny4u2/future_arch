@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageShell from "@/components/blocks/PageShell";
 import { Actions, Cards, Flow, PageHero, Section, Status } from "@/components/blocks/blocks";
 import { getPageSections } from "@/lib/wp";
 
-export const metadata: Metadata = {
-  title: "FutureARCH Academy | FutureARCH",
-  description:
-    "Knowledge into capability: proposed learning opportunities, including the UK International Summer School 2027.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("academy");
+}
 
 /**
  * Blueprint page 16. Courses show only once dates, trainers, fees and accreditation are verified;
- * nothing here implies an approved qualification or awarding-body status. Edited under Page sections → Academy.
+ * nothing here implies an approved qualification or awarding-body status. Edited under Other pages → Academy.
  */
 export default async function AcademyPage() {
   const { hero, learning, summer, how } = await getPageSections("academy");

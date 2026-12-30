@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Aiser from "@/components/sections/aiser/Aiser";
@@ -10,17 +11,16 @@ import { cx, reveal } from "@/lib/classnames";
 import { getEvents, getHomeSections, getPageSections, getSiteSettings } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
-export const metadata: Metadata = {
-  title: "Events | FutureARCH",
-  description: "Connecting international expertise, research and policy dialogue to address shared development challenges.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("events");
+}
 
 const EVENT_PHOTOS = ["/images/gallery/working-session.webp", "/images/gallery/wuf13-partners.webp"];
 
 const TODAY = new Date().toISOString().slice(0, 10);
 
 export default async function EventsPage() {
-  const [EVENTS, home, settings, { hero }, { gallery }] = await Promise.all([
+  const [EVENTS, home, settings, { hero, pastLabel, record }, { gallery }] = await Promise.all([
     getEvents(),
     getHomeSections(),
     getSiteSettings(),
@@ -67,7 +67,7 @@ export default async function EventsPage() {
                       <span className="event-month">{rest[1]}</span>
                     </div>
                     <div className="event-body">
-                      <span className="event-meta">{`${e.format} · ${e.iso < TODAY ? "Past event" : "Upcoming"}`}</span>
+                      <span className="event-meta">{`${e.format} · ${e.iso < TODAY ? pastLabel.past : pastLabel.upcoming}`}</span>
                       <h2 className="heading-card">{titleCase(e.title)}</h2>
                       {e.role && <p className="event-role">{e.role}</p>}
                       <p className="text-body">{e.text}</p>
@@ -80,7 +80,7 @@ export default async function EventsPage() {
           </div>
         </section>
         <EngagementGallery content={gallery} />
-        <Aiser />
+        <Aiser content={record} />
         <Closing section={home.closing} />
       </main>
       <SiteFooter settings={settings} />

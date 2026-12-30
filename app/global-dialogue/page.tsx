@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageShell from "@/components/blocks/PageShell";
 import { Actions, Cards, Flow, PageHero, Section } from "@/components/blocks/blocks";
 import { getPageSections } from "@/lib/wp";
 
-export const metadata: Metadata = {
-  title: "Global Dialogue | FutureARCH",
-  description:
-    "Conversations that lead somewhere: policy, research and professional perspectives on practical development challenges.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("global-dialogue");
+}
 
 /** Blueprint page 14. The 2027 summit stays "proposed" until dates, venue and participation are confirmed. */
 export default async function GlobalDialoguePage() {

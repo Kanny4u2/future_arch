@@ -1,12 +1,18 @@
 /**
  * Every editable piece of the inner pages, page by page and section by section: text, links, lists and images.
- * These are the defaults. WordPress (FutureARCH → Page sections) stores edits on top of them and lib/wp.ts merges
+ * These are the defaults. WordPress (FutureARCH → Other pages) stores edits on top of them and lib/wp.ts merges
  * the two (lib/merge-content.ts), so an empty field in WordPress always falls back to the value here.
  * Only content lives here; layout and design stay in the page components. The homepage is content/home-sections.ts.
  */
 import { METHOD_STAGES, PILLARS, PROGRAMMES, SUPPORT, THEME_LINE } from "./focus";
 import { FEATURED_EVIDENCE, BUILDINGS_ENERGY, RESEARCH_ITEMS, RESOURCE_TYPES } from "./research";
 import { VISITS, VISITS_PENDING, VISIT_REFERENCES } from "./engagement";
+import { SITE_SECTIONS } from "./site-sections";
+import { WHY_REASONS } from "./how-we-work";
+import { FEATURED_PROJECT, PROJECT_CARDS, PROJECT_FILTERS, projectHref } from "./projects";
+import { GALLERY } from "./gallery";
+import { EVENTS as EVENT_RECORD } from "./aiser";
+import { CLIENTS } from "./clients";
 
 type Link = { label: string; href: string };
 
@@ -51,6 +57,9 @@ const programmes = () =>
   }));
 
 export const PAGE_SECTIONS = {
+  /** header, footer, floating buttons, contact form and shared labels, on every page */
+  site: SITE_SECTIONS,
+
   "our-approach": {
     hero: {
       eyebrow: "Our approach",
@@ -82,7 +91,12 @@ export const PAGE_SECTIONS = {
       title: "Explore All Seven Pillars",
       hubTitle: "FutureARCH",
       hubText: "People, places and planet",
-      items: PILLARS.map((p) => ({ name: p.name, caption: p.caption, image: p.side.src, href: `/our-focus/${p.slug}` })),
+      items: PILLARS.map((p) => ({
+        name: p.name,
+        caption: p.caption,
+        image: p.side.src,
+        href: `/our-focus/${p.slug}`,
+      })),
       note: "The pillars show how the themes connect, not how much weight each one carries.",
     },
     theme: { line: THEME_LINE, label: "Our founding principle" },
@@ -128,7 +142,10 @@ export const PAGE_SECTIONS = {
       eyebrow: "Featured research",
       title: FEATURED_EVIDENCE.title,
       lead: FEATURED_EVIDENCE.lead,
-      photo: { src: "/images/donate/flood-rescue.webp", alt: "Rescue workers wading through a flooded residential street" },
+      photo: {
+        src: "/images/donate/flood-rescue.webp",
+        alt: "Rescue workers wading through a flooded residential street",
+      },
       chartLabel: FEATURED_EVIDENCE.chart.label,
       rows: chartRows(FEATURED_EVIDENCE.chart.rows),
       source: FEATURED_EVIDENCE.chart.source,
@@ -198,7 +215,10 @@ export const PAGE_SECTIONS = {
     learning: {
       eyebrow: "Learning",
       title: "Three ways to learn with us",
-      photo: { src: "/images/gallery/working-session.webp", alt: "Professionals in a working session around a meeting table" },
+      photo: {
+        src: "/images/gallery/working-session.webp",
+        alt: "Professionals in a working session around a meeting table",
+      },
       cards: [
         { title: "Professional learning", text: "Construction, building safety, sustainability" },
         { title: "Academic exchange", text: "Guest lectures, seminars and research dialogue" },
@@ -213,7 +233,10 @@ export const PAGE_SECTIONS = {
       body: "Lectures, practical workshops, laboratory training, industry visits and research exposure. Programmes are marked proposed until dates, host institution, fees and academic provision are confirmed.",
       actions: [
         { label: "Register Your Interest for 2027", href: "/contact?topic=summer-school" },
-        { label: "Download the Expression of Interest Form", href: "/downloads/FutureARCH-UK-Summer-School-2027-Expression-of-Interest.docx" },
+        {
+          label: "Download the Expression of Interest Form",
+          href: "/downloads/FutureARCH-UK-Summer-School-2027-Expression-of-Interest.docx",
+        },
       ],
       topicsTitle: "Topics",
       topics: [
@@ -256,7 +279,10 @@ export const PAGE_SECTIONS = {
     partners: {
       eyebrow: "Who we work with",
       title: "Four kinds of partner",
-      photo: { src: "/images/site/man-hivis-completed-housing-street.webp", alt: "A site manager in hi-vis on a street of newly built homes" },
+      photo: {
+        src: "/images/site/man-hivis-completed-housing-street.webp",
+        alt: "A site manager in hi-vis on a street of newly built homes",
+      },
       cards: [
         { title: "Government & development institutions", text: "Evidence, policy questions and pilot feasibility" },
         { title: "Universities & researchers", text: "Comparative research and academic exchange" },
@@ -384,7 +410,10 @@ export const PAGE_SECTIONS = {
     structure: {
       eyebrow: "How each event works",
       title: "Before, During and After",
-      photo: { src: "/images/theme/cop31-sign-antalya.webp", alt: "The COP31 sign at the climate conference in Antalya" },
+      photo: {
+        src: "/images/theme/cop31-sign-antalya.webp",
+        alt: "The COP31 sign at the climate conference in Antalya",
+      },
       steps: [
         { title: "Before", text: "Topic, programme, confirmed speakers" },
         { title: "During", text: "Materials and consented photographs" },
@@ -469,6 +498,24 @@ export const PAGE_SECTIONS = {
       lead: "Connecting international expertise, research and policy dialogue to address shared development challenges.",
       photo: "/images/gallery/wuf13-delegation.webp",
     },
+    /** the event list itself is edited under Events */
+    pastLabel: { past: "Past event", upcoming: "Upcoming" },
+    record: {
+      title: "All our events",
+      lead: "What we have done so far, and what we hope to do next.",
+      actions: [
+        { label: "Read about them", href: "/blog" },
+        { label: "Ask us about an event", href: "/contact" },
+      ],
+      doneLabel: "Events done",
+      proposedLabel: "Proposed",
+      datesLabel: "Proposed dates",
+      dates: "2–3 April 2027",
+      completedStatus: "Completed",
+      proposedStatus: "Proposed",
+      /** status: write the completed or proposed status word exactly as above */
+      items: EVENT_RECORD.map((e) => ({ name: e.name, detail: e.detail, status: e.status as string })),
+    },
   },
 
   work: {
@@ -477,6 +524,206 @@ export const PAGE_SECTIONS = {
       accent: "work",
       lead: "Five areas where research and policy advice help make homes and communities safer, more affordable and more resilient. We do not build homes.",
       photo: "/images/gallery/working-session.webp",
+    },
+    /** phones only: the guided story under the banner. The theme cards are edited under Our Work themes. */
+    story: {
+      title: "From Housing Policy to",
+      accent: "Sustainable Human Settlements",
+      lead: "Translating housing policy into safe, adequate, affordable and resilient communities.",
+      hintGuided: "Keep scrolling through the build",
+      hintSwipe: "Swipe through the build",
+      steps: [
+        {
+          image: "/images/site/concrete-slab-foundation-landscape.webp",
+          alt: "A bare plot with a concrete slab ready",
+          line: "Land, Planning and Enabling Infrastructure",
+        },
+        {
+          image: "/images/site/foundation-groundworks-jcb-workers.webp",
+          alt: "Workers and an excavator laying foundations",
+          line: "Resilient Infrastructure and Sustainable Housing Foundations",
+        },
+        {
+          image: "/images/site/brick-shell-scaffold-heras-fence.webp",
+          alt: "Brick walls rising inside scaffolding",
+          line: "Sustainable Construction and Building Standards",
+        },
+        {
+          image: "/images/site/plot-3-house-for-sale.webp",
+          alt: "A finished family home",
+          line: "Delivering Adequate and Affordable Housing",
+        },
+        {
+          image: "/images/site/man-hivis-completed-housing-street.webp",
+          alt: "A FutureARCH team member on a finished housing street",
+          line: "Inclusive, Safe and Resilient Human Settlements",
+        },
+      ],
+      endLabel: "See what we advise on",
+      endHref: "#housing",
+    },
+    howWeWork: {
+      title: "How We Work",
+      kicker: "From Research to Policy and Practical Action",
+      description:
+        "We connect evidence, expertise and international cooperation to develop practical solutions for people, places and the planet.",
+      steps: WHY_REASONS.map((r) => ({ title: r.title, body: r.body, photo: r.photo })),
+      philosophyFirst: "We know the problem.",
+      philosophySecond: "Let’s find the solution and implement it.",
+    },
+    projects: {
+      title: "Find out more",
+      lead: "Pick a topic.",
+      filters: PROJECT_FILTERS.map((f) => ({ label: f.label, href: f.href })),
+      featured: {
+        name: FEATURED_PROJECT.name,
+        category: FEATURED_PROJECT.category,
+        location: FEATURED_PROJECT.location,
+        image: FEATURED_PROJECT.image.src,
+        alt: FEATURED_PROJECT.image.alt,
+        href: projectHref(FEATURED_PROJECT.slug),
+        button: "Read more",
+        stats: FEATURED_PROJECT.stats.map((x) => ({ label: x.label, value: x.value })),
+      },
+      cards: PROJECT_CARDS.map((p) => ({
+        name: p.name,
+        category: p.category,
+        location: p.location,
+        image: p.image.src,
+        alt: p.image.alt,
+        href: projectHref(p.slug),
+      })),
+    },
+    gallery: {
+      title: "Global Engagement",
+      accent: "& Field Insights",
+      lead: "Events we went to and building sites we visited.",
+      allLabel: "All",
+      /** the filter buttons are made from the categories used below */
+      photos: GALLERY.map((g) => ({ image: g.src, alt: g.alt, caption: g.caption, category: g.category as string })),
+    },
+  },
+
+  about: {
+    /** the founder's profile, vision and mission texts are edited under About page */
+    hero: { title: "About", accent: "FutureARCH", photo: "/images/gallery/wuf13-partners.webp" },
+    intro: {
+      eyebrow: "People, places and planet",
+      title: "Research, policy and international cooperation",
+      lead: "FutureARCH is a UK-based initiative connecting research, policy and international cooperation for sustainable human settlements.",
+      visionTitle: "Our vision",
+      visionText:
+        "Safe, adequate and affordable homes within resilient communities and a protected natural environment.",
+      missionTitle: "Our mission",
+      missionText:
+        "Connect research, policy and international cooperation across seven pillars, from understanding the challenge to supporting implementation.",
+    },
+    theme: { line: THEME_LINE, label: "Our founding principle" },
+    headings: {
+      wantTitle: "What we",
+      wantAccent: "want",
+      founderTitle: "Who runs",
+      founderAccent: "FutureARCH",
+      supportTitle: "How we",
+      supportAccent: "support",
+      detailsTitle: "More about",
+      detailsAccent: "Dr Sindhu",
+    },
+    founder: { photo: "/images/founder-portrait.webp" },
+    band: {
+      photos: [
+        {
+          image: "/images/gallery/working-session.webp",
+          alt: "People in a working session around a meeting table",
+          caption: "Working session",
+        },
+        {
+          image: "/images/gallery/wuf13-delegation.webp",
+          alt: "FutureARCH delegation at the World Urban Forum",
+          caption: "World Urban Forum, Baku",
+        },
+        { image: "/images/theme/cop31-venue-hall.webp", alt: "Inside the COP31 venue", caption: "Inside COP31" },
+        {
+          image: "/images/theme/cop31-expo-tower.webp",
+          alt: "The Expo tower at the COP31 venue in Antalya",
+          caption: "COP31, Antalya",
+        },
+      ],
+    },
+    contribute: {
+      eyebrow: "What we contribute",
+      title: "Research, policy and cooperation",
+      photo: {
+        src: "/images/theme/group-photo-unlabelled.webp",
+        alt: "A large group of delegates together outside a conference venue",
+      },
+      cards: [
+        { title: "Research", text: "Evidence and comparative learning" },
+        { title: "Policy", text: "Recommendations decision-makers can use" },
+        { title: "Cooperation", text: "Expert dialogue and practical exploration" },
+      ],
+      links: [
+        {
+          title: "Our approach",
+          text: "We know the problem. Find the solution. Implement it. Six connected stages turn evidence into practical action.",
+          href: "/our-approach",
+          cta: "Our approach",
+        },
+        {
+          title: "Leadership & governance",
+          text: "Expertise with accountability: research, professional practice and public-policy experience.",
+          href: "/about/leadership",
+          cta: "Leadership & governance",
+        },
+      ],
+    },
+    details: {
+      qualifications: "Qualifications",
+      experience: "Work experience",
+      speaking: "Public speaking",
+      writing: "Writing",
+      events: "Events we have been part of",
+      online: "online",
+      seeAll: "See All Events",
+      team: "Our team",
+      contact: "Contact",
+      contactButton: "Collaborate With Us",
+    },
+    countries: {
+      title: "Where we work",
+      lead: "Our office is in the UK. We also work with people and join events in other countries.",
+      emergingRole: "Emerging research collaboration",
+    },
+    partners: {
+      title: "Who we",
+      accent: "work with",
+      /** the icons stay in the design, in this order */
+      items: CLIENTS.map((c) => ({ name: c.name })),
+    },
+  },
+
+  blog: {
+    hero: {
+      title: "Our",
+      accent: "blog",
+      lead: "What we have been doing and what we have learned.",
+      photo: "/images/theme/cop31-expo-tower.webp",
+    },
+    /** the articles themselves are edited under Posts */
+    list: { empty: "No posts yet. New articles will appear here.", posted: "Posted", readLabel: "Read article" },
+    publication: {
+      eyebrow: "Book review",
+      title: "From Ambition",
+      accent: "to Action",
+      subtitle: "COP28–COP30 and the Implementation Challenge: Finance, Power and National Pathways for Climate Action",
+      lead: "Countries make big climate promises at UN summits. This book looks at why so many get stuck, and how money and national plans could help.",
+      cover: "/images/theme/book-from-ambition-to-action.webp",
+      coverAlt: "Cover of From Ambition to Action by Khurram Farid Bargatt and Dr Ayesha Batool",
+      authors: [
+        { name: "Dr Ayesha Batool", role: "Co-author" },
+        { name: "Khurram Farid Bargatt", role: "Co-author" },
+      ],
+      note: "Please note: Dr Ayesha Batool, who co-wrote this book, is FutureARCH's Senior Sustainability Consultant and Certifications Lead.",
     },
   },
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Closing from "@/components/sections/Closing";
@@ -7,22 +8,26 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import WithArrow from "@/components/ui/WithArrow";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { cx, reveal } from "@/lib/classnames";
-import { getHomeSections, getPosts, getSiteSettings } from "@/lib/wp";
+import { getHomeSections, getPageSections, getPosts, getSiteSettings } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
-export const metadata: Metadata = {
-  title: "Blog | FutureARCH",
-  description: "News from FutureARCH.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("blog");
+}
 
 export default async function BlogPage() {
-  const [posts, home, settings] = await Promise.all([getPosts(), getHomeSections(), getSiteSettings()]);
+  const [posts, home, settings, { hero, list, publication }] = await Promise.all([
+    getPosts(),
+    getHomeSections(),
+    getSiteSettings(),
+    getPageSections("blog"),
+  ]);
   return (
     <>
       <SiteHeader current="/blog" />
       <main id="main">
         <section className="work-hero has-photo on-dark">
-          <img className="hero-bg hero-bg-faces" src="/images/theme/cop31-expo-tower.webp" alt="" decoding="async" />
+          {hero.photo && <img className="hero-bg hero-bg-faces" src={hero.photo} alt="" decoding="async" />}
           <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
@@ -31,10 +36,11 @@ export default async function BlogPage() {
               tone="dark"
               title={
                 <>
-                  Our <span className="accent">blog</span>
+                  {`${hero.title} `}
+                  <span className="accent">{hero.accent}</span>
                 </>
               }
-              description="What we have been doing and what we have learned."
+              description={hero.lead}
             />
           </div>
         </section>
@@ -42,7 +48,7 @@ export default async function BlogPage() {
         <section className="blog">
           <div className="container">
             {posts.length === 0 ? (
-              <p className="text-lead blog-empty">No posts yet. New articles will appear here.</p>
+              <p className="text-lead blog-empty">{list.empty}</p>
             ) : (
               <ul className="blog-grid">
                 {posts.map((p, i) => (
@@ -55,12 +61,12 @@ export default async function BlogPage() {
                       )}
                       <div className="blog-body">
                         <time className="blog-date" dateTime={p.iso}>
-                          {`Posted ${p.date}`}
+                          {`${list.posted} ${p.date}`}
                         </time>
                         <h2 className="heading-card">{titleCase(p.title)}</h2>
                         {p.excerpt && <p className="text-body">{p.excerpt}</p>}
                         <span className="txtlink blog-more">
-                          <WithArrow>Read article</WithArrow>
+                          <WithArrow>{list.readLabel}</WithArrow>
                         </span>
                       </div>
                     </a>
@@ -70,7 +76,7 @@ export default async function BlogPage() {
             )}
           </div>
         </section>
-        <Publication />
+        <Publication content={publication} />
         <Closing section={home.closing} />
       </main>
       <SiteFooter settings={settings} />

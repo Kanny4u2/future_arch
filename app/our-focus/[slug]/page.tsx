@@ -34,7 +34,7 @@ async function PillarContent({ params }: Pick<PageProps<"/our-focus/[slug]">, "p
   if (!pillar) notFound();
   const i = PILLARS.indexOf(pillar);
   const nextPillar = PILLARS[(i + 1) % PILLARS.length];
-  // text and photos edited in WordPress → FutureARCH → Page sections → Pillar pages (one tab per pillar)
+  // text and photos edited in WordPress → FutureARCH → Other pages → Pillar pages (one tab per pillar)
   const all = await getPageSections("pillar");
   const labels = all.labels;
   const p = all[pillar.slug] as PillarPage;

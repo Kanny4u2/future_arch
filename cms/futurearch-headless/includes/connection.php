@@ -66,20 +66,26 @@ foreach ( array( 'deleted_post', 'trashed_post', 'untrashed_post', 'edit_attachm
 add_action( 'admin_menu', function () {
 	add_menu_page( 'FutureARCH', 'FutureARCH', 'edit_pages', 'futurearch', 'fah_render_connection', 'dashicons-admin-site-alt3', 3 );
 	add_submenu_page( 'futurearch', 'Connection', 'Connection', 'manage_options', 'futurearch', 'fah_render_connection' );
+} );
 
-	// Direct links to the pages that hold the website's fields.
+// After Homepage and Other pages (added at priority 20), so the menu reads:
+// Connection, Homepage, Other pages, About page, Site settings, Privacy Notice.
+add_action( 'admin_menu', function () {
+
+	// Direct links to the pages that hold the website's fields. The homepage is not one of them any more:
+	// FutureARCH → Homepage (home-sections.php) edits every homepage section.
 	global $submenu;
 	foreach ( fah_field_pages() as $slug => $title ) {
-		$page = get_page_by_path( $slug );
+		$page = 'home' === $slug ? null : get_page_by_path( $slug );
 		if ( $page ) {
-			$submenu['futurearch'][] = array( $title === 'Home' ? 'Homepage' : ( 'About' === $title ? 'About page' : $title ), 'edit_pages', get_edit_post_link( $page->ID, 'raw' ) );
+			$submenu['futurearch'][] = array( 'About' === $title ? 'About page' : $title, 'edit_pages', get_edit_post_link( $page->ID, 'raw' ) );
 		}
 	}
 	$privacy = get_page_by_path( 'privacy' );
 	if ( $privacy ) {
 		$submenu['futurearch'][] = array( 'Privacy Notice', 'edit_pages', get_edit_post_link( $privacy->ID, 'raw' ) );
 	}
-} );
+}, 30 );
 
 /* ------------------------------------------------------------------ actions from the Connection screen */
 
@@ -232,7 +238,7 @@ function fah_render_connection() {
 				<?php wp_nonce_field( 'fah_replace' ); ?>
 				<input type="hidden" name="action" value="fah_replace">
 				<button class="button" type="submit">Replace with the website's current content</button>
-				<span class="description">Sets Home, Homepage sections, Page sections, About, Site settings and Events to the text and photos the website ships with, overwriting edits made here. Events the website no longer lists go to the Bin, where they can be restored.</span>
+				<span class="description">Sets Home, Homepage, Other pages, About, Site settings and Events to the text and photos the website ships with, overwriting edits made here. Events the website no longer lists go to the Bin, where they can be restored.</span>
 			</form>
 			<?php endif; ?>
 		</div>

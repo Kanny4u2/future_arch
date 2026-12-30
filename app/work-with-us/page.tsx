@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageShell from "@/components/blocks/PageShell";
 import { Actions, Cards, Flow, PageHero, Section, SupportBand } from "@/components/blocks/blocks";
 import { Programmes } from "@/components/blocks/diagrams";
 import EngagementGallery from "@/components/sections/EngagementGallery";
 import { getPageSections } from "@/lib/wp";
 
-export const metadata: Metadata = {
-  title: "Work With Us | FutureARCH",
-  description:
-    "Research and policy cooperation grounded in a specific question, shared objectives and clear responsibilities.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("work-with-us");
+}
 
 /** Blueprint page 18. No promises of consulting capacity, grant funding or partner commitments. */
-/** Blueprint page 18. No promises of consulting capacity, grant funding or partner commitments. Edited under Page sections → Work With Us. */
+/** Blueprint page 18. No promises of consulting capacity, grant funding or partner commitments. Edited under Other pages → Work With Us. */
 export default async function WorkWithUsPage() {
   const [{ hero, collaboration, partners, start, support }, { gallery }] = await Promise.all([
     getPageSections("work-with-us"),

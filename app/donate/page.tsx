@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { Cards, Section, ThemeLine, Actions } from "@/components/blocks/blocks";
-import { SUPPORT } from "@/content/focus";
 import { getPageSections, getSiteSettings } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
-export const metadata: Metadata = {
-  title: "Support Our Mission | FutureARCH",
-  description: SUPPORT.text,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("donate");
+}
 
-/** Support Our Mission: enquiries only. Every text and photo is edited under WordPress → Page sections → Support Our Mission. */
+/** Support Our Mission: enquiries only. Every text and photo is edited under WordPress → Other pages → Support Our Mission. */
 export default async function DonatePage() {
   const [settings, { hero, ways, uses, enquiry, theme }] = await Promise.all([getSiteSettings(), getPageSections("donate")]);
   return (

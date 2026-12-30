@@ -1,6 +1,6 @@
 /**
  * Every editable piece of the homepage, section by section: text, links, list items and images.
- * These are the defaults. WordPress (FutureARCH → Homepage sections) stores edits on top of them,
+ * These are the defaults. WordPress (FutureARCH → Homepage) stores edits on top of them,
  * and lib/wp.ts merges the two, so an empty field in WordPress always falls back to the value here.
  * Only content lives here; layout and design stay in the components.
  */

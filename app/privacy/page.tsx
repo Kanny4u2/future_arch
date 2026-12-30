@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -6,10 +7,9 @@ import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { getPrivacy, getSiteSettings } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
-export const metadata: Metadata = {
-  title: "Privacy Notice | FutureARCH",
-  description: "How FutureARCH handles the information you send us.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("privacy");
+}
 
 export default async function PrivacyPage() {
   const [privacy, settings] = await Promise.all([getPrivacy(), getSiteSettings()]);

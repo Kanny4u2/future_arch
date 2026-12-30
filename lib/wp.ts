@@ -189,33 +189,19 @@ export async function getHome(): Promise<HomeContent> {
 }
 
 /**
- * Every homepage section, editable in WordPress under FutureARCH → Homepage sections.
- * Layers, lowest first: the built-in content, then the older Homepage fields (Who we are, closing band),
- * then the section editor. Empty fields fall through to the layer below.
+ * Every homepage section, editable in WordPress under FutureARCH → Homepage.
+ * The built-in content (content/home-sections.ts) with the editor's changes laid over it.
  */
 export async function getHomeSections(): Promise<HomeSections> {
   "use cache";
   cacheLife("hours");
   cacheTag(WP_TAG);
   if (!WP) return HOME_SECTIONS;
-  const [home, edits] = await Promise.all([getHome(), wpHomeSections()]);
-  // only fields an editor actually changed in the older screen count, so stale starter text cannot win
-  const legacy = home === FALLBACK_HOME ? {} : {
-    who: {
-      eyebrow: `${home.who.title} ${home.who.accent}`.trim(),
-      heading: home.who.heading,
-      text: home.who.text,
-    },
-    closing: {
-      title: `${home.closing.title} ${home.closing.accent} ${home.closing.titleEnd}`.replace(/\s+/g, " ").trim(),
-      text: home.closing.text,
-    },
-  };
-  return mergeContent(mergeContent(HOME_SECTIONS, legacy), edits);
+  return mergeContent(HOME_SECTIONS, await wpHomeSections());
 }
 
 /**
- * One inner page's sections, editable in WordPress under FutureARCH → Page sections.
+ * One inner page's sections, editable in WordPress under FutureARCH → Other pages.
  * The built-in content in content/page-sections.ts, with WordPress edits laid over it.
  */
 export async function getPageSections<K extends PageKey>(page: K): Promise<PageSections[K]> {

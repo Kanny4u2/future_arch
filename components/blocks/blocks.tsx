@@ -6,6 +6,7 @@ import { SUPPORT, type Step } from "@/content/focus";
 import { PHOTO_CAPTIONS } from "@/content/photos";
 import { SDG_DISCLAIMER, SDG_LINKS, SDG_NAMES, sdgIcon } from "@/content/sdg";
 import { titleCase } from "@/lib/title-case";
+import { SiteText } from "@/components/layout/SiteContent";
 
 /*
  * Building blocks for the blueprint pages (styles/blocks.css).
@@ -315,8 +316,12 @@ export function RelatedGoals({ goals, actions }: { goals: number[]; actions?: Ac
     <div className="bp-related reveal">
       <div className="bp-related-main">
         <div className="bp-related-text">
-          <p className="eyebrow">Sustainable Development Goals</p>
-          <h3 className="heading-sub">Related global goals</h3>
+          <p className="eyebrow">
+            <SiteText group="labels" name="relatedGoalsEyebrow" />
+          </p>
+          <h3 className="heading-sub">
+            <SiteText group="labels" name="relatedGoalsTitle" />
+          </h3>
           <p className="text-body">
             This work supports {goals.length} of the 17 UN goals:{" "}
             {goals.map((n, i) => (

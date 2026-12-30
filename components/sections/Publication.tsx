@@ -1,46 +1,39 @@
+import { PAGE_SECTIONS, type PageSections } from "@/content/page-sections";
 /** Book review: a neutral reading of a book relevant to the work, cover on one side, the review on the other. */
-export default function Publication() {
+type Pub = PageSections["blog"]["publication"];
+
+/** Book review on the blog page. Edited under Other pages → Blog. */
+export default function Publication({ content: p = PAGE_SECTIONS.blog.publication }: { content?: Pub }) {
   return (
     <section className="pub" id="publication" aria-labelledby="pub-title">
       <div className="container pub-grid">
-        <figure className="pub-cover reveal">
-          <img
-            src="/images/theme/book-from-ambition-to-action.webp"
-            alt="Cover of From Ambition to Action by Khurram Farid Bargatt and Dr Ayesha Batool"
-            width="800"
-            height="1000"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
+        {p.cover && (
+          <figure className="pub-cover reveal">
+            <img src={p.cover} alt={p.coverAlt} width="800" height="1000" loading="lazy" decoding="async" />
+          </figure>
+        )}
 
         <div className="pub-text">
-          <p className="eyebrow reveal">Book review</p>
+          <p className="eyebrow reveal">{p.eyebrow}</p>
           <h2 id="pub-title" className="heading-section reveal d1">
-            From Ambition <span className="accent">to Action</span>
+            {`${p.title} `}
+            <span className="accent">{p.accent}</span>
           </h2>
-          <p className="pub-sub reveal d1">
-            COP28–COP30 and the Implementation Challenge: Finance, Power and National Pathways for Climate Action
-          </p>
-          <p className="text-lead reveal d2">
-            Countries make big climate promises at UN summits. This book looks at why so many get stuck, and how money
-            and national plans could help.
-          </p>
+          {p.subtitle && <p className="pub-sub reveal d1">{p.subtitle}</p>}
+          <p className="text-lead reveal d2">{p.lead}</p>
 
-          <dl className="pub-authors reveal d2">
-            <div>
-              <dt>Dr Ayesha Batool</dt>
-              <dd>Co-author</dd>
-            </div>
-            <div>
-              <dt>Khurram Farid Bargatt</dt>
-              <dd>Co-author</dd>
-            </div>
-          </dl>
+          {p.authors.length > 0 && (
+            <dl className="pub-authors reveal d2">
+              {p.authors.map((a, i) => (
+                <div key={a.name + i}>
+                  <dt>{a.name}</dt>
+                  <dd>{a.role}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
-          <p className="text-small pub-note reveal d3">
-            Please note: Dr Ayesha Batool, who co-wrote this book, is FutureARCH&apos;s Senior Sustainability Consultant and Certifications Lead.
-          </p>
+          {p.note && <p className="text-small pub-note reveal d3">{p.note}</p>}
         </div>
       </div>
     </section>

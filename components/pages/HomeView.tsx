@@ -39,7 +39,7 @@ function headingLine(line: string, i: number) {
 
 /**
  * The homepage. Every section's text, links, list items and images come from `sections`
- * (content/home-sections.ts, with edits from WordPress → FutureARCH → Homepage sections laid over it).
+ * (content/home-sections.ts, with edits from WordPress → FutureARCH → Homepage laid over it).
  * The layout and design of each section stay here and in the section components.
  */
 export default function HomeView({ sections = HOME_SECTIONS, themes, settings }: Props) {

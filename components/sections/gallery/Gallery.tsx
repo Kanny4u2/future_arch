@@ -3,9 +3,14 @@
 import { useState } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { cx } from "@/lib/classnames";
-import { GALLERY, GALLERY_FILTERS, type GalleryItem } from "@/content/gallery";
+import { GALLERY } from "@/content/gallery";
+import type { PageSections } from "@/content/page-sections";
 
-type Filter = (typeof GALLERY_FILTERS)[number];
+type GalleryContent = PageSections["work"]["gallery"];
+type GalleryItem = { src: string; alt: string; caption: string; category: string; width: number; height: number; focus?: string };
+
+/** Size and crop of the photos the site ships with, so they keep their shape; new photos default to landscape. */
+const KNOWN = new Map(GALLERY.map((g) => [g.src, g]));
 
 /** Repeat a list until it has at least `min` items, so a short filter result still fills a wide row. */
 const fill = <T,>(list: T[], min: number) => {
@@ -47,11 +52,19 @@ function Row({ items, reverse }: { items: { item: GalleryItem; n: number }[]; re
   );
 }
 
-/** "Our work, in pictures": filter chips over two rows that drift in opposite directions. */
-export default function Gallery() {
-  const [filter, setFilter] = useState<Filter>("All");
-  const numbered = GALLERY.map((item, i) => ({ item, n: i + 1 }));
-  const shown = numbered.filter(({ item }) => filter === "All" || item.category === filter);
+/** "Our work, in pictures": filter chips over two rows that drift in opposite directions. Edited under Other pages → Our Work. */
+export default function Gallery({ content }: { content: GalleryContent }) {
+  const items: GalleryItem[] = content.photos
+    .filter((p) => p.image)
+    .map((p) => {
+      const k = KNOWN.get(p.image);
+      return { src: p.image, alt: p.alt, caption: p.caption, category: p.category, width: k?.width ?? 1600, height: k?.height ?? 1200, focus: k?.focus };
+    });
+  // one chip per category in use, in order of first appearance, after "All"
+  const filters = [content.allLabel, ...new Set(items.map((i) => i.category).filter(Boolean))];
+  const [filter, setFilter] = useState(content.allLabel);
+  const numbered = items.map((item, i) => ({ item, n: i + 1 }));
+  const shown = numbered.filter(({ item }) => filter === content.allLabel || item.category === filter);
 
   return (
     <section className="gallery" id="gallery">
@@ -60,13 +73,14 @@ export default function Gallery() {
           tone="dark"
           title={
             <>
-              Global Engagement <span className="accent">&amp; Field Insights</span>
+              {`${content.title} `}
+              <span className="accent">{content.accent}</span>
             </>
           }
-          description="Events we went to and building sites we visited."
+          description={content.lead}
         />
         <div className="gal-filters reveal d2" role="group" aria-label="Filter gallery">
-          {GALLERY_FILTERS.map((f) => (
+          {filters.map((f) => (
             <button
               key={f}
               type="button"

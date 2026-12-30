@@ -6,13 +6,13 @@ import WithArrow from "@/components/ui/WithArrow";
 import { spaced } from "@/components/ui/spaced";
 import { useScrolled } from "@/hooks/useScrolled";
 import { cx } from "@/lib/classnames";
-import { MAIN_NAV } from "@/content/site";
-import { SUPPORT } from "@/content/focus";
+import { useSite } from "@/components/layout/SiteContent";
 
 /** Fixed top bar: logo, main menu (burger on small screens), and CTA. */
 export default function SiteHeader({ current = "/" }: { current?: string }) {
   const scrolled = useScrolled(60);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { header } = useSite();
 
   return (
     <header className={cx("nav on-dark", scrolled && "scrolled")} id="nav">
@@ -30,7 +30,7 @@ export default function SiteHeader({ current = "/" }: { current?: string }) {
           }}
         >
           {spaced(
-            MAIN_NAV,
+            header.menu,
             (link) => (
               <a
                 href={link.href}
@@ -41,13 +41,13 @@ export default function SiteHeader({ current = "/" }: { current?: string }) {
             ),
             (link) => link.label,
           )}
-          <a href="/donate" className="nav-menu-cta">
-            {SUPPORT.label}
+          <a href={header.button.href} className="nav-menu-cta">
+            {header.button.label}
           </a>
         </nav>
         <div className="nav-right">
-          <a className="btn btn-primary btn-sm nav-cta-btn" href="/donate">
-            <WithArrow>{SUPPORT.label}</WithArrow>
+          <a className="btn btn-primary btn-sm nav-cta-btn" href={header.button.href}>
+            <WithArrow>{header.button.label}</WithArrow>
           </a>
           <button
             className={cx("burger", menuOpen && "open")}

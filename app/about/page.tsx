@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { SiteText } from "@/components/layout/SiteContent";
 import type { ReactNode } from "react";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
@@ -8,23 +10,24 @@ import Countries from "@/components/sections/presence/Countries";
 import Clients from "@/components/sections/clients/Clients";
 import WithArrow from "@/components/ui/WithArrow";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
-import { getAbout, getEvents, getHomeSections, getSiteSettings } from "@/lib/wp";
+import { getAbout, getEvents, getHomeSections, getPageSections, getSiteSettings } from "@/lib/wp";
 import { Cards, Section, ThemeLine } from "@/components/blocks/blocks";
-import { THEME_LINE } from "@/content/focus";
 import { titleCase } from "@/lib/title-case";
 
-export const metadata: Metadata = {
-  title: "About Us | FutureARCH",
-  description:
-    "People, places and planet. FutureARCH is a UK-based initiative connecting research, policy and international cooperation for sustainable human settlements.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("about");
+}
 
 function More({ children }: { children: ReactNode }) {
   return (
     <details className="ab-more">
       <summary>
-        <span className="ab-open">Read more</span>
-        <span className="ab-close">Show less</span>
+        <span className="ab-open">
+          <SiteText group="labels" name="readMore" />
+        </span>
+        <span className="ab-close">
+          <SiteText group="labels" name="showLess" />
+        </span>
       </summary>
       {children}
     </details>
@@ -32,7 +35,13 @@ function More({ children }: { children: ReactNode }) {
 }
 
 export default async function AboutPage() {
-  const [about, events, home, settings] = await Promise.all([getAbout(), getEvents(), getHomeSections(), getSiteSettings()]);
+  const [about, events, home, settings, a] = await Promise.all([
+    getAbout(),
+    getEvents(),
+    getHomeSections(),
+    getSiteSettings(),
+    getPageSections("about"),
+  ]);
   const { intro, vision: VISION, mission: MISSION, founder } = about;
   const { qualifications: QUALIFICATIONS, research: RESEARCH } = founder;
   return (
@@ -40,7 +49,7 @@ export default async function AboutPage() {
       <SiteHeader current="/about" />
       <main id="main">
         <section className="work-hero has-photo on-dark">
-          <img className="hero-bg hero-bg-faces" src="/images/gallery/wuf13-partners.webp" alt="" decoding="async" />
+          {a.hero.photo && <img className="hero-bg hero-bg-faces" src={a.hero.photo} alt="" decoding="async" />}
           <div className="hero-shade" aria-hidden="true" />
           <div className="container">
             <SectionHeading
@@ -49,8 +58,8 @@ export default async function AboutPage() {
               tone="dark"
               title={
                 <>
-                  {"About "}
-                  <span className="accent">FutureARCH</span>
+                  {`${a.hero.title} `}
+                  <span className="accent">{a.hero.accent}</span>
                 </>
               }
               description={`${intro.title} ${intro.accent}`}
@@ -60,25 +69,23 @@ export default async function AboutPage() {
 
         <Section
           id="people-places-planet"
-          eyebrow="People, places and planet"
-          title="Research, policy and international cooperation"
-          lead="FutureARCH is a UK-based initiative connecting research, policy and international cooperation for sustainable human settlements."
+          eyebrow={a.intro.eyebrow}
+          title={a.intro.title}
+          lead={a.intro.lead}
         >
           <div className="bp-pair">
             <div className="reveal">
-              <h3>Our vision</h3>
-              <p>
-                Safe, adequate and affordable homes within resilient communities and a protected natural environment.
-              </p>
+              <h3>{a.intro.visionTitle}</h3>
+              <p>{a.intro.visionText}</p>
             </div>
             <div className="reveal d1">
-              <h3>Our mission</h3>
-              <p>Connect research, policy and international cooperation across seven pillars, from understanding the challenge to supporting implementation.</p>
+              <h3>{a.intro.missionTitle}</h3>
+              <p>{a.intro.missionText}</p>
             </div>
           </div>
         </Section>
 
-        <ThemeLine>{THEME_LINE}</ThemeLine>
+        <ThemeLine label={a.theme.label}>{a.theme.line}</ThemeLine>
 
         <section className="ab" id="vision">
           <div className="container">
@@ -87,8 +94,8 @@ export default async function AboutPage() {
                 align="center"
                 title={
                   <>
-                    {"What we "}
-                    <span className="accent">want</span>
+                    {`${a.headings.wantTitle} `}
+                    <span className="accent">{a.headings.wantAccent}</span>
                   </>
                 }
                 description={VISION.lead}
@@ -118,7 +125,7 @@ export default async function AboutPage() {
           <div className="container ab-founder-grid">
             <figure className="ab-founder-photo reveal">
               <img
-                src="/images/founder-portrait.webp"
+                src={a.founder.photo}
                 alt={intro.name}
                 width="625"
                 height="652"
@@ -128,8 +135,8 @@ export default async function AboutPage() {
             </figure>
             <div className="ab-founder-text">
               <h2 id="founder-title" className="heading-section reveal">
-                {"Who runs "}
-                <span className="accent">FutureARCH</span>
+                {`${a.headings.founderTitle} `}
+                <span className="accent">{a.headings.founderAccent}</span>
               </h2>
               <p className="ab-founder-name reveal d1">
                 <strong>{intro.name}</strong>
@@ -143,26 +150,11 @@ export default async function AboutPage() {
 
         <section className="ab-band" aria-label="FutureARCH at events">
           <div className="container ab-band-grid">
-            {[
-              {
-                src: "/images/gallery/working-session.webp",
-                alt: "People in a working session around a meeting table",
-                caption: "Working session",
-              },
-              {
-                src: "/images/gallery/wuf13-delegation.webp",
-                alt: "FutureARCH delegation at the World Urban Forum",
-                caption: "World Urban Forum, Baku",
-              },
-              { src: "/images/theme/cop31-venue-hall.webp", alt: "Inside the COP31 venue", caption: "Inside COP31" },
-              {
-                src: "/images/theme/cop31-expo-tower.webp",
-                alt: "The Expo tower at the COP31 venue in Antalya",
-                caption: "COP31, Antalya",
-              },
-            ].map((p, i) => (
-              <figure key={p.src} className={`ab-shot reveal d${i}`}>
-                <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+            {a.band.photos
+              .filter((p) => p.image)
+              .map((p, i) => (
+              <figure key={p.image + i} className={`ab-shot reveal d${i % 4}`}>
+                <img src={p.image} alt={p.alt} loading="lazy" decoding="async" />
                 <figcaption>{p.caption}</figcaption>
               </figure>
             ))}
@@ -176,8 +168,8 @@ export default async function AboutPage() {
                 align="center"
                 title={
                   <>
-                    {"How we "}
-                    <span className="accent">support</span>
+                    {`${a.headings.supportTitle} `}
+                    <span className="accent">{a.headings.supportAccent}</span>
                   </>
                 }
               />
@@ -204,39 +196,13 @@ export default async function AboutPage() {
 
         <Section
           id="contribute"
-          eyebrow="What we contribute"
-          title="Research, policy and cooperation"
-          photo={{
-            src: "/images/theme/group-photo-unlabelled.webp",
-            alt: "A large group of delegates together outside a conference venue",
-          }}
+          eyebrow={a.contribute.eyebrow}
+          title={a.contribute.title}
+          photo={a.contribute.photo.src ? a.contribute.photo : undefined}
           photoSide="left"
         >
-          <Cards
-            items={[
-              { title: "Research", text: "Evidence and comparative learning" },
-              { title: "Policy", text: "Recommendations decision-makers can use" },
-              { title: "Cooperation", text: "Expert dialogue and practical exploration" },
-            ]}
-          />
-          <Cards
-            cols={2}
-            className="bp-more"
-            items={[
-              {
-                title: "Our approach",
-                text: "We know the problem. Find the solution. Implement it. Six connected stages turn evidence into practical action.",
-                href: "/our-approach",
-                cta: "Our approach",
-              },
-              {
-                title: "Leadership & governance",
-                text: "Expertise with accountability: research, professional practice and public-policy experience.",
-                href: "/about/leadership",
-                cta: "Leadership & governance",
-              },
-            ]}
-          />
+          <Cards items={a.contribute.cards} />
+          <Cards cols={2} className="bp-more" items={a.contribute.links} />
         </Section>
 
         <section className="ab" id="founder-details">
@@ -245,8 +211,8 @@ export default async function AboutPage() {
               <SectionHeading
                 title={
                   <>
-                    {"More about "}
-                    <span className="accent">Dr Sindhu</span>
+                    {`${a.headings.detailsTitle} `}
+                    <span className="accent">{a.headings.detailsAccent}</span>
                   </>
                 }
                 kicker={founder.credentials}
@@ -254,7 +220,7 @@ export default async function AboutPage() {
             </div>
             <dl className="ab-facts">
               <div className="ab-card reveal">
-                <dt className="heading-card">Qualifications</dt>
+                <dt className="heading-card">{a.details.qualifications}</dt>
                 <dd>
                   <ul className="ab-chips">
                     {QUALIFICATIONS.items.map((q) => (
@@ -265,19 +231,19 @@ export default async function AboutPage() {
                 </dd>
               </div>
               <div className="ab-card reveal">
-                <dt className="heading-card">Work experience</dt>
+                <dt className="heading-card">{a.details.experience}</dt>
                 <dd>
                   <p className="text-small">{founder.experience}</p>
                 </dd>
               </div>
               <div className="ab-card reveal">
-                <dt className="heading-card">Public speaking</dt>
+                <dt className="heading-card">{a.details.speaking}</dt>
                 <dd>
                   <p className="text-small">{founder.policy}</p>
                 </dd>
               </div>
               <div className="ab-card reveal">
-                <dt className="heading-card">Writing</dt>
+                <dt className="heading-card">{a.details.writing}</dt>
                 <dd>
                   <p className="text-body">{RESEARCH.intro}</p>
                   {RESEARCH.publications.map((p) => (
@@ -289,12 +255,12 @@ export default async function AboutPage() {
                 </dd>
               </div>
               <div className="ab-card ab-wide reveal">
-                <dt className="heading-card">Events we have been part of</dt>
+                <dt className="heading-card">{a.details.events}</dt>
                 <dd>
                   <ul className="ab-events">
                     {events.map((e) => (
                       <li key={e.title}>
-                        <span className="ab-date">{`${e.date} (${e.format === "Online" ? "online" : e.format})`}</span>
+                        <span className="ab-date">{`${e.date} (${e.format === "Online" ? a.details.online : e.format})`}</span>
                         <strong>{e.title}</strong>
                         <span className="text-body">{e.text}</span>
                       </li>
@@ -302,22 +268,22 @@ export default async function AboutPage() {
                   </ul>
                   {founder.engagementsNote && <p className="text-small">{founder.engagementsNote}</p>}
                   <a href="/events" className="txtlink">
-                    <WithArrow>See All Events</WithArrow>
+                    <WithArrow>{a.details.seeAll}</WithArrow>
                   </a>
                 </dd>
               </div>
               <div className="ab-card reveal">
-                <dt className="heading-card">Our team</dt>
+                <dt className="heading-card">{a.details.team}</dt>
                 <dd>
                   <p className="text-small">{founder.network}</p>
                 </dd>
               </div>
               <div className="ab-card reveal">
-                <dt className="heading-card">Contact</dt>
+                <dt className="heading-card">{a.details.contact}</dt>
                 <dd>
                   <p className="text-body">{founder.contactText}</p>
                   <a href="/contact" className="txtlink">
-                    <WithArrow>Collaborate With Us</WithArrow>
+                    <WithArrow>{a.details.contactButton}</WithArrow>
                   </a>
                 </dd>
               </div>
@@ -325,8 +291,8 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        <Countries />
-        <Clients />
+        <Countries content={a.countries} />
+        <Clients content={a.partners} />
 
         <Closing section={home.closing} />
       </main>

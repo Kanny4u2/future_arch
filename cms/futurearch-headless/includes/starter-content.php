@@ -154,7 +154,7 @@ function fah_import_starter_content( $replace = false ) {
 	if ( $replace && function_exists( 'fah_page_reset_all' ) ) {
 		fah_page_reset_all(); // and every inner page's sections
 	}
-	$done[] = $replace ? 'Home, Homepage sections, Page sections, About and Site settings now match the website.' : 'Filled empty fields on Home, About and Site settings.';
+	$done[] = $replace ? 'Home, Homepage, Other pages, About and Site settings now match the website.' : 'Filled empty fields on Home, About and Site settings.';
 
 	/* Events */
 	if ( $replace ) {

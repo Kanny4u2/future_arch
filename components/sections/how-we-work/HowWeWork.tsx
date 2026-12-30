@@ -14,6 +14,9 @@ type Props = {
   philosophy?: boolean;
   /** one closing line under the four cards, in place of the philosophy */
   closing?: string;
+  /** the philosophy line under the cards: bold first part, then the rest */
+  philosophyFirst?: string;
+  philosophySecond?: string;
 };
 
 /** Four photo steps on a rising line. The work page shows how FutureARCH works; the homepage shows how advice helps (ADVICE_STORY). */
@@ -24,6 +27,8 @@ export default function HowWeWork({
   steps = WHY_REASONS,
   philosophy = true,
   closing,
+  philosophyFirst = SLOGAN.first,
+  philosophySecond = SLOGAN.second,
 }: Props) {
   return (
     <section className="why">
@@ -54,7 +59,7 @@ export default function HowWeWork({
         {closing && <p className="why-philosophy reveal">{closing}</p>}
         {philosophy && (
           <p className="why-philosophy reveal">
-            <strong>{SLOGAN.first}</strong> {SLOGAN.second}
+            <strong>{philosophyFirst}</strong> {philosophySecond}
           </p>
         )}
       </div>

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageShell from "@/components/blocks/PageShell";
 import { Actions, Cards, PageHero, Section } from "@/components/blocks/blocks";
 import { getPageSections } from "@/lib/wp";
 
-export const metadata: Metadata = {
-  title: "Global Engagement | FutureARCH",
-  description: "Connecting international expertise, research and policy dialogue to address shared development challenges.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("global-engagement");
+}
 
 type DocCard = { title: string; text: string; tag: string; image: string; alt: string; href: string; cta: string };
 const docCard = (c: DocCard) => ({

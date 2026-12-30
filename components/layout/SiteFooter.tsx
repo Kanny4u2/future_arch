@@ -1,9 +1,8 @@
 import { MailIcon, PhoneIcon } from "@/components/icons/ui";
 import Logo from "@/components/ui/Logo";
 import { SOCIAL_ICONS } from "@/components/icons/social";
-import { cx, reveal } from "@/lib/classnames";
 import { telHref } from "@/lib/maps";
-import { FOOTER_COLUMNS } from "@/content/site";
+import { FooterColumns, SiteText } from "@/components/layout/SiteContent";
 import { THEME_LINE } from "@/content/focus";
 import { FALLBACK_SITE, type SiteSettings } from "@/content/defaults";
 
@@ -33,19 +32,12 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
             )}
           </div>
 
-          {FOOTER_COLUMNS.map((c, i) => (
-            <nav key={c.title} className={cx("foot-col", reveal(i + 1))} aria-label={c.title}>
-              <h5>{c.title}</h5>
-              {c.links.map((l) => (
-                <a key={l.href} className="fl" href={l.href}>
-                  {l.label}
-                </a>
-              ))}
-            </nav>
-          ))}
+          <FooterColumns />
 
           <div className="foot-col foot-contact reveal d4">
-            <h5>Contact</h5>
+            <h5>
+              <SiteText group="footer" name="contactTitle" />
+            </h5>
             <a className="fl ic-line" href={`mailto:${CONTACT.email}`}>
               <MailIcon />
               {CONTACT.email}
@@ -63,7 +55,9 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
         <div className="footer-bottom">
           <span className="foot-copy">{COPYRIGHT}</span>
           <div className="foot-legal">
-            <a href="/privacy">Privacy Notice</a>
+            <a href="/privacy">
+              <SiteText group="footer" name="privacyLabel" />
+            </a>
           </div>
         </div>
       </div>

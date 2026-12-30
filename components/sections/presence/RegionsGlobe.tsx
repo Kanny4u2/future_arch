@@ -4,6 +4,7 @@ import createGlobe from "cobe";
 import { useEffect, useRef, useState } from "react";
 import { EMERGING, REGIONS } from "@/content/regions";
 import RegionsMap from "./RegionsMap";
+import { useSite } from "@/components/layout/SiteContent";
 
 const toRad = (deg: number) => (deg * Math.PI) / 180;
 /** Globe rotation that puts a longitude in front of the viewer (cobe's convention). */
@@ -42,6 +43,7 @@ export default function RegionsGlobe() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const { labels } = useSite();
 
   useEffect(() => {
     // phones and touch tablets get the flat map (CSS swaps them); the WebGL globe only runs on desktop
@@ -155,7 +157,7 @@ export default function RegionsGlobe() {
     <>
       <figure className="rglobe" aria-label="Interactive globe showing the countries where FutureARCH works">
         <canvas ref={canvasRef} className={ready ? "is-ready" : undefined} />
-        <figcaption className="rglobe-hint">Drag to explore</figcaption>
+        <figcaption className="rglobe-hint">{labels.dragToExplore}</figcaption>
       </figure>
       <div className="rmap-flat">
         <RegionsMap />

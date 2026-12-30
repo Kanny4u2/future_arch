@@ -2,32 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRightIcon } from "@/components/icons/ui";
+import type { PageSections } from "@/content/page-sections";
 
-/** "From housing policy to sustainable human settlements": one home, step by step. Real site photos only; captions are the client's (Dec 2026). */
-const STEPS = [
-  {
-    src: "/images/site/concrete-slab-foundation-landscape.webp",
-    alt: "A bare plot with a concrete slab ready",
-    line: "Land, Planning and Enabling Infrastructure",
-  },
-  {
-    src: "/images/site/foundation-groundworks-jcb-workers.webp",
-    alt: "Workers and an excavator laying foundations",
-    line: "Resilient Infrastructure and Sustainable Housing Foundations",
-  },
-  {
-    src: "/images/site/brick-shell-scaffold-heras-fence.webp",
-    alt: "Brick walls rising inside scaffolding",
-    line: "Sustainable Construction and Building Standards",
-  },
-  { src: "/images/site/plot-3-house-for-sale.webp", alt: "A finished family home", line: "Delivering Adequate and Affordable Housing" },
-  {
-    src: "/images/site/man-hivis-completed-housing-street.webp",
-    alt: "A FutureARCH team member on a finished housing street",
-    line: "Inclusive, Safe and Resilient Human Settlements",
-    end: true,
-  },
-];
+type Story = PageSections["work"]["story"];
 
 /**
  * Phones only, right after the hero: a guided journey.
@@ -35,7 +12,9 @@ const STEPS = [
  * and while it is in focus every other section fades to grey.
  * With reduced motion it falls back to a plain horizontal swipe.
  */
-export default function MobileStory() {
+/** "From housing policy to sustainable human settlements": one home, step by step. Edited under Other pages → Our Work → Story. */
+export default function MobileStory({ content }: { content: Story }) {
+  const STEPS = content.steps.filter((s) => s.image).map((s, i, all) => ({ src: s.image, alt: s.alt, line: s.line, end: i === all.length - 1 }));
   const section = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [guided, setGuided] = useState(false);
@@ -84,7 +63,7 @@ export default function MobileStory() {
       reduce.removeEventListener("change", onScroll);
       root.classList.remove("story-focus");
     };
-  }, []);
+  }, [STEPS.length]);
 
   /** a dot jumps to the scroll position where that card is shown */
   const go = (i: number) => {
@@ -109,14 +88,15 @@ export default function MobileStory() {
       <div className="mstory-pin">
         <div className="container">
           <h2 id="mstory-title" className="heading-section mstory-title">
-            From Housing Policy to <span className="accent">Sustainable Human Settlements</span>
+            {`${content.title} `}
+            <span className="accent">{content.accent}</span>
           </h2>
-          <p className="mstory-lead">Translating housing policy into safe, adequate, affordable and resilient communities.</p>
-          <p className="mstory-hint">{guided ? "Keep scrolling through the build" : "Swipe through the build"}</p>
+          <p className="mstory-lead">{content.lead}</p>
+          <p className="mstory-hint">{guided ? content.hintGuided : content.hintSwipe}</p>
         </div>
 
         <div className="mstory-viewport">
-          <ol className="mstory-track" aria-label="From housing policy to sustainable human settlements, in five steps">
+          <ol className="mstory-track" aria-label={`${content.title} ${content.accent}, in ${STEPS.length} steps`}>
             {STEPS.map((s, i) => (
               <li
                 key={s.src}
@@ -127,8 +107,8 @@ export default function MobileStory() {
                 <div className="mstory-cap">
                   <p>{s.line}</p>
                   {s.end && (
-                    <a href="#housing" className="mstory-link">
-                      See what we advise on
+                    <a href={content.endHref} className="mstory-link">
+                      {content.endLabel}
                       <ArrowRightIcon />
                     </a>
                   )}

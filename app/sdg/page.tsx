@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageShell from "@/components/blocks/PageShell";
 import { PageHero, Section, SdgNotice, SdgRow } from "@/components/blocks/blocks";
 import { COMPLEMENTARY_SDGS, CORE_SDGS } from "@/content/sdg";
 import { getPageSections } from "@/lib/wp";
 
-export const metadata: Metadata = {
-  title: "Sustainable Development Goals | FutureARCH",
-  description:
-    "FutureARCH supports the UN Sustainable Development Goals through research, policy advice and international cooperation.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("sdg");
+}
 
 /** Blueprint page 20. Icons intact; goals are alignment, not proof of impact. */
-/** Icons intact; goals are alignment, not proof of impact. Text edited under Page sections → SDGs; the goal lists stay fixed. */
+/** Icons intact; goals are alignment, not proof of impact. Text edited under Other pages → SDGs; the goal lists stay fixed. */
 export default async function SdgPage() {
   const { hero, core, complementary, guidelines } = await getPageSections("sdg");
   return (

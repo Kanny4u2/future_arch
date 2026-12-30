@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageShell from "@/components/blocks/PageShell";
 import { Actions, Cards, PageHero, Section } from "@/components/blocks/blocks";
 import { getAbout, getPageSections } from "@/lib/wp";
 
-export const metadata: Metadata = {
-  title: "Leadership & Governance | FutureARCH",
-  description:
-    "Expertise with accountability. Our approach draws on research, professional practice and public-policy experience.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("leadership");
+}
 
 /** Founder profile on its own page (blueprint page 17). List only confirmed appointments and legal status. */
 export default async function LeadershipPage() {
