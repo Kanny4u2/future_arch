@@ -25,7 +25,6 @@ import type { SiteSettings, WorkTheme } from "@/content/defaults";
 
 type Props = { sections?: HomeSections; themes?: WorkTheme[]; settings?: SiteSettings };
 
-/** Title Case for one line of a heading, keeping a leading "a"/"an"/"the" lower-case when it continues the line before. */
 function headingLine(line: string, i: number) {
   const m = i > 0 ? /^(a|an|the)\s+(.*)$/i.exec(line) : null;
   return m ? (
@@ -37,11 +36,6 @@ function headingLine(line: string, i: number) {
   );
 }
 
-/**
- * The homepage. Every section's text, links, list items and images come from `sections`
- * (content/home-sections.ts, with edits from WordPress → FutureARCH → Homepage laid over it).
- * The layout and design of each section stay here and in the section components.
- */
 export default function HomeView({ sections = HOME_SECTIONS, themes, settings }: Props) {
   const s = sections;
   return (
@@ -58,7 +52,6 @@ export default function HomeView({ sections = HOME_SECTIONS, themes, settings }:
           id="focus"
           eyebrow={s.focus.eyebrow}
           title={
-            // one phrase per line on phones (see .title-line), so a short word never ends a line on its own
             <>
               {s.focus.titleLines.map((l, i) => (
                 <span key={l.text + i} className="title-line">
@@ -106,13 +99,26 @@ export default function HomeView({ sections = HOME_SECTIONS, themes, settings }:
 
         <Presence content={s.engagement} />
 
-        <Section id="programmes" eyebrow={s.programmes.eyebrow} title={s.programmes.title} lead={s.programmes.lead} align="center">
+        <Section
+          id="programmes"
+          eyebrow={s.programmes.eyebrow}
+          title={s.programmes.title}
+          lead={s.programmes.lead}
+          align="center"
+        >
           <Programmes items={s.programmes.items} />
         </Section>
 
         <SupportBand content={s.support} />
 
-        <Section id="goals" tone="tint" className="bp-goals" eyebrow={s.goals.eyebrow} title={s.goals.title} lead={s.goals.lead}>
+        <Section
+          id="goals"
+          tone="tint"
+          className="bp-goals"
+          eyebrow={s.goals.eyebrow}
+          title={s.goals.title}
+          lead={s.goals.lead}
+        >
           <GoalCards goals={s.goals.items} />
           <Actions className="reveal" items={[{ ...s.goals.button, variant: "outline" }]} />
           <SdgNotice />

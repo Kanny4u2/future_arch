@@ -1,4 +1,3 @@
-/** Newest first. Only events already recorded elsewhere on the site. */
 export const RECENT_WORK = [
   {
     date: "November 2026 | Antalya, Türkiye",
@@ -22,7 +21,10 @@ export const RECENT_WORK = [
     title: "Global Dialogue — Housing Affordability & Climate Resilience",
     text: "Bringing together policymakers, academics and professionals to examine sustainable housing, climate resilience and financial accessibility.",
     href: "/blog/post-wuf13-global-dialogue",
-    image: { src: "/images/gallery/global-dialogue-poster.webp", alt: "Poster for the FutureARCH online Global Dialogue, August 2026" },
+    image: {
+      src: "/images/gallery/global-dialogue-poster.webp",
+      alt: "Poster for the FutureARCH online Global Dialogue, August 2026",
+    },
   },
   {
     date: "May 2026 | Baku, Azerbaijan",

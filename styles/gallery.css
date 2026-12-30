@@ -1,4 +1,3 @@
-/* ========== GALLERY: "Our work, in pictures" ========== */
 .gallery {
   position: relative;
   overflow: hidden;
@@ -7,7 +6,6 @@
   background: var(--dark);
 }
 
-/* filter chips */
 .gal-filters {
   display: flex;
   flex-wrap: wrap;
@@ -40,7 +38,6 @@
   color: var(--white);
 }
 
-/* rows: two tracks drifting in opposite directions, fading out at the edges */
 .gal-rows {
   display: grid;
   gap: 16px;
@@ -65,12 +62,10 @@
 }
 @keyframes gal-scroll {
   to {
-    /* the set is rendered twice, so half the width (plus half a gap) is one full loop */
     transform: translateX(calc(-50% - 8px));
   }
 }
 
-/* cards */
 .gal-card {
   position: relative;
   flex: none;
@@ -147,7 +142,6 @@
   }
 }
 
-/* reduced motion: no drift; rows scroll by hand instead */
 @media (prefers-reduced-motion: reduce) {
   .gal-track {
     animation: none;

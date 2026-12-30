@@ -2,7 +2,6 @@ import type { WorkTheme } from "@/content/defaults";
 import { PLAIN_THEMES } from "@/content/what-we-do";
 import { titleCase } from "@/lib/title-case";
 
-/** One theme: photo, short name, one plain sentence. Themes added in WordPress fall back to their own title and list. */
 export default function CategoryCard({ theme: t }: { theme: WorkTheme }) {
   const plain = PLAIN_THEMES[t.anchor];
   const image = plain?.image ?? t.image;

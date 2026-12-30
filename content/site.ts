@@ -1,11 +1,6 @@
 import type { SocialIconName } from "@/components/icons/social";
 import type { Link } from "./types";
 
-/**
- * Site-wide navigation, contact details and footer links.
- * Pages other than the homepage are not part of this clone, so those links keep the original paths.
- */
-
 export const MAIN_NAV: Link[] = [
   { label: "About", href: "/about" },
   { label: "Our Focus", href: "/our-focus" },
@@ -14,10 +9,8 @@ export const MAIN_NAV: Link[] = [
   { label: "Work With Us", href: "/work-with-us" },
 ];
 
-/** Every menu link. */
 export const MAIN_NAV_LINKS: Link[] = MAIN_NAV;
 
-/** Footer columns (the blueprint puts the SDG page and Knowledge Hub here). */
 export const FOOTER_COLUMNS: { title: string; links: Link[] }[] = [
   {
     title: "About",
@@ -47,7 +40,6 @@ export const FOOTER_COLUMNS: { title: string; links: Link[] }[] = [
   },
 ];
 
-
 export const CONTACT = {
   email: "contact@futurearch.org",
   website: { label: "futurearch.org", href: "https://futurearch.org" },
@@ -55,11 +47,6 @@ export const CONTACT = {
   address: "52 Carfax, Horsham, West Sussex RH12 1EQ, United Kingdom",
 };
 
-/**
- * FutureARCH social profiles: only real profiles the client has confirmed (Revision Brief, 29 Dec 2026:
- * "use our actual social media links, or leave the icons out until they are ready"). The footer hides the row
- * while this list is empty. Add entries like { label: "LinkedIn", href: "https://www.linkedin.com/company/…", icon: "linkedin" }.
- */
 export const SOCIAL_LINKS: { label: string; href: string; icon: SocialIconName }[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/futurearchofficial/", icon: "linkedin" },
   { label: "Instagram", href: "https://www.instagram.com/future.arch.uk/", icon: "instagram" },

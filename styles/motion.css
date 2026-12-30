@@ -1,7 +1,3 @@
-/* ========== Mini animations ==========
-   Small, quick and purposeful. All of them switch off for visitors who ask for reduced motion.
-   Elsewhere: .reveal fade-up (ui.css), button press (ui.css), map arcs and pin pulse (presence.css). */
-/* hero photo fades in on load */
 .hero-media img {
   animation: hero-settle 0.8s var(--ease) both;
 }
@@ -10,10 +6,6 @@
     opacity: 0.6;
   }
 }
-/* ---------- scroll entrances ----------
-   Every .reveal fades up a few pixels as it scrolls into view (RevealOnScroll adds .in).
-   .from-right and .zoom are kept as class names but behave like the plain fade. Delays: .d1–.d5.
-   Only the hidden state is styled here, so once revealed an element keeps its own transform (e.g. card hover lift). */
 .reveal {
   transition:
     opacity 0.6s var(--ease),
@@ -26,12 +18,10 @@
   opacity: 0;
   transform: translateY(12px);
 }
-/* after the entrance, hovers respond quickly and without the stagger delay */
 .reveal.in:hover {
   transition-duration: 0.4s;
   transition-delay: 0s;
 }
-/* text links: no underline on hover; the colour deepens and the arrow nudges */
 .txtlink {
   position: relative;
   transition: color 0.25s var(--ease);
@@ -39,12 +29,10 @@
 .txtlink:hover {
   color: var(--brand-hover);
 }
-/* on dark sections the link is light green; it brightens to white instead */
 .on-dark .txtlink:hover,
 .presence .txtlink:hover {
   color: var(--white);
 }
-/* theme cards: round arrow slides on hover */
 .fp-go {
   transition:
     transform 0.3s var(--ease),

@@ -1,9 +1,3 @@
-/**
- * Every editable piece of the homepage, section by section: text, links, list items and images.
- * These are the defaults. WordPress (FutureARCH → Homepage) stores edits on top of them,
- * and lib/wp.ts merges the two, so an empty field in WordPress always falls back to the value here.
- * Only content lives here; layout and design stay in the components.
- */
 import { FOCUS_THEMES, METHOD_SHORT, PILLARS, PROGRAMMES, SUPPORT, THEME_LINE } from "./focus";
 import { ADVICE_STORY } from "./how-we-work";
 import { FEATURED_EVIDENCE } from "./research";
@@ -22,9 +16,11 @@ export const HOME_SECTIONS = {
     text: "Research into action for resilient communities, affordable homes and a sustainable planet.",
     primary: { label: "Work with us", href: "/contact" } as Link,
     secondary: { label: "Explore our work", href: "#services" } as Link,
-    /** background photos, cross-fading; each shows its caption and credit */
     slides: [
-      { src: "/images/gallery/wuf13-partners.webp", caption: "Partners at the World Urban Forum, Baku. Photo: FutureARCH" },
+      {
+        src: "/images/gallery/wuf13-partners.webp",
+        caption: "Partners at the World Urban Forum, Baku. Photo: FutureARCH",
+      },
       {
         src: "/images/donate/reservoir-drought.webp",
         caption: "Wayoh Reservoir, Edgworth, near Bolton, August 2018. PAUL ELLIS/AFP/Getty Images",
@@ -34,7 +30,6 @@ export const HOME_SECTIONS = {
       { src: "/images/donate/coastal-erosion.webp", caption: "Coastal erosion, UK. Reference image" },
       { src: "/images/hero-tower.webp", caption: "Expo tower, Antalya, the COP31 venue. Photo: FutureARCH" },
     ],
-    /** the four themes named under the buttons (their icons stay in the design) */
     focus: [
       { label: "Affordable homes" },
       { label: "Floods and heat" },
@@ -58,15 +53,26 @@ export const HOME_SECTIONS = {
     ],
     link: { label: "More about us", href: "/about" } as Link,
     photos: [
-      { src: "/images/gallery/working-session.webp", alt: "People in a working session around a meeting table", caption: "Working session" },
-      { src: "/images/theme/cop31-venue-hall.webp", alt: "Inside the COP31 venue in Antalya", caption: "COP31, Antalya" },
-      { src: "/images/gallery/wuf13-delegation.webp", alt: "FutureARCH delegation at the World Urban Forum", caption: "World Urban Forum" },
+      {
+        src: "/images/gallery/working-session.webp",
+        alt: "People in a working session around a meeting table",
+        caption: "Working session",
+      },
+      {
+        src: "/images/theme/cop31-venue-hall.webp",
+        alt: "Inside the COP31 venue in Antalya",
+        caption: "COP31, Antalya",
+      },
+      {
+        src: "/images/gallery/wuf13-delegation.webp",
+        alt: "FutureARCH delegation at the World Urban Forum",
+        caption: "World Urban Forum",
+      },
     ] as Photo[],
   },
 
   focus: {
     eyebrow: "People, Places and Planet",
-    /** one phrase per line on phones */
     titleLines: [{ text: "Better Homes," }, { text: "Stronger Communities," }, { text: "a Healthier Planet" }],
     cards: FOCUS_THEMES.map((t) => ({ title: t.title, text: t.text, href: t.href })),
     cta: "Explore",
@@ -75,7 +81,8 @@ export const HOME_SECTIONS = {
         src: "/images/places/integrated-urban-development.webp",
         alt: "A tree-lined road with a bus lane beside a curved apartment building",
         title: "Integrated Urban Development",
-        caption: "Connecting housing, public transport and green infrastructure to create sustainable and accessible cities.",
+        caption:
+          "Connecting housing, public transport and green infrastructure to create sustainable and accessible cities.",
       },
       {
         src: "/images/places/nature-based-urban-solutions.webp",
@@ -97,7 +104,6 @@ export const HOME_SECTIONS = {
     eyebrow: "Research areas",
     title: "Seven Pillars. One Shared Future.",
     lead: "Our seven interconnected research pillars bring together people, places and the planet, translating knowledge into policy and practical solutions for sustainable development.",
-    /** one row per pillar, in order; each opens its pillar page */
     items: PILLARS.map((p) => ({ name: p.name, caption: p.caption, image: p.side.src, href: `/our-focus/${p.slug}` })),
     closing:
       "Seven interconnected pillars, united through research, international cooperation and a commitment to practical action.",
@@ -182,7 +188,6 @@ export const HOME_SECTIONS = {
     eyebrow: "UN Sustainable Development Goals",
     title: "Our Commitment to the Global Goals",
     lead: "Supporting the United Nations 2030 Agenda through research, policy innovation and international cooperation for sustainable human settlements, environmental protection and resilient communities.",
-    /** goal number (1–17) and the line beside its official UN icon */
     items: HOME_GOALS.map((g) => ({ n: g.n, text: g.text })),
     button: { label: "Explore Our SDG Alignment", href: "/sdg" } as Link,
   },

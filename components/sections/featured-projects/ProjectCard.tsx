@@ -5,7 +5,6 @@ import ProjectLocation from "./ProjectLocation";
 
 type Card = PageSections["work"]["projects"]["cards"][number];
 
-/** Photo card linking to one topic: category on top, name and line at the bottom. */
 export default function ProjectCard({ project: p, delay }: { project: Card; delay: number }) {
   return (
     <a className={cx("fp-card", reveal(delay))} href={p.href}>

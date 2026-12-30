@@ -1,6 +1,5 @@
 import type { SVGProps } from "react";
 
-/** Base 24×24 outline icon: inherits colour from the surrounding text. */
 export function Icon({ children, ...rest }: SVGProps<SVGSVGElement>) {
   return (
     <svg
@@ -18,7 +17,6 @@ export function Icon({ children, ...rest }: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** Same as Icon but filled (brand/social marks). */
 export function SolidIcon({ children, ...rest }: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" {...rest}>

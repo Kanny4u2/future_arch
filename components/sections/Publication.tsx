@@ -1,8 +1,6 @@
 import { PAGE_SECTIONS, type PageSections } from "@/content/page-sections";
-/** Book review: a neutral reading of a book relevant to the work, cover on one side, the review on the other. */
 type Pub = PageSections["blog"]["publication"];
 
-/** Book review on the blog page. Edited under Other pages → Blog. */
 export default function Publication({ content: p = PAGE_SECTIONS.blog.publication }: { content?: Pub }) {
   return (
     <section className="pub" id="publication" aria-labelledby="pub-title">

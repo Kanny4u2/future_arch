@@ -1,15 +1,27 @@
 import type { ReactNode } from "react";
 
-/**
- * Proper Title Case for headings (client request, Dec 2026).
- * The heading CSS capitalises every word; this keeps the short words lower-case
- * ("Research and Advice for Safer, Affordable Homes") by wrapping them in a span
- * that opts out of the capitalising. The first and last word, and a word after
- * a colon, dash or full stop, always keep their capital.
- */
 const SMALL = new Set([
-  "a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into",
-  "nor", "of", "on", "or", "per", "the", "to", "via", "vs", "with",
+  "a",
+  "an",
+  "and",
+  "as",
+  "at",
+  "but",
+  "by",
+  "for",
+  "from",
+  "in",
+  "into",
+  "nor",
+  "of",
+  "on",
+  "or",
+  "per",
+  "the",
+  "to",
+  "via",
+  "vs",
+  "with",
 ]);
 
 export function titleCase(node: ReactNode): ReactNode {

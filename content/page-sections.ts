@@ -1,9 +1,3 @@
-/**
- * Every editable piece of the inner pages, page by page and section by section: text, links, lists and images.
- * These are the defaults. WordPress (FutureARCH → Other pages) stores edits on top of them and lib/wp.ts merges
- * the two (lib/merge-content.ts), so an empty field in WordPress always falls back to the value here.
- * Only content lives here; layout and design stay in the page components. The homepage is content/home-sections.ts.
- */
 import { METHOD_STAGES, PILLARS, PROGRAMMES, SUPPORT, THEME_LINE } from "./focus";
 import { FEATURED_EVIDENCE, BUILDINGS_ENERGY, RESEARCH_ITEMS, RESOURCE_TYPES } from "./research";
 import { VISITS, VISITS_PENDING, VISIT_REFERENCES } from "./engagement";
@@ -16,7 +10,6 @@ import { CLIENTS } from "./clients";
 
 type Link = { label: string; href: string };
 
-/** One pillar page (/our-focus/<slug>). A pillar shows either a reference photo or a three-step chain. */
 export type PillarPage = {
   name: string;
   title: string;
@@ -57,7 +50,6 @@ const programmes = () =>
   }));
 
 export const PAGE_SECTIONS = {
-  /** header, footer, floating buttons, contact form and shared labels, on every page */
   site: SITE_SECTIONS,
 
   "our-approach": {
@@ -103,7 +95,6 @@ export const PAGE_SECTIONS = {
     support: support(),
   },
 
-  /** the seven pillar pages: one entry per pillar, by its address (/our-focus/<slug>) */
   pillar: {
     labels: {
       connectsEyebrow: "How the challenge connects",
@@ -303,7 +294,6 @@ export const PAGE_SECTIONS = {
     support: support(),
   },
 
-  /** the visits gallery, shown on the events and Work With Us pages */
   visits: {
     gallery: {
       eyebrow: "International engagement",
@@ -498,7 +488,6 @@ export const PAGE_SECTIONS = {
       lead: "Connecting international expertise, research and policy dialogue to address shared development challenges.",
       photo: "/images/gallery/wuf13-delegation.webp",
     },
-    /** the event list itself is edited under Events */
     pastLabel: { past: "Past event", upcoming: "Upcoming" },
     record: {
       title: "All our events",
@@ -513,7 +502,6 @@ export const PAGE_SECTIONS = {
       dates: "2–3 April 2027",
       completedStatus: "Completed",
       proposedStatus: "Proposed",
-      /** status: write the completed or proposed status word exactly as above */
       items: EVENT_RECORD.map((e) => ({ name: e.name, detail: e.detail, status: e.status as string })),
     },
   },
@@ -525,7 +513,6 @@ export const PAGE_SECTIONS = {
       lead: "Five areas where research and policy advice help make homes and communities safer, more affordable and more resilient. We do not build homes.",
       photo: "/images/gallery/working-session.webp",
     },
-    /** phones only: the guided story under the banner. The theme cards are edited under Our Work themes. */
     story: {
       title: "From Housing Policy to",
       accent: "Sustainable Human Settlements",
@@ -599,13 +586,11 @@ export const PAGE_SECTIONS = {
       accent: "& Field Insights",
       lead: "Events we went to and building sites we visited.",
       allLabel: "All",
-      /** the filter buttons are made from the categories used below */
       photos: GALLERY.map((g) => ({ image: g.src, alt: g.alt, caption: g.caption, category: g.category as string })),
     },
   },
 
   about: {
-    /** the founder's profile, vision and mission texts are edited under About page */
     hero: { title: "About", accent: "FutureARCH", photo: "/images/gallery/wuf13-partners.webp" },
     intro: {
       eyebrow: "People, places and planet",
@@ -697,7 +682,6 @@ export const PAGE_SECTIONS = {
     partners: {
       title: "Who we",
       accent: "work with",
-      /** the icons stay in the design, in this order */
       items: CLIENTS.map((c) => ({ name: c.name })),
     },
   },
@@ -709,7 +693,6 @@ export const PAGE_SECTIONS = {
       lead: "What we have been doing and what we have learned.",
       photo: "/images/theme/cop31-expo-tower.webp",
     },
-    /** the articles themselves are edited under Posts */
     list: { empty: "No posts yet. New articles will appear here.", posted: "Posted", readLabel: "Read article" },
     publication: {
       eyebrow: "Book review",

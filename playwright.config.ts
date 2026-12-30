@@ -2,10 +2,6 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
 
-/**
- * End-to-end tests run against a production build (`next build && next start`).
- * Uses the locally installed Google Chrome (channel "chrome"), so no browser download is needed.
- */
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,

@@ -1,31 +1,19 @@
-/**
- * The seven research pillars (Our Focus). Copy is from the client's Visual Website Blueprint (Dec 2026).
- * Each pillar has its own page at /our-focus/<slug>, built from the same template.
- */
-
 export type Step = { title: string; text: string };
 
 export type Pillar = {
   slug: string;
-  /** full pillar name */
   name: string;
-  /** short label for cards and the diagram */
   short: string;
-  /** one-line caption in the Seven Pillars list (client wording, Revision Brief 29 Dec 2026) */
   caption: string;
   title: string;
   lead: string;
-  /** a supplied reference photo, or a three-step "how the challenge connects" chain */
   photo?: { src: string; alt: string; credit: string };
   connects?: Step[];
   priorities: Step[];
-  /** photo beside the research priorities */
   side: { src: string; alt: string };
   sdgs: number[];
 };
 
-// Source: the client's Lahore–Chandigarh presentation. Photographer and publication rights still to be confirmed;
-// not a FutureARCH project or a personal visit photograph (Revision Brief, 29 Dec 2026).
 const REFERENCE = "Illustrative urban-design reference: tree-lined avenue, Chandigarh";
 
 export const PILLARS: Pillar[] = [
@@ -56,7 +44,8 @@ export const PILLARS: Pillar[] = [
     slug: "climate-environment",
     name: "Climate, Environment & Regional Resilience",
     short: "Climate, environment & regional resilience",
-    caption: "Protecting natural ecosystems, strengthening climate adaptation and advancing water and resource security.",
+    caption:
+      "Protecting natural ecosystems, strengthening climate adaptation and advancing water and resource security.",
     title: "Protect nature. Strengthen resilience.",
     lead: "We examine climate adaptation, water, biodiversity and resource security in urban and rural settlements.",
     connects: [
@@ -89,7 +78,10 @@ export const PILLARS: Pillar[] = [
       { title: "Climate-responsive design", text: "Shading, courtyards, ventilation" },
       { title: "Urban change", text: "Public space, regeneration and identity" },
     ],
-    side: { src: "/images/pillars/lisbon-historic-street-tram.webp", alt: "A historic street in Lisbon at night, with a tram on its tracks" },
+    side: {
+      src: "/images/pillars/lisbon-historic-street-tram.webp",
+      alt: "A historic street in Lisbon at night, with a tram on its tracks",
+    },
     sdgs: [9, 11, 12, 13, 15],
   },
   {
@@ -165,7 +157,8 @@ export const PILLARS: Pillar[] = [
     slug: "technology",
     name: "Technology, Innovation & Future Systems",
     short: "Technology, innovation & future systems",
-    caption: "Harnessing responsible AI, digital innovation and emerging technologies to address development challenges.",
+    caption:
+      "Harnessing responsible AI, digital innovation and emerging technologies to address development challenges.",
     title: "Technology that serves people",
     lead: "Digital tools and responsible AI can support better decisions when their assumptions, limitations and practical value are clear.",
     connects: [
@@ -188,29 +181,22 @@ export const PILLARS: Pillar[] = [
 
 export const pillarHref = (p: Pillar) => `/our-focus/${p.slug}`;
 
-/** People, places and planet: the three themes on the homepage. */
 export const FOCUS_THEMES = [
   { title: "People", text: "Affordable housing and inclusive communities", href: "/our-focus/housing-finance" },
   { title: "Places", text: "Sustainable settlements and cultural heritage", href: "/our-focus/heritage-urban" },
   { title: "Planet", text: "Climate resilience and environmental protection", href: "/our-focus/climate-environment" },
 ];
 
-/** The fundamental theme of FutureARCH. */
 export const THEME_LINE = "Our homes, our cities and our planet share one future.";
 
 export const SLOGAN = { first: "We know the problem.", second: "Let’s find the solution and implement it." };
 
-/** From research to delivery, in three steps (homepage) and six stages (Our Approach). */
 export const METHOD_SHORT: Step[] = [
   { title: "Understand the Challenge", text: "Research, evidence and local knowledge." },
   { title: "Develop the Solution", text: "Policy innovation, strategic planning and feasibility." },
   { title: "Support Implementation", text: "Collaborative delivery, evaluation and continuous learning." },
 ];
 
-/**
- * Our Approach: the six-stage cycle with FutureARCH at the centre (client's diagram, Revision Brief 29 Dec 2026).
- * Each stage carries its expected output; continuous learning informs the next cycle.
- */
 export const METHOD_STAGES: (Step & { output: string; detail: string })[] = [
   {
     title: "Research & Diagnostics",
@@ -252,7 +238,6 @@ export const METHOD_STAGES: (Step & { output: string; detail: string })[] = [
   },
 ];
 
-/** The two programmes featured on the homepage and under Work With Us. */
 export const PROGRAMMES = [
   {
     title: "International Research & Academic Collaboration",
@@ -270,8 +255,6 @@ export const PROGRAMMES = [
     text: "Connecting students, researchers and professionals with international learning opportunities in climate resilience, sustainable development, engineering and emerging technologies.",
     cta: "Register Your Interest",
     href: "/academy#summer-school",
-    // a genuine academic learning photograph (Revision Brief, 29 Dec 2026). The caption names the real event,
-    // so nothing implies FutureARCH has already delivered the proposed 2027 summer school.
     img: {
       src: "/images/engagement/nizwa-ai-applications-meetup.webp",
       alt: "Organisers at the AI-Powered Applications Meetup, University of Nizwa",
@@ -280,18 +263,12 @@ export const PROGRAMMES = [
   },
 ];
 
-/** Support Our Mission (replaces Donate). */
 export const SUPPORT = {
   label: "Support Our Mission",
   title: "Support Our Mission. Shape Our Shared Future.",
   text: "Help advance research, environmental protection, affordable housing and climate-resilient communities.",
   body: "We welcome philanthropic support, institutional collaboration, research funding and sponsorship to develop practical solutions for a more sustainable and equitable world.",
-  /** behind the band, heavily shaded */
   photo: "/images/site/house-row-timber-door-canopies-roller.webp",
-  /**
-   * Both buttons open the enquiry form until FutureARCH's institutional banking
-   * arrangements and fundraising procedures are established.
-   */
   actions: [
     { label: "Support Our Initiatives", href: "/contact?topic=support" },
     { label: "Explore Funding & Sponsorship Opportunities", href: "/contact?topic=support" },

@@ -6,7 +6,6 @@ import { FooterColumns, SiteText } from "@/components/layout/SiteContent";
 import { THEME_LINE } from "@/content/focus";
 import { FALLBACK_SITE, type SiteSettings } from "@/content/defaults";
 
-/** Brand and theme line, the link columns, contact, then copyright and privacy (back to top is the floating button). */
 export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: SiteSettings }) {
   const { contact: CONTACT, social: SOCIAL_LINKS, copyright: COPYRIGHT } = settings;
   return (
@@ -18,9 +17,7 @@ export default function SiteFooter({ settings = FALLBACK_SITE }: { settings?: Si
               <Logo className="logo-lg" />
             </a>
             <p className="foot-about">{settings.footerAbout}</p>
-            <p className="foot-charity">
-              {THEME_LINE}
-            </p>
+            <p className="foot-charity">{THEME_LINE}</p>
             {SOCIAL_LINKS.length > 0 && (
               <div className="socials">
                 {SOCIAL_LINKS.map((s) => (

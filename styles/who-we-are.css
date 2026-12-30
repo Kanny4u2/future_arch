@@ -1,5 +1,3 @@
-/* ---------- Who we are ----------
-   Intro on the left, a three-photo collage on the right. */
 .who {
   padding-block: var(--space-section);
   background: var(--bg);
@@ -21,7 +19,6 @@
   border-bottom: 1px solid currentColor;
 }
 
-/* collage: one tall photo on the left, two stacked on the right */
 .who-collage {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -78,7 +75,6 @@
   }
 }
 
-/* ---------- phones: captions stay on one line and clear of text inside the photos ---------- */
 @media (max-width: 600px) {
   .who-photo figcaption {
     left: 8px;
@@ -90,7 +86,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  /* the COP31 tile: caption at the top so it never sits on the sign's own lettering */
   .who-photo.wp-3 figcaption {
     top: 8px;
     bottom: auto;
@@ -104,7 +99,6 @@
   text-wrap: balance;
 }
 
-/* plain facts a visitor can check */
 .who-facts {
   margin: 0 0 32px;
   border-top: 1px solid var(--divider);

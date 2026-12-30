@@ -8,7 +8,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("leadership");
 }
 
-/** Founder profile on its own page (blueprint page 17). List only confirmed appointments and legal status. */
 export default async function LeadershipPage() {
   const [{ founder }, { hero, person, principles }] = await Promise.all([getAbout(), getPageSections("leadership")]);
   return (
@@ -18,7 +17,15 @@ export default async function LeadershipPage() {
       <Section id="founder">
         <div className="bp-person">
           {person.photo && (
-            <img className="reveal" src={person.photo} alt={person.name} width={625} height={652} loading="lazy" decoding="async" />
+            <img
+              className="reveal"
+              src={person.photo}
+              alt={person.name}
+              width={625}
+              height={652}
+              loading="lazy"
+              decoding="async"
+            />
           )}
           <div className="bp-split-text">
             <h2 className="heading-sub reveal">{person.name}</h2>

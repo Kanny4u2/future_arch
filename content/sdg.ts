@@ -1,8 +1,3 @@
-/**
- * UN Sustainable Development Goals. Icons in public/images/sdg are the official UN artwork
- * (sdgs.un.org/sites/default/files/goals/E_SDG_Icons-NN.jpg): show them intact, never recoloured or cropped,
- * and always with SDG_DISCLAIMER on the same page.
- */
 export const SDG_NAMES: Record<number, string> = {
   1: "No poverty",
   2: "Zero hunger",
@@ -25,10 +20,8 @@ export const SDG_NAMES: Record<number, string> = {
 
 export const sdgIcon = (n: number) => `/images/sdg/sdg-${String(n).padStart(2, "0")}.jpg`;
 
-/** Homepage overview. */
 export const HOME_SDGS = [6, 11, 13, 15];
 
-/** Homepage: how FutureARCH's research and advice contribute to each core goal. */
 export const HOME_GOALS = [
   { n: 6, text: "Safe, reliable water for homes in water-stressed regions" },
   { n: 11, text: "Affordable, resilient housing and well-planned towns and cities" },
@@ -36,7 +29,6 @@ export const HOME_GOALS = [
   { n: 15, text: "Protecting land and ecosystems around growing settlements" },
 ];
 
-/** /sdg: core alignment, then complementary and context-dependent goals. */
 export const CORE_SDGS = [6, 7, 9, 10, 11, 12, 13, 15, 16, 17];
 export const COMPLEMENTARY_SDGS = [1, 2, 3, 4, 5, 8, 14];
 

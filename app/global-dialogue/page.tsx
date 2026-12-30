@@ -8,7 +8,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("global-dialogue");
 }
 
-/** Blueprint page 14. The 2027 summit stays "proposed" until dates, venue and participation are confirmed. */
 export default async function GlobalDialoguePage() {
   const { hero, events, structure } = await getPageSections("global-dialogue");
   return (

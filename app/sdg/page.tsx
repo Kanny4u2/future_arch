@@ -9,8 +9,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("sdg");
 }
 
-/** Blueprint page 20. Icons intact; goals are alignment, not proof of impact. */
-/** Icons intact; goals are alignment, not proof of impact. Text edited under Other pages → SDGs; the goal lists stay fixed. */
 export default async function SdgPage() {
   const { hero, core, complementary, guidelines } = await getPageSections("sdg");
   return (
@@ -21,7 +19,13 @@ export default async function SdgPage() {
         <SdgRow goals={CORE_SDGS} />
       </Section>
 
-      <Section id="complementary" tone="tint" eyebrow={complementary.eyebrow} title={complementary.title} lead={complementary.lead}>
+      <Section
+        id="complementary"
+        tone="tint"
+        eyebrow={complementary.eyebrow}
+        title={complementary.title}
+        lead={complementary.lead}
+      >
         <SdgRow goals={COMPLEMENTARY_SDGS} />
       </Section>
 

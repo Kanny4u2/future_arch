@@ -1,13 +1,8 @@
-/* ---------- Section title + intro: shared by every section, edit here once ---------- */
 .container {
   max-width: var(--content);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-/* ---------- Eyebrow label ---------- */
-/* ---------- Buttons: the only button definition on the site ----------
-   Pill-shaped. The coloured surface lives on ::before so it can press in on click.
-   Variants: .btn-primary, .btn-outline (+ .light on dark backgrounds). Size: .btn-sm. */
 .btn {
   --btn-h: 52px;
   position: relative;
@@ -141,15 +136,12 @@
     height: 28px;
   }
 }
-/* ---------- Services ---------- */
 .services {
   background: var(--white);
 }
-/* ---------- Featured projects ---------- */
 .projects {
   background: var(--white);
 }
-/* ---------- Reveal ---------- */
 .reveal.d1 {
   transition-delay: 0.08s;
 }
@@ -178,10 +170,6 @@
   background: var(--accent-2);
   box-shadow: 0 0 0 3px rgba(var(--accent-2-rgb), 0.22);
 }
-/* signature handwriting-style reveal */
-/* ============================================================
-   HARD OVERRIDE — remove any grey bar under the header
-   ============================================================ */
 .nav,
 header.nav,
 .header,
@@ -195,18 +183,15 @@ nav {
   opacity: 1 !important;
   border-bottom: 1px solid transparent !important;
 }
-/* header sits over the hero image, turns solid once the page scrolls */
 .nav.scrolled {
   background: var(--dark) !important;
   border-bottom-color: rgba(var(--white-rgb), 0.06) !important;
 }
-/* full-screen mobile menu keeps its solid panel */
 @media (max-width: 1200px) {
   nav.nav-menu {
     background: var(--dark) !important;
   }
 }
-/* kill every pseudo-element that could draw a strip on header / hero */
 .nav::before,
 .nav::after,
 .header::before,
@@ -220,7 +205,6 @@ nav {
   box-shadow: none !important;
   filter: none !important;
 }
-/* ---------- touch: text links get a comfortable 44px tap area without changing their look ---------- */
 @media (pointer: coarse) {
   .txtlink,
   .hero-link,
@@ -234,18 +218,15 @@ nav {
     gap: 0;
   }
 }
-/* keep a phrase on one line, e.g. "Climate-resilient" must not break at its hyphen */
 .nowrap {
   white-space: nowrap;
 }
-/* a line break used only on wider screens; phones let the text wrap naturally */
 @media (max-width: 560px) {
   .br-desktop {
     display: none;
   }
 }
 
-/* ---------- phones: every button row keeps both buttons on one row, sharing the width ---------- */
 @media (max-width: 767px) {
   section :is(.hero-actions, .aiser-actions, .closing-actions) {
     flex-wrap: nowrap;
@@ -270,7 +251,6 @@ nav {
     font-size: var(--fs-3xs);
   }
 }
-/* skip link: first tab stop, visible on focus */
 .skip-link {
   position: fixed;
   top: 8px;
@@ -288,8 +268,6 @@ nav {
   transform: none;
 }
 
-/* signature: a small green dot marks a place or category on photos and events,
-   the same mark as the hero's place caption */
 .gal-cat,
 .event-meta {
   display: inline-flex;
@@ -309,9 +287,7 @@ nav {
   background: var(--brand-soft, var(--brand));
 }
 
-/* ---------- Logo: sun / home / water symbol + wordmark ---------- */
 .logo-lockup {
-  /* one green for the water and "ARCH"; orange for the sun */
   --logo-green: #3db454;
   --logo-sun: #ef6a3a;
   display: inline-flex;
@@ -351,12 +327,10 @@ nav {
   }
 }
 
-/* text links: at least a 32px tap target, underline unchanged */
 .txtlink {
   min-height: 32px;
 }
 
-/* ---------- phones: hero primary button full width, secondary as a plain link below it ---------- */
 @media (max-width: 767px) {
   section.hero .hero-actions {
     flex-direction: column;
@@ -380,7 +354,6 @@ nav {
   }
 }
 @media (max-width: 767px) {
-  /* the outline is drawn by ::before; on phones the secondary hero action has none */
   section.hero .hero-actions .btn-outline::before {
     display: none;
   }
@@ -390,7 +363,6 @@ nav {
   }
 }
 
-/* ---------- phones: closing banner, primary full width, secondary as a link below ---------- */
 @media (max-width: 767px) {
   section.closing .closing-actions {
     flex-direction: column;
@@ -419,7 +391,6 @@ nav {
   }
 }
 
-/* ---------- floating buttons: WhatsApp right, back to top left ---------- */
 .fab {
   position: fixed;
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
@@ -448,7 +419,6 @@ nav {
   outline: 2px solid var(--white);
   outline-offset: 3px;
 }
-/* WhatsApp: the official rounded-square icon fills the button */
 .fab-whatsapp {
   right: 20px;
   overflow: hidden;
@@ -460,7 +430,6 @@ nav {
   width: 100%;
   height: 100%;
 }
-/* Donate: a heart, stacked above WhatsApp */
 .fab-donate {
   right: 20px;
   bottom: calc(20px + 52px + 12px + env(safe-area-inset-bottom, 0px));
@@ -484,7 +453,6 @@ nav {
   color: var(--white);
   background: var(--dark);
   border: 1px solid rgba(var(--white-rgb), 0.16);
-  /* hidden until the visitor scrolls down */
   opacity: 0;
   transform: translateY(12px);
   pointer-events: none;
@@ -497,7 +465,6 @@ nav {
 .fab-top.is-visible:hover {
   transform: translateY(-2px);
 }
-/* hidden while reading down the page, so they never cover text; back when scrolling up */
 .fab.is-away:not(:focus-visible) {
   opacity: 0;
   transform: translateY(12px);

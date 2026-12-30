@@ -29,17 +29,15 @@ require FAH_DIR . 'includes/dashboard.php';
 
 register_activation_hook( __FILE__, 'fah_activate' );
 
-/** Everything a fresh WordPress needs, done once on activation. */
 function fah_activate() {
 	fah_register_content_types();
 
-	// The site reads /wp-json/…, which needs "pretty" permalinks.
 	if ( ! get_option( 'permalink_structure' ) ) {
 		update_option( 'permalink_structure', '/%postname%/' );
 	}
 	flush_rewrite_rules();
 
-	fah_secret(); // generate the shared secret now, so it is ready to copy
+	fah_secret();
 	fah_import_starter_content();
 }
 

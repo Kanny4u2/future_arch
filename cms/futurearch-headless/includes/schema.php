@@ -1,14 +1,7 @@
 <?php
-/**
- * Every editable field, grouped by where it is edited. The Next.js site (lib/wp.ts) reads these
- * names from the REST API under `acf`, so keep the names stable.
- *
- * Field types: text, textarea, lines (one item per line), url, email, date, select, checkbox, image.
- */
 
 defined( 'ABSPATH' ) || exit;
 
-/** Pages the plugin owns: slug => title. Their edit screens show fields instead of the content editor. */
 function fah_field_pages() {
 	return array(
 		'home'          => 'Home',
@@ -147,7 +140,6 @@ function fah_schema() {
 	return $schema;
 }
 
-/** The field groups that apply to a post. */
 function fah_groups_for( $post ) {
 	$post = get_post( $post );
 	if ( ! $post ) {
@@ -164,7 +156,6 @@ function fah_groups_for( $post ) {
 	return $groups;
 }
 
-/** Flat list of fields for a post. */
 function fah_fields_for( $post ) {
 	$fields = array();
 	foreach ( fah_groups_for( $post ) as $group ) {

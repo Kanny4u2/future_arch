@@ -6,15 +6,10 @@ import type { PageSections } from "@/content/page-sections";
 
 type Story = PageSections["work"]["story"];
 
-/**
- * Phones only, right after the hero: a guided journey.
- * The section pins to the screen; scrolling down moves through the cards one by one,
- * and while it is in focus every other section fades to grey.
- * With reduced motion it falls back to a plain horizontal swipe.
- */
-/** "From housing policy to sustainable human settlements": one home, step by step. Edited under Other pages → Our Work → Story. */
 export default function MobileStory({ content }: { content: Story }) {
-  const STEPS = content.steps.filter((s) => s.image).map((s, i, all) => ({ src: s.image, alt: s.alt, line: s.line, end: i === all.length - 1 }));
+  const STEPS = content.steps
+    .filter((s) => s.image)
+    .map((s, i, all) => ({ src: s.image, alt: s.alt, line: s.line, end: i === all.length - 1 }));
   const section = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [guided, setGuided] = useState(false);
@@ -26,7 +21,6 @@ export default function MobileStory({ content }: { content: Story }) {
     let frame = 0;
     let last = { on: false, step: -1, focus: false };
 
-    // reads layout once per frame and touches React/DOM only when something actually changed
     const measure = () => {
       frame = 0;
       const on = phone.matches && !reduce.matches;
@@ -35,10 +29,9 @@ export default function MobileStory({ content }: { content: Story }) {
       let focus = false;
       if (el && on) {
         const r = el.getBoundingClientRect();
-        const run = Math.max(1, el.offsetHeight - window.innerHeight); // scroll distance while pinned
+        const run = Math.max(1, el.offsetHeight - window.innerHeight);
         const progress = Math.min(1, Math.max(0, -r.top / run));
         step = Math.min(STEPS.length - 1, Math.floor(progress * STEPS.length));
-        // in focus from when it reaches the top until it is about to leave
         focus = r.top < window.innerHeight * 0.25 && r.bottom > window.innerHeight * 0.75;
       }
       if (on !== last.on) setGuided(on);
@@ -65,7 +58,6 @@ export default function MobileStory({ content }: { content: Story }) {
     };
   }, [STEPS.length]);
 
-  /** a dot jumps to the scroll position where that card is shown */
   const go = (i: number) => {
     const el = section.current;
     if (!el) return;

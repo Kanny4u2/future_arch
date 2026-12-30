@@ -8,14 +8,8 @@ import { SDG_DISCLAIMER, SDG_LINKS, SDG_NAMES, sdgIcon } from "@/content/sdg";
 import { titleCase } from "@/lib/title-case";
 import { SiteText } from "@/components/layout/SiteContent";
 
-/*
- * Building blocks for the blueprint pages (styles/blocks.css).
- * Every page is: PageHero, then Sections holding Cards, Flow, Bars, SdgRow and Actions.
- */
-
 export type Action = { label: string; href: string; variant?: "primary" | "outline" };
 
-/** Buttons. On dark backgrounds the outline button turns light. */
 export function Actions({ items, dark = false, className }: { items: Action[]; dark?: boolean; className?: string }) {
   return (
     <div className={cx("bp-actions", className)}>
@@ -39,12 +33,10 @@ type HeroProps = {
   title: ReactNode;
   lead?: ReactNode;
   eyebrow?: string;
-  /** background photo; `credit` shows under the hero as a small caption */
   photo?: { src: string; credit?: string; position?: string };
   actions?: Action[];
 };
 
-/** Dark page header with an optional photo behind it. */
 export function PageHero({ title, lead, eyebrow, photo, actions }: HeroProps) {
   return (
     <section className={cx("bp-hero on-dark", photo && "has-photo")}>
@@ -77,14 +69,11 @@ type SectionProps = {
   align?: "left" | "center";
   children?: ReactNode;
   className?: string;
-  /** a photo beside the text: heading and content on one side, the photo on the other; two photos sit side by side */
   photo?: SidePhoto | SidePhoto[];
   photoSide?: "left" | "right";
-  /** content shown under the photo */
   aside?: ReactNode;
 };
 
-/** `title` shows in bold before the caption */
 export type SidePhoto = { src: string; alt: string; title?: string; caption?: string; position?: string };
 
 function SideFigure({ photo, className }: { photo: SidePhoto; className?: string }) {
@@ -108,7 +97,6 @@ function SideFigure({ photo, className }: { photo: SidePhoto; className?: string
   );
 }
 
-/** A page section with an optional heading. */
 export function Section({
   id,
   title,
@@ -166,7 +154,6 @@ export function Section({
 
 export type CardItem = Step & { href?: string; cta?: string; tag?: string; img?: { src: string; alt: string } };
 
-/** A grid of short cards; a card with `href` is a link. */
 export function Cards({
   items,
   cols = 3,
@@ -206,7 +193,6 @@ export function Cards({
   );
 }
 
-/** Steps joined by arrows: blue, then teal, then green (the blueprint's diagram colours). */
 export function Flow({ steps, label, numbered = false }: { steps: Step[]; label: string; numbered?: boolean }) {
   return (
     <ol className="bp-flow" aria-label={label}>
@@ -223,18 +209,15 @@ export function Flow({ steps, label, numbered = false }: { steps: Step[]; label:
   );
 }
 
-/** Horizontal percentage bars with the source and its limits underneath. */
 export function Bars({
   rows,
   source,
   label,
 }: {
-  /** `key` marks the one figure that carries the accent; the rest stay neutral */
   rows: { label: string; value: number; key?: boolean }[];
   source: string;
   label: string;
 }) {
-  // one number format per chart: if any value has a decimal, all get one
   const digits = rows.some((r) => !Number.isInteger(r.value)) ? 1 : 0;
   return (
     <figure className="bp-bars">
@@ -256,7 +239,6 @@ export function Bars({
   );
 }
 
-/** Official SDG icons, intact, each linked to nothing (they are alignment, not proof of impact). */
 export function SdgRow({ goals, size = "md" }: { goals: number[]; size?: "sm" | "md" }) {
   return (
     <ul className={cx("bp-sdgs", `is-${size}`)}>
@@ -277,15 +259,20 @@ export function SdgRow({ goals, size = "md" }: { goals: number[]; size?: "sm" | 
   );
 }
 
-/** Goals with a line each on how FutureARCH contributes (homepage). Icons stay intact and unlinked. */
 export function GoalCards({ goals }: { goals: { n: number; text: string }[] }) {
-  // only real goal numbers have official UN artwork
   const valid = goals.filter((g) => Number.isInteger(g.n) && g.n >= 1 && g.n <= 17);
   return (
     <ul className="bp-goal-cards">
       {valid.map((g, i) => (
         <li key={g.n} className={cx("reveal", `d${(i % 4) + 1}`)}>
-          <img src={sdgIcon(g.n)} alt={`Goal ${g.n}: ${SDG_NAMES[g.n]}`} width={466} height={466} loading="lazy" decoding="async" />
+          <img
+            src={sdgIcon(g.n)}
+            alt={`Goal ${g.n}: ${SDG_NAMES[g.n]}`}
+            width={466}
+            height={466}
+            loading="lazy"
+            decoding="async"
+          />
           <p className="text-small">{g.text}</p>
         </li>
       ))}
@@ -293,7 +280,6 @@ export function GoalCards({ goals }: { goals: { n: number; text: string }[] }) {
   );
 }
 
-/** The UN disclaimer, required wherever SDG icons are shown. */
 export function SdgNotice() {
   return (
     <p className="bp-sdg-notice">
@@ -310,7 +296,6 @@ export function SdgNotice() {
   );
 }
 
-/** Related goals block used at the foot of pillar and project pages: text and buttons beside the icons, the UN notice underneath. */
 export function RelatedGoals({ goals, actions }: { goals: number[]; actions?: Action[] }) {
   return (
     <div className="bp-related reveal">
@@ -341,17 +326,14 @@ export function RelatedGoals({ goals, actions }: { goals: number[]; actions?: Ac
   );
 }
 
-/** A short status label: published / under development / proposed. */
 export function Status({ children }: { children: string }) {
   return <span className={cx("bp-status", `is-${children.toLowerCase().replace(/\s+/g, "-")}`)}>{children}</span>;
 }
 
-/** Small italic caption for diagrams and figures. */
 export function Note({ children }: { children: ReactNode }) {
   return <p className="bp-note">{children}</p>;
 }
 
-/** The fundamental theme of FutureARCH, as a quiet full-width statement. */
 export function ThemeLine({ children, label = "Our founding principle" }: { children: string; label?: string }) {
   return (
     <section className="bp-theme" aria-label="Our fundamental theme">
@@ -365,7 +347,6 @@ export function ThemeLine({ children, label = "Our founding principle" }: { chil
   );
 }
 
-/** Support Our Mission: funding, sponsorship and institutional collaboration, by enquiry (no payments yet). */
 export type SupportContent = {
   title: string;
   text: string;

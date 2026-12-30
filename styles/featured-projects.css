@@ -1,22 +1,16 @@
-/* ========== FEATURED PROJECTS ==========
-   Intro, category links, then one large lead card beside four photo cards.
-   Card text sits on a dark fade at the bottom of each photo, so it reads on any image. */
 .fp {
   position: relative;
   overflow: hidden;
   padding-block: var(--space-section);
   background: var(--bg-3);
 }
-/* faint blueprint grid in the top-right corner */
 .fp > .container {
   position: relative;
   z-index: 1;
 }
-/* ---------- intro ---------- */
 .fp-head {
   margin-bottom: 24px;
 }
-/* ---------- category links ---------- */
 .fp-filters {
   display: flex;
   flex-wrap: wrap;
@@ -43,14 +37,12 @@
   border-color: var(--brand);
   color: var(--brand);
 }
-/* ---------- grid ---------- */
 .fp-grid {
   display: grid;
   grid-template-columns: 1.9fr 1fr 1fr;
   grid-template-rows: repeat(2, minmax(220px, auto));
   gap: 12px;
 }
-/* shared photo-card frame */
 .fp-featured,
 .fp-card {
   position: relative;
@@ -71,7 +63,6 @@
   object-fit: cover;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-/* dark fade behind the text */
 .fp-featured::after,
 .fp-card::after {
   content: "";
@@ -86,7 +77,6 @@
   );
 }
 .fp-featured:hover > img,
-/* shared text on photos */
 .fp-featured h3,
 .fp-card h3 {
   color: var(--white);
@@ -108,7 +98,6 @@
   flex-shrink: 0;
   color: var(--brand-soft);
 }
-/* ---------- lead card ---------- */
 .fp-featured {
   grid-row: 1 / 3;
   grid-column: 1;
@@ -153,7 +142,6 @@
   align-self: flex-start;
   margin-top: 24px;
 }
-/* ---------- photo cards ---------- */
 .fp-card {
   min-height: 220px;
 }
@@ -200,7 +188,6 @@
 .fp-card:hover .fp-go {
   background: var(--brand-hover);
 }
-/* ---------- closing line ---------- */
 .fp-statement {
   margin-top: clamp(24px, 3vw, 40px);
   text-align: center;
@@ -216,7 +203,6 @@
   margin: 14px auto 0;
   background: var(--brand);
 }
-/* ---------- responsive ---------- */
 @media (max-width: 1024px) {
   .fp-grid {
     grid-template-columns: 1fr 1fr;
@@ -236,8 +222,6 @@
     grid-template-columns: repeat(2, auto);
   }
 }
-/* ---------- polish: legible text on any photo ---------- */
-/* lead card copy sits on a frosted panel instead of straight on the image */
 .fp-feat-body {
   margin: clamp(14px, 1.6vw, 22px);
   padding: clamp(20px, 2vw, 28px);
@@ -256,7 +240,6 @@
 .fp-feat-stats dt {
   color: rgba(var(--white-rgb), 0.75);
 }
-/* category tags: one style on every card */
 .fp-pill {
   border: 1px solid rgba(var(--white-rgb), 0.16);
   color: var(--white);
@@ -275,7 +258,6 @@
   background: var(--brand-light);
 }
 
-/* phones: the four SDG figures sit in a clean 2×2, values never split */
 @media (max-width: 560px) {
   .fp-featured .fp-feat-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));

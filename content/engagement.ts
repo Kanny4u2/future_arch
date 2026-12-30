@@ -1,9 +1,3 @@
-/**
- * International engagement photographs (Revision Brief, 29 Dec 2026).
- * The Oman and Nizwa photographs are the founder's own; COP31 and Baku are existing website photographs.
- * Images are shown as supplied, with short captions naming the place and the occasion only:
- * nothing here claims attendance at a particular meeting beyond what the caption states.
- */
 export type Visit = { src: string; alt: string; caption: string };
 
 export const VISITS: Visit[] = [
@@ -49,14 +43,15 @@ export const VISITS: Visit[] = [
   },
 ];
 
-/** Tunisia: a space kept for the founder's own photographs, which follow once dates are confirmed. */
 export const VISITS_PENDING = {
   place: "Tunisia",
   text: "Regional development, infrastructure and heritage. Photographs to follow.",
 };
 
-/** Wider research context: published references rather than project claims. */
 export const VISIT_REFERENCES = [
   { label: "Oman: UNESCO, Aflaj Irrigation Systems of Oman", href: "https://whc.unesco.org/en/list/1207" },
-  { label: "Tunisia: UNESCO Urban Heritage Atlas, Medina of Tunis", href: "https://whc.unesco.org/en/urban-heritage-atlas/tunis" },
+  {
+    label: "Tunisia: UNESCO Urban Heritage Atlas, Medina of Tunis",
+    href: "https://whc.unesco.org/en/urban-heritage-atlas/tunis",
+  },
 ];

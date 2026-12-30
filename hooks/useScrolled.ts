@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-/** True once the window has scrolled further than `threshold` pixels. */
 export function useScrolled(threshold: number) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {

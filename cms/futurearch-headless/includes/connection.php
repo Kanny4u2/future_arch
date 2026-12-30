@@ -1,17 +1,12 @@
 <?php
-/**
- * FutureARCH admin menu, the Connection screen, and telling the website to refresh after every save.
- */
 
 defined( 'ABSPATH' ) || exit;
 
-/** The Next.js website address, without a trailing slash. */
 function fah_next_url() {
 	$url = defined( 'FUTUREARCH_NEXT_URL' ) ? FUTUREARCH_NEXT_URL : get_option( 'fah_next_url', '' );
 	return untrailingslashit( (string) $url );
 }
 
-/** Shared secret the website checks before refreshing. Created on first use. */
 function fah_secret() {
 	if ( defined( 'FUTUREARCH_REVALIDATE_SECRET' ) ) {
 		return FUTUREARCH_REVALIDATE_SECRET;
@@ -24,18 +19,15 @@ function fah_secret() {
 	return $secret;
 }
 
-/* ------------------------------------------------------------------ refresh the website after changes */
-
 function fah_queue_refresh() {
 	if ( ! fah_next_url() || ! empty( $GLOBALS['fah_importing'] ) ) {
 		return;
 	}
 	if ( ! has_action( 'shutdown', 'fah_send_refresh' ) ) {
-		add_action( 'shutdown', 'fah_send_refresh' ); // once, after every field is saved
+		add_action( 'shutdown', 'fah_send_refresh' );
 	}
 }
 
-/** Ask the website to refresh. Returns [status code or 0, message]. */
 function fah_send_refresh( $blocking = false ) {
 	$res = wp_remote_post( fah_next_url() . '/api/revalidate', array(
 		'blocking' => (bool) $blocking,
@@ -57,7 +49,6 @@ add_action( 'save_post', function ( $id, $post ) {
 	}
 	fah_queue_refresh();
 }, 20, 2 );
-// a post going live or leaving "published" (incl. a scheduled post at its time, which WordPress publishes by itself)
 add_action( 'transition_post_status', function ( $new, $old ) {
 	if ( $new !== $old && ( 'publish' === $new || 'publish' === $old ) ) {
 		fah_queue_refresh();
@@ -67,20 +58,13 @@ foreach ( array( 'deleted_post', 'trashed_post', 'untrashed_post', 'edit_attachm
 	add_action( $hook, 'fah_queue_refresh' );
 }
 
-/* ------------------------------------------------------------------ menu */
-
 add_action( 'admin_menu', function () {
-	// the menu opens on the start screen (dashboard.php); the technical set-up has its own screen for admins
 	add_menu_page( 'FutureARCH', 'FutureARCH website', 'edit_pages', 'futurearch', 'fah_render_dashboard', 'dashicons-admin-site-alt3', 3 );
 	add_submenu_page( 'futurearch', 'Edit the website', 'Start here', 'edit_pages', 'futurearch', 'fah_render_dashboard' );
 } );
 
-// After Homepage and Other pages (added at priority 20), so the menu reads:
-// Start here, Homepage, Other pages, About page, Site settings, Privacy Notice, then Connection (admins).
 add_action( 'admin_menu', function () {
 
-	// Direct links to the pages that hold the website's fields. The homepage is not one of them any more:
-	// FutureARCH → Homepage (home-sections.php) edits every homepage section.
 	global $submenu;
 	foreach ( fah_field_pages() as $slug => $title ) {
 		$page = 'home' === $slug ? null : get_page_by_path( $slug );
@@ -94,8 +78,6 @@ add_action( 'admin_menu', function () {
 	}
 	add_submenu_page( 'futurearch', 'Connection', 'Connection (set-up)', 'manage_options', 'futurearch-connection', 'fah_render_connection' );
 }, 30 );
-
-/* ------------------------------------------------------------------ actions from the Connection screen */
 
 add_action( 'admin_post_fah_save', function () {
 	check_admin_referer( 'fah_save_connection' );
@@ -152,8 +134,6 @@ function fah_back( $done ) {
 	wp_safe_redirect( add_query_arg( array( 'page' => 'futurearch-connection', 'done' => $done ), admin_url( 'admin.php' ) ) );
 	exit;
 }
-
-/* ------------------------------------------------------------------ the Connection screen */
 
 function fah_render_connection() {
 	$next     = fah_next_url();
@@ -288,7 +268,6 @@ function fah_render_notice( $done ) {
 	}
 }
 
-/* A reminder on the dashboard until the website address is set. */
 add_action( 'admin_notices', function () {
 	$screen = get_current_screen();
 	if ( fah_next_url() || ! current_user_can( 'manage_options' ) || ( $screen && false !== strpos( (string) $screen->id, 'futurearch-connection' ) ) ) {

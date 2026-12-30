@@ -7,15 +7,12 @@ import RegionsMap from "./RegionsMap";
 import { useSite } from "@/components/layout/SiteContent";
 
 const toRad = (deg: number) => (deg * Math.PI) / 180;
-/** Globe rotation that puts a longitude in front of the viewer (cobe's convention). */
 const facing = (lon: number) => Math.PI - (toRad(lon) - Math.PI / 2);
 
-/** Screens that show the flat map instead of the 3D globe. Keep in sync with styles/presence.css. */
 const FLAT_QUERY = "(max-width: 767px), (pointer: coarse)";
 
 const hub = REGIONS.find((r) => r.hub)!;
 
-/** True when the browser can draw WebGL (checked on a throwaway canvas). */
 const canUseWebGL = () => {
   try {
     return typeof ResizeObserver !== "undefined" && !!document.createElement("canvas").getContext("webgl");
@@ -23,10 +20,9 @@ const canUseWebGL = () => {
     return false;
   }
 };
-const GREEN: [number, number, number] = [0.3, 0.72, 0.38]; // --brand-soft
+const GREEN: [number, number, number] = [0.3, 0.72, 0.38];
 const MARKERS = [
   ...REGIONS.map((r) => ({ location: [r.lat, r.lon] as [number, number], size: r.hub ? 0.09 : 0.06 })),
-  // emerging collaborations: smaller markers and no arc, so they read as a different, earlier stage
   ...EMERGING.map((r) => ({ location: [r.lat, r.lon] as [number, number], size: 0.035 })),
 ];
 const ARCS = REGIONS.filter((r) => !r.hub).map((r) => ({
@@ -34,11 +30,6 @@ const ARCS = REGIONS.filter((r) => !r.hub).map((r) => ({
   to: [r.lat, r.lon] as [number, number],
 }));
 
-/**
- * Interactive 3D globe for "Where we work": FutureARCH locations as glowing markers with arcs from London.
- * Rests facing the Indian subcontinent, can be dragged and eases back on release.
- * Phones and touch tablets get the flat animated map instead; so does any browser without WebGL.
- */
 export default function RegionsGlobe() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
@@ -46,7 +37,6 @@ export default function RegionsGlobe() {
   const { labels } = useSite();
 
   useEffect(() => {
-    // phones and touch tablets get the flat map (CSS swaps them); the WebGL globe only runs on desktop
     const flat = window.matchMedia(FLAT_QUERY);
     let stop: (() => void) | undefined;
     const sync = () => {
@@ -58,8 +48,6 @@ export default function RegionsGlobe() {
       if (!canvas) return undefined;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      // the Indian subcontinent faces the viewer, with the Gulf, Africa and the UK towards the edge (client request).
-      // The globe rests there instead of spinning away; a drag turns it, and on release it eases back.
       const home = facing(70);
       let phi = home;
       let size = canvas.offsetWidth;
@@ -102,7 +90,6 @@ export default function RegionsGlobe() {
 
       const tick = () => {
         if (visible && dragX === null) {
-          // shortest way back to the subcontinent, a little each frame (instantly for reduced motion)
           const diff = Math.atan2(Math.sin(home - phi), Math.cos(home - phi));
           phi += reduced ? diff : diff * 0.04;
         }

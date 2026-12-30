@@ -4,7 +4,6 @@ import type { PageSections } from "@/content/page-sections";
 
 type Record = PageSections["events"]["record"];
 
-/** Event record card: headline figures and every event with its status. */
 export default function AiserDashboard({ content: r }: { content: Record }) {
   const isProposed = (status: string) => status.trim().toLowerCase() === r.proposedStatus.trim().toLowerCase();
   const done = r.items.filter((e) => !isProposed(e.status)).length;

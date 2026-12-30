@@ -1,5 +1,3 @@
-/** Evidence section: how FutureARCH records its events, and the events themselves. */
-
 export type EventStatus = "Completed" | "Proposed";
 
 export const EVENTS: { name: string; detail: string; status: EventStatus }[] = [

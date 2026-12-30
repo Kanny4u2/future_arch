@@ -8,8 +8,6 @@ import { FEATURED_PROJECT, PROJECT_CARDS, PROJECT_FILTERS } from "./projects";
 import { CONTACT, MAIN_NAV_LINKS, SOCIAL_LINKS } from "./site";
 import { SERVICE_CATEGORIES } from "./what-we-do";
 
-/** Guards against typos when content is edited: missing files, duplicates, malformed links. */
-
 const publicFile = (url: string) => path.join(process.cwd(), "public", decodeURIComponent(url));
 const unique = (values: string[]) => new Set(values).size === values.length;
 

@@ -1,59 +1,37 @@
 <?php
-/**
- * FutureARCH → Homepage: every homepage section's text, links, lists and images.
- *
- * The website ships with its own content (content/home-sections.ts, bundled here as data/content.json →
- * homeSections). This screen stores only the edits, as one JSON document in the option below, and the website
- * lays them over its own content. An empty field therefore always shows the website's text, never a blank.
- *
- * Read by the website at /wp-json/futurearch/v1/home-sections.
- */
 
 defined( 'ABSPATH' ) || exit;
 
 const FAH_HOME_OPTION = 'fah_home_sections';
 
-/** The website's built-in homepage content: the shape the editor follows and the placeholder text it shows. */
 function fah_home_defaults() {
 	$data = fah_starter_data();
 	return is_array( $data['homeSections'] ?? null ) ? $data['homeSections'] : array();
 }
 
-/** The saved edits (an array, possibly empty). */
 function fah_home_edits() {
 	$raw  = get_option( FAH_HOME_OPTION, '' );
 	$json = is_string( $raw ) && '' !== $raw ? json_decode( $raw, true ) : null;
 	return is_array( $json ) ? $json : array();
 }
 
-/* ------------------------------------------------------------------ REST: what the website reads */
-
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'futurearch/v1', '/home-sections', array(
 		'methods'             => 'GET',
-		'permission_callback' => '__return_true', // public content, the same as the pages it fills
+		'permission_callback' => '__return_true',
 		'callback'            => function () {
 			$edits = fah_home_edits();
-			// an empty JSON object, not an empty list, so the website always gets the same shape
 			return rest_ensure_response( $edits ? $edits : new stdClass() );
 		},
 	) );
 } );
 
-/* ------------------------------------------------------------------ cleaning what the editor sends */
-
-/** Fields that hold a link or an image address. */
 function fah_home_is_url_key( $key ) {
 	return in_array( $key, array( 'href', 'src', 'image', 'photo' ), true );
 }
 
-/**
- * Keeps only the fields the website knows (the shape of the defaults), with safe values:
- * plain text, numbers, and links/images that are site-relative ("/images/…", "#services") or http(s).
- */
 function fah_home_clean( $value, $default, $key = '' ) {
 	if ( is_array( $default ) && array_keys( $default ) === range( 0, count( $default ) - 1 ) ) {
-		// a list: every row follows the shape of the first default row
 		if ( ! is_array( $value ) ) {
 			return null;
 		}
@@ -94,14 +72,12 @@ function fah_home_clean( $value, $default, $key = '' ) {
 			return '';
 		}
 		if ( preg_match( '#^(/|\#|\?)#', $value ) ) {
-			return sanitize_text_field( $value ); // site-relative: an image in the website's public/ folder, an anchor or a query
+			return sanitize_text_field( $value );
 		}
 		return esc_url_raw( $value, array( 'http', 'https', 'mailto', 'tel' ) );
 	}
 	return sanitize_textarea_field( $value );
 }
-
-/* ------------------------------------------------------------------ saving */
 
 add_action( 'admin_post_fah_save_home', function () {
 	check_admin_referer( 'fah_save_home' );
@@ -117,16 +93,10 @@ add_action( 'admin_post_fah_save_home', function () {
 	exit;
 } );
 
-/* ------------------------------------------------------------------ the screen */
-
 add_action( 'admin_menu', function () {
 	add_submenu_page( 'futurearch', 'Homepage', 'Homepage', 'edit_pages', 'futurearch-home', 'fah_render_home_sections', 1 );
 }, 20 );
 
-/*
- * The old Home page screen (a few fields for the hero, "Who we are" and the closing band) is replaced by this
- * one. Anyone who opens it, from Pages or an old bookmark, lands here instead, so there is one homepage editor.
- */
 add_action( 'load-post.php', function () {
 	$id   = (int) ( $_GET['post'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification
 	$home = get_page_by_path( 'home' );

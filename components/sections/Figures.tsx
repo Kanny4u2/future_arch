@@ -1,6 +1,5 @@
 import { WHO_METRICS } from "@/content/who-we-are";
 
-/** Three very large numbers on a solid green band. */
 export default function Figures() {
   return (
     <section className="figures" aria-label="FutureARCH in numbers">

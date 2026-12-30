@@ -10,7 +10,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("research");
 }
 
-/** Edited in WordPress → FutureARCH → Other pages → Research. */
 export default async function ResearchPage() {
   const { hero, evidence, programmes } = await getPageSections("research");
   return (

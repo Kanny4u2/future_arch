@@ -1,12 +1,6 @@
 <?php
-/**
- * Edit screens for the fields in schema.php, saving them as post meta,
- * and exposing them to the website through the REST API under `acf`.
- */
 
 defined( 'ABSPATH' ) || exit;
-
-/* ------------------------------------------------------------------ classic edit screen for field-only content */
 
 function fah_is_field_screen( $post ) {
 	$post = get_post( $post );
@@ -23,14 +17,11 @@ add_filter( 'use_block_editor_for_post', function ( $use, $post ) {
 	return fah_is_field_screen( $post ) ? false : $use;
 }, 10, 2 );
 
-// The Home, About and Site settings pages are edited through their fields only.
 add_action( 'edit_form_after_title', function ( $post ) {
 	if ( 'page' === $post->post_type && array_key_exists( $post->post_name, fah_field_pages() ) ) {
 		echo '<style>#postdivrich{display:none}</style>';
 	}
 } );
-
-/* ------------------------------------------------------------------ meta boxes */
 
 add_action( 'add_meta_boxes', function ( $post_type, $post ) {
 	foreach ( fah_groups_for( $post ) as $key => $group ) {
@@ -108,8 +99,6 @@ function fah_render_box( $post, $box ) {
 	echo '</div>';
 }
 
-/* ------------------------------------------------------------------ saving */
-
 add_action( 'save_post', function ( $post_id ) {
 	if ( ! isset( $_POST['fah_nonce'], $_POST['fah'] ) || ! wp_verify_nonce( sanitize_key( $_POST['fah_nonce'] ), 'fah_save' ) ) {
 		return;
@@ -148,8 +137,6 @@ function fah_sanitize( $f, $value ) {
 	}
 }
 
-/* ------------------------------------------------------------------ REST API: fields under `acf` */
-
 add_action( 'rest_api_init', function () {
 	register_rest_field( array( 'page', 'fa_event', 'fa_theme' ), 'acf', array(
 		'get_callback' => function ( $item ) {
@@ -171,8 +158,6 @@ add_action( 'rest_api_init', function () {
 	) );
 } );
 
-/* ------------------------------------------------------------------ admin assets */
-
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	$on_edit = in_array( $hook, array( 'post.php', 'post-new.php' ), true ) && fah_is_field_screen( get_post() ?: (int) ( $_GET['post'] ?? 0 ) ); // phpcs:ignore WordPress.Security.NonceVerification
 	$on_new  = 'post-new.php' === $hook && in_array( get_current_screen()->post_type ?? '', array( 'fa_event', 'fa_theme' ), true );
@@ -185,7 +170,6 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	wp_enqueue_script( 'fah-admin', FAH_URL . 'assets/admin.js', array( 'jquery' ), FAH_VERSION, true );
 } );
 
-/* Mark the plugin's pages in the Pages list. */
 add_filter( 'display_post_states', function ( $states, $post ) {
 	if ( 'page' === $post->post_type && array_key_exists( $post->post_name, fah_field_pages() ) ) {
 		$states['fah'] = 'Website content';

@@ -12,9 +12,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("donate");
 }
 
-/** Support Our Mission: enquiries only. Every text and photo is edited under WordPress → Other pages → Support Our Mission. */
 export default async function DonatePage() {
-  const [settings, { hero, ways, uses, enquiry, theme }] = await Promise.all([getSiteSettings(), getPageSections("donate")]);
+  const [settings, { hero, ways, uses, enquiry, theme }] = await Promise.all([
+    getSiteSettings(),
+    getPageSections("donate"),
+  ]);
   return (
     <>
       <SiteHeader current="/donate" />
@@ -58,8 +60,6 @@ export default async function DonatePage() {
                   </article>
                 ))}
               </div>
-              {/* enquiries only: no amounts, recurring giving or payment details until the client's banking and
-                  fundraising arrangements are in place (Revision Brief, 29 Dec 2026) */}
               <div className="dn-card reveal d2">
                 <h3 className="heading-card">{titleCase(enquiry.title)}</h3>
                 <p className="dn-lead">{enquiry.text}</p>

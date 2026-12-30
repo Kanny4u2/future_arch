@@ -4,7 +4,6 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { getSiteSettings } from "@/lib/wp";
 
-/** Header, main and footer around a page. `current` highlights the matching menu link. */
 export default async function PageShell({ current, children }: { current: string; children: ReactNode }) {
   const settings = await getSiteSettings();
   return (

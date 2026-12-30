@@ -1,4 +1,3 @@
-/* ---------- About page: story section + profile blocks ---------- */
 .story {
   padding-block: calc(var(--space-section) + 80px) var(--space-section);
   background: var(--dark);
@@ -26,7 +25,6 @@
   height: 100%;
   object-fit: cover;
   object-position: 60% 50%;
-  /* the source has a white margin around the portrait; scale it out of the frame */
   transform: scale(1.22);
   transform-origin: 60% 50%;
 }
@@ -76,7 +74,6 @@
   color: var(--white);
 }
 
-/* ---------- Body sections: same headings, cards and backgrounds as the homepage ---------- */
 .ab {
   padding-block: var(--space-section);
   background: var(--bg);
@@ -265,7 +262,6 @@
   font-size: var(--fs-body);
 }
 
-/* Founder: heading above, cards in three columns */
 .ab-stack .ab-label {
   position: static;
   margin-bottom: clamp(32px, 4vw, 48px);
@@ -290,17 +286,13 @@
   }
 }
 
-/* full-bleed photo band between vision and mission */
-/* ---------- On-site photo row between the founder and the mission ---------- */
 .ab-band {
   padding-block: 0 var(--space-section);
   background: var(--bg);
 }
 .ab-band-grid {
   display: grid;
-  /* the first photo leads, the rest follow */
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  /* one row height for all four, so the row has a straight bottom edge */
   grid-auto-rows: clamp(280px, 26vw, 420px);
   gap: 16px;
 }
@@ -318,7 +310,6 @@
   object-fit: cover;
   transition: transform 0.8s var(--ease);
 }
-/* soft fade at the bottom so the caption always reads */
 .ab-shot::after {
   content: "";
   position: absolute;
@@ -352,7 +343,6 @@
   }
 }
 
-/* site photo behind the founder story, darkened so the text stays readable */
 .story.has-photo {
   position: relative;
   isolation: isolate;
@@ -372,10 +362,14 @@
 }
 .story-shade {
   z-index: -1;
-  background: linear-gradient(90deg, rgba(var(--dark-rgb), 0.78) 0%, rgba(var(--dark-rgb), 0.9) 45%, rgba(var(--dark-rgb), 0.94) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(var(--dark-rgb), 0.78) 0%,
+    rgba(var(--dark-rgb), 0.9) 45%,
+    rgba(var(--dark-rgb), 0.94) 100%
+  );
 }
 
-/* ---------- About the founder: small portrait, the text leads ---------- */
 .ab-founder {
   padding-block: var(--space-section);
   background: var(--bg);

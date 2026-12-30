@@ -1,6 +1,5 @@
 export const PRIVACY_UPDATED = "10 December 2026";
 
-/** Plain-language notice based on how the site works today. Have it reviewed before relying on it legally. */
 export const PRIVACY_SECTIONS = [
   {
     title: "Who we are",

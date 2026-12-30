@@ -5,8 +5,13 @@ import { ArrowRightIcon } from "@/components/icons/ui";
 import { PILLARS, PROGRAMMES, pillarHref } from "@/content/focus";
 import { titleCase } from "@/lib/title-case";
 
-/** Seven pillars around one purpose (blueprint page 04). Every node opens its pillar page. */
-export function PillarHub({ title = "FutureARCH", text = "People, places and planet" }: { title?: string; text?: string }) {
+export function PillarHub({
+  title = "FutureARCH",
+  text = "People, places and planet",
+}: {
+  title?: string;
+  text?: string;
+}) {
   return (
     <figure className="bp-hub" aria-label={`Seven pillars around one purpose: ${text.toLowerCase()}`}>
       <div className="bp-hub-core">
@@ -24,7 +29,6 @@ export function PillarHub({ title = "FutureARCH", text = "People, places and pla
   );
 }
 
-/** Seven tappable topic cards (under the hub, and on the homepage). */
 export type PillarItem = { name: string; caption: string; image: string; href: string };
 
 const PILLAR_ITEMS: PillarItem[] = PILLARS.map((p) => ({
@@ -34,7 +38,6 @@ const PILLAR_ITEMS: PillarItem[] = PILLARS.map((p) => ({
   href: pillarHref(p),
 }));
 
-/** The pillars as a contents list. The homepage passes its edited rows; other pages use the pillar data. */
 export function PillarCards({ items = PILLAR_ITEMS }: { items?: PillarItem[] }) {
   return (
     <ol className="bp-pillars" aria-label="Contents: the seven pillars">
@@ -54,7 +57,6 @@ export function PillarCards({ items = PILLAR_ITEMS }: { items?: PillarItem[] }) 
   );
 }
 
-/** Research & Academic Collaboration and the 2027 summer schools, as in the client's reference screenshot. */
 export type ProgrammeItem = {
   title: string;
   text: string;

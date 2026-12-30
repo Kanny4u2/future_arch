@@ -18,7 +18,7 @@ describe("CountUp", () => {
     const el = container.firstElementChild!;
 
     act(() => intersect(el));
-    expect(el.textContent).not.toBe("0"); // first frame already rendered
+    expect(el.textContent).not.toBe("0");
     await act(async () => vi.advanceTimersByTime(2000));
     expect(el).toHaveTextContent("181,349");
     vi.useRealTimers();

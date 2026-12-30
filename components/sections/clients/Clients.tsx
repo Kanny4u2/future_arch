@@ -4,9 +4,11 @@ import { CLIENTS } from "@/content/clients";
 import { PAGE_SECTIONS, type PageSections } from "@/content/page-sections";
 import { cx, reveal } from "@/lib/classnames";
 
-/** "Who we work with": six audience tiles, each with its own icon. */
-/** The names are edited under Other pages → About; each keeps the icon of its place in the list. */
-export default function Clients({ content = PAGE_SECTIONS.about.partners }: { content?: PageSections["about"]["partners"] }) {
+export default function Clients({
+  content = PAGE_SECTIONS.about.partners,
+}: {
+  content?: PageSections["about"]["partners"];
+}) {
   const items = content.items.filter((c) => c.name).slice(0, CLIENTS.length);
   return (
     <section className="clients">

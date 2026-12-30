@@ -1,20 +1,3 @@
-/* ========== Reusable headings and descriptions ==========
-   NOTE: SectionHeading builds .heading-* and .text-* names at runtime, so searching the code for a
-   class name will not find them. Keep every class listed below.
-   Use these classes (or the <SectionHeading> component) instead of styling text per section.
-   Sizes, weights and spacing come from the tokens in base.css.
-
-   Headings      .heading-display  hero / closing headline
-                 .heading-section  section title
-                 .heading-sub      sub-section title
-                 .heading-card     card title
-   Descriptions  .text-kicker      short bold line under a title
-                 .text-lead        intro paragraph
-                 .text-body        regular paragraph
-                 .text-small       card / supporting text
-   Accent        .accent           highlighted words inside a heading
-   Modifiers     .on-dark          light text for dark backgrounds
-                 .heading-block    title + description stack (.is-center to centre it) */
 .heading-display,
 .heading-section,
 .heading-sub,
@@ -53,7 +36,6 @@
 .text-small {
   line-height: var(--lh-relaxed);
   text-wrap: pretty;
-  /* no single-word last lines */
   color: var(--text-2);
   max-width: 52ch;
 }
@@ -66,11 +48,9 @@
 .text-small {
   font-size: var(--fs-sm);
 }
-/* headings are one colour */
 .accent {
   color: inherit;
 }
-/* title + description stack */
 .heading-block > * + * {
   margin-top: 16px;
 }
@@ -83,16 +63,12 @@
 .heading-block.is-center > * {
   margin-inline: auto;
 }
-/* dark backgrounds */
 .on-dark :is(.heading-display, .heading-section, .heading-sub, .heading-card, .text-kicker) {
   color: var(--white);
 }
 .on-dark :is(.text-lead, .text-body, .text-small) {
   color: rgba(var(--white-rgb), 0.72);
 }
-/* eyebrow: small pill label above a title (SectionHeading eyebrow prop) */
-/* eyebrow: one style site-wide, a short green rule and a sentence-case label */
-/* section label: dark text led by the small green square from the FutureARCH logo */
 .eyebrow {
   display: inline-flex;
   align-items: center;

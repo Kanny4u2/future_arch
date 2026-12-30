@@ -1,6 +1,3 @@
-/** Where FutureARCH works: one entry per country, shown on the map and as region cards. */
-
-/** Map frame for public/images/world-dots.svg (equirectangular). Keep in sync with that file. */
 export const MAP_FRAME = { lonMin: -105, lonMax: 100, latMax: 64, latMin: -24, width: 1000, height: 429 };
 
 export type Region = {
@@ -11,7 +8,6 @@ export type Region = {
   places: string;
   lon: number;
   lat: number;
-  /** the founding base: arcs start here */
   hub?: boolean;
 };
 
@@ -82,11 +78,6 @@ export const REGIONS: Region[] = [
   },
 ];
 
-/**
- * Emerging research collaborations (Revision Brief, 29 Dec 2026): listed separately from the countries above,
- * and never presented as confirmed institutional partnerships. Pins sit at the place of the exchange where one
- * is documented (Nizwa), otherwise near the country's centre, with no city named.
- */
 export type EmergingRegion = { id: string; country: string; note: string; lon: number; lat: number };
 
 export const EMERGING: EmergingRegion[] = [
@@ -97,7 +88,6 @@ export const EMERGING: EmergingRegion[] = [
 
 export const EMERGING_NOTE = "Not confirmed institutional partnerships.";
 
-/** Map position of a point, in map units (0–width, 0–height). */
 export const project = (lon: number, lat: number) => ({
   x: ((lon - MAP_FRAME.lonMin) / (MAP_FRAME.lonMax - MAP_FRAME.lonMin)) * MAP_FRAME.width,
   y: ((MAP_FRAME.latMax - lat) / (MAP_FRAME.latMax - MAP_FRAME.latMin)) * MAP_FRAME.height,

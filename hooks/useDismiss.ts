@@ -3,16 +3,12 @@
 import { type RefObject, useEffect, useEffectEvent } from "react";
 
 type Options = {
-  /** Only listen while the element is open. */
   active: boolean;
   onDismiss: () => void;
-  /** Dismiss on clicks outside this element. */
   outsideOf?: RefObject<HTMLElement | null>;
-  /** Dismiss on the Escape key. */
   escape?: boolean;
 };
 
-/** Closes popovers/panels on outside click and/or Escape. */
 export function useDismiss({ active, onDismiss, outsideOf, escape = false }: Options) {
   const dismiss = useEffectEvent(onDismiss);
   useEffect(() => {

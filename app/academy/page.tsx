@@ -8,17 +8,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("academy");
 }
 
-/**
- * Blueprint page 16. Courses show only once dates, trainers, fees and accreditation are verified;
- * nothing here implies an approved qualification or awarding-body status. Edited under Other pages → Academy.
- */
 export default async function AcademyPage() {
   const { hero, learning, summer, how } = await getPageSections("academy");
   return (
     <PageShell current="/work-with-us">
       <PageHero eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} />
 
-      <Section id="learning" eyebrow={learning.eyebrow} title={learning.title} photo={learning.photo.src ? learning.photo : undefined}>
+      <Section
+        id="learning"
+        eyebrow={learning.eyebrow}
+        title={learning.title}
+        photo={learning.photo.src ? learning.photo : undefined}
+      >
         <Cards items={learning.cards} />
       </Section>
 

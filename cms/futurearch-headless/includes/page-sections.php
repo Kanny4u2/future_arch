@@ -1,17 +1,7 @@
 <?php
-/**
- * FutureARCH → Other pages: the inner pages' text, links, lists and photos, page by page.
- *
- * Works like the Homepage editor (home-sections.php): the website ships with its own content
- * (content/page-sections.ts, bundled as data/content.json → pageSections), this screen stores only the edits
- * (one option per page), and the website lays them over its own content, so an empty field never blanks a page.
- *
- * Read by the website at /wp-json/futurearch/v1/page-sections/<page>.
- */
 
 defined( 'ABSPATH' ) || exit;
 
-/** Names for the page switcher, in menu order. Pages the website adds later appear under their key. */
 function fah_page_names() {
 	return array(
 		'site'              => 'Site-wide',
@@ -36,7 +26,6 @@ function fah_page_names() {
 	);
 }
 
-/** Where each editable page is on the website, for "View on website". */
 function fah_page_paths() {
 	return array(
 		'home'              => '/',
@@ -62,7 +51,6 @@ function fah_page_paths() {
 	);
 }
 
-/** The website's pages, for the link picker in every link field: address => name. */
 function fah_site_pages() {
 	$pages = array(
 		'/'                                  => 'Homepage',
@@ -103,7 +91,6 @@ function fah_site_pages() {
 	return $out;
 }
 
-/** The attributes the editor script reads: link picker pages and the "View on website" address. */
 function fah_editor_attrs( $page ) {
 	$site  = untrailingslashit( (string) fah_next_url() );
 	$paths = fah_page_paths();
@@ -111,7 +98,6 @@ function fah_editor_attrs( $page ) {
 	return sprintf( ' data-pages="%s" data-view="%s"', esc_attr( wp_json_encode( fah_site_pages() ) ), esc_attr( $view ) );
 }
 
-/** Every page the website ships with: key => built-in content. */
 function fah_page_defaults_all() {
 	$data = fah_starter_data();
 	return is_array( $data['pageSections'] ?? null ) ? $data['pageSections'] : array();
@@ -132,27 +118,22 @@ function fah_page_edits( $page ) {
 	return is_array( $json ) ? $json : array();
 }
 
-/** Clears every page's edits, so each page shows the website's own content again (the "Replace" button). */
 function fah_page_reset_all() {
 	foreach ( array_keys( fah_page_defaults_all() ) as $page ) {
 		delete_option( fah_page_option( $page ) );
 	}
 }
 
-/* ------------------------------------------------------------------ REST: what the website reads */
-
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'futurearch/v1', '/page-sections/(?P<page>[a-z0-9-]+)', array(
 		'methods'             => 'GET',
-		'permission_callback' => '__return_true', // public content, the same as the pages it fills
+		'permission_callback' => '__return_true',
 		'callback'            => function ( WP_REST_Request $req ) {
 			$edits = fah_page_edits( (string) $req['page'] );
 			return rest_ensure_response( $edits ? $edits : new stdClass() );
 		},
 	) );
 } );
-
-/* ------------------------------------------------------------------ saving */
 
 add_action( 'admin_post_fah_save_page', function () {
 	check_admin_referer( 'fah_save_page' );
@@ -172,8 +153,6 @@ add_action( 'admin_post_fah_save_page', function () {
 	wp_safe_redirect( add_query_arg( array( 'page' => 'futurearch-pages', 'edit' => $page, 'saved' => 1, 'tab' => $tab ), admin_url( 'admin.php' ) ) );
 	exit;
 } );
-
-/* ------------------------------------------------------------------ the screen */
 
 add_action( 'admin_menu', function () {
 	add_submenu_page( 'futurearch', 'Other pages', 'Other pages', 'edit_pages', 'futurearch-pages', 'fah_render_page_sections', 2 );

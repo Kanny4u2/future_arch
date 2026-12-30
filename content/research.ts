@@ -1,8 +1,3 @@
-/**
- * Research & policy and Knowledge Hub copy (blueprint pages 12 and 15).
- * Every figure keeps its source, sample and limits next to it. No fabricated impact or partnerships.
- */
-
 export const FEATURED_EVIDENCE = {
   title: "Climate Vulnerability, Water Security & Community Resilience",
   lead: "Evidence from 1,016 respondents across 17 districts in Pakistan highlights the relationship between extreme heat, climate awareness and access to safe drinking water.",
@@ -19,10 +14,8 @@ export const FEATURED_EVIDENCE = {
       { label: "Aware of climate change", value: 18 },
       { label: "Rare or no access to safe drinking water", value: 64.6 },
     ],
-    // limited/no access combines "rare" (58%) and "no" (6.6%) access in the executive summary, pp. 1–3
     source:
       "Source: LGF/PPI, Impact of Climate Change, executive summary; 1,016 respondents across 17 districts in Pakistan. Purposive sample; not nationally representative.",
-    /** Revision Brief, 29 Dec 2026 */
     contribution: "Founder’s contribution: review and foreword; not a FutureARCH field survey.",
   },
 };

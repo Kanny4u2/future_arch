@@ -1,5 +1,3 @@
-/** "Our work, in pictures": auto-scrolling gallery. Images live in public/images/gallery/. */
-
 export type GalleryCategory = "Building sites" | "Events" | "Online talks";
 
 export type GalleryItem = {
@@ -9,7 +7,6 @@ export type GalleryItem = {
   category: GalleryCategory;
   width: number;
   height: number;
-  /** posters keep their headline in view when cropped */
   focus?: "top" | "center";
 };
 

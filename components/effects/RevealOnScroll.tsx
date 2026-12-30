@@ -2,10 +2,6 @@
 
 import { useEffect } from "react";
 
-/**
- * Adds `.in` to every `.reveal` element when it scrolls into view, which plays its fade/slide-in
- * transition (see styles/ui.css). One shared observer for the whole page.
- */
 export default function RevealOnScroll() {
   useEffect(() => {
     const io = new IntersectionObserver(

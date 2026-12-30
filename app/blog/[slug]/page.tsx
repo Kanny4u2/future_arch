@@ -7,7 +7,6 @@ import RevealOnScroll from "@/components/effects/RevealOnScroll";
 import { getPost, getPosts, getSiteSettings } from "@/lib/wp";
 import { titleCase } from "@/lib/title-case";
 
-/** Placeholder so the build has one path when there are no posts yet (Cache Components needs at least one). */
 const NO_POSTS = "no-posts";
 
 export async function generateStaticParams() {
@@ -56,7 +55,6 @@ async function PostContent({ params }: Pick<PageProps<"/blog/[slug]">, "params">
           {post.image && (
             <img className="post-photo" src={post.image.src} alt={post.image.alt} width="1600" height="1000" />
           )}
-          {/* written by FutureARCH editors in WordPress */}
           <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
         </div>
       </article>

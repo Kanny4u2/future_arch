@@ -1,12 +1,7 @@
 <?php
-/**
- * FutureARCH → Start here: the first screen editors see. One card per part of the website, in plain words,
- * with "Edit" and "View on website", and a note on the cards that already have saved changes.
- */
 
 defined( 'ABSPATH' ) || exit;
 
-/** A link to the edit screen of one of the plugin's field pages (About page, Site settings, Privacy Notice). */
 function fah_dash_page_link( $slug ) {
 	$p = get_page_by_path( $slug );
 	return $p ? get_edit_post_link( $p->ID, 'raw' ) : '';
@@ -23,7 +18,6 @@ function fah_dash_pages_link( $key ) {
 	return admin_url( 'admin.php?page=futurearch-pages&edit=' . rawurlencode( $key ) );
 }
 
-/** Groups of cards: [ title, intro, cards[ name, what, edit url, view path, edits key ] ]. */
 function fah_dash_groups() {
 	return array(
 		array(

@@ -4,10 +4,6 @@ import { HOME_SECTIONS, type HomeSections } from "@/content/home-sections";
 import { EMERGING, REGIONS } from "@/content/regions";
 import RegionsGlobe from "./RegionsGlobe";
 
-/**
- * Homepage: the globe beside what FutureARCH did this year, with the countries named underneath.
- * The text and the event list are edited in WordPress; the globe's places stay in content/regions.ts.
- */
 export default function Presence({ content = HOME_SECTIONS.engagement }: { content?: HomeSections["engagement"] }) {
   return (
     <section className="presence" id="projects">
@@ -21,7 +17,6 @@ export default function Presence({ content = HOME_SECTIONS.engagement }: { conte
                   <a href={w.href || undefined}>
                     {w.image && <img src={w.image} alt={w.alt} loading="lazy" decoding="async" />}
                     <span className="been-body">
-                      {/* the date leads, the place follows after a quiet dot */}
                       <span className="been-date">
                         <span>{w.date}</span>
                         {w.place && <span className="been-place">{w.place}</span>}

@@ -1,9 +1,4 @@
 <?php
-/**
- * Starter content bundled in data/ (built from the website's own content by cms/build-plugin.sh):
- * creates the website pages, fills empty fields, and adds events and themes when there are none.
- * Never overwrites anything an editor has written.
- */
 
 defined( 'ABSPATH' ) || exit;
 
@@ -12,7 +7,6 @@ function fah_starter_data() {
 	return is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
 }
 
-/** Import an image bundled in data/images once; reuse it afterwards. */
 function fah_starter_image( $path, $alt ) {
 	$name  = basename( $path );
 	$found = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'meta_key' => '_fah_source', 'meta_value' => $name, 'numberposts' => 1, 'fields' => 'ids' ) );
@@ -37,12 +31,6 @@ function fah_starter_image( $path, $alt ) {
 	return (int) $id;
 }
 
-/** Set fields that are still empty. */
-/**
- * Writes the starter values. Normally only into empty fields, so nothing an editor wrote is lost.
- * With $replace, every field is set to the website's current value, including clearing fields the
- * website leaves empty (such as social links that are not set up yet).
- */
 function fah_fill( $post_id, $values, $replace = false ) {
 	foreach ( $values as $k => $v ) {
 		$current = (string) get_post_meta( $post_id, $k, true );
@@ -64,14 +52,8 @@ function fah_ensure_page( $slug, $title, $content = '' ) {
 	return array( (int) $id, true );
 }
 
-/**
- * Returns a short summary for the admin notice.
- * $replace: bring WordPress in line with the website's current content (the "Replace" button) instead of
- * only filling gaps. Events are matched by title: existing ones are updated, missing ones added, and ones the
- * website no longer lists are moved to the Bin (recoverable), never deleted outright.
- */
 function fah_import_starter_content( $replace = false ) {
-	$GLOBALS['fah_importing'] = true; // one refresh at the end, not one per item
+	$GLOBALS['fah_importing'] = true;
 	@set_time_limit( 120 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors -- images can take a moment on shared hosting
 	$c    = fah_starter_data();
 	$done = array();
@@ -87,7 +69,6 @@ function fah_import_starter_content( $replace = false ) {
 		return $done ?: array( 'Pages are in place. (This copy of the plugin has no starter text.)' );
 	}
 
-	/* Site settings */
 	$site    = $c['site'];
 	$contact = $site['CONTACT'];
 	$social  = array();
@@ -110,10 +91,8 @@ function fah_import_starter_content( $replace = false ) {
 		'copyright'     => $defaults['copyright'] ?? $site['COPYRIGHT'],
 	), $replace );
 
-	/* Home */
 	fah_fill( get_page_by_path( 'home' )->ID, $c['home'], $replace );
 
-	/* About */
 	$a        = $c['about'];
 	$about_id = get_page_by_path( 'about' )->ID;
 	$about    = array(
@@ -149,14 +128,13 @@ function fah_import_starter_content( $replace = false ) {
 	}
 	fah_fill( $about_id, $about, $replace );
 	if ( $replace && defined( 'FAH_HOME_OPTION' ) ) {
-		delete_option( FAH_HOME_OPTION ); // every homepage section back to the website's own text and photos
+		delete_option( FAH_HOME_OPTION );
 	}
 	if ( $replace && function_exists( 'fah_page_reset_all' ) ) {
-		fah_page_reset_all(); // and every inner page's sections
+		fah_page_reset_all();
 	}
 	$done[] = $replace ? 'Home, Homepage, Other pages, About and Site settings now match the website.' : 'Filled empty fields on Home, About and Site settings.';
 
-	/* Events */
 	if ( $replace ) {
 		$existing = array();
 		foreach ( get_posts( array( 'post_type' => 'fa_event', 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'numberposts' => -1 ) ) as $p ) {
@@ -203,8 +181,6 @@ function fah_import_starter_content( $replace = false ) {
 		$done[] = 'Added ' . count( $c['events']['EVENTS'] ) . ' events.';
 	}
 
-	/* Blog posts: the website's articles become ordinary WordPress posts, so the team can edit, unpublish or delete them.
-	   One is added only if no post with its address exists, in any status (a post moved to the Bin is not brought back). */
 	$added_posts = 0;
 	foreach ( (array) ( $c['posts'] ?? array() ) as $p ) {
 		$exists = get_posts( array( 'post_type' => 'post', 'name' => $p['slug'], 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private', 'trash' ), 'numberposts' => 1, 'fields' => 'ids' ) );
@@ -234,7 +210,6 @@ function fah_import_starter_content( $replace = false ) {
 		$done[] = sprintf( 'Added %d blog posts.', $added_posts );
 	}
 
-	/* Our Work themes */
 	if ( ! get_posts( array( 'post_type' => 'fa_theme', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
 		$anchors = array( 'housing', 'planning', 'water', 'sdg' );
 		foreach ( $c['work']['SERVICE_CATEGORIES'] as $i => $t ) {
@@ -251,7 +226,6 @@ function fah_import_starter_content( $replace = false ) {
 		$done[] = 'Added the Our Work themes.';
 	}
 
-	/* Privacy Notice: an ordinary page, edited in the block editor */
 	if ( ! get_page_by_path( 'privacy' ) ) {
 		$html = '';
 		foreach ( $c['privacy']['PRIVACY_SECTIONS'] as $s ) {

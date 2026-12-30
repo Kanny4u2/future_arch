@@ -39,7 +39,6 @@ export default async function PrivacyPage() {
         <section className="privacy">
           <div className="container privacy-body">
             {privacy.html ? (
-              // written by FutureARCH editors in WordPress
               <div className="prose" dangerouslySetInnerHTML={{ __html: privacy.html }} />
             ) : (
               privacy.sections.map((s) => (

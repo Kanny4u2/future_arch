@@ -21,17 +21,8 @@ import { mergeContent } from "@/lib/merge-content";
 
 export type { AboutContent, HomeContent, Post, PrivacyContent, SiteSettings, WorkTheme };
 
-/**
- * Content from the local WordPress (see cms/). Every getter falls back to the built-in content in content/
- * when WORDPRESS_URL is unset or WordPress does not answer, so the site always renders.
- *
- * Results are cached under the "wp" tag. WordPress calls /api/revalidate on every save, which refreshes them.
- */
-
 const WP = process.env.WORDPRESS_URL?.replace(/\/$/, "");
 export const WP_TAG = "wp";
-
-/* ------------------------------------------------------------------ helpers */
 
 type Acf = Record<string, unknown>;
 type WpItem = {
@@ -78,7 +69,6 @@ const ENTITIES: Record<string, string> = {
   rdquo: "”",
   ldquo: "“",
 };
-/** WordPress returns titles and excerpts with HTML entities; turn them back into text. */
 export function decode(html: string) {
   return html
     .replace(/<[^>]*>/g, "")
@@ -113,7 +103,6 @@ const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   timeZone: "UTC",
 });
-/** "20261024" or "2026-10-24T…" → "24 October 2026" */
 function formatDate(value: string) {
   const iso = /^\d{8}$/.test(value)
     ? `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}`
@@ -125,8 +114,6 @@ function featured(item: WpItem) {
   const m = item._embedded?.["wp:featuredmedia"]?.[0];
   return m?.source_url ? { src: m.source_url, alt: m.alt_text ?? "" } : null;
 }
-
-/* ------------------------------------------------------------------ getters */
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   "use cache";
@@ -188,10 +175,6 @@ export async function getHome(): Promise<HomeContent> {
   };
 }
 
-/**
- * Every homepage section, editable in WordPress under FutureARCH → Homepage.
- * The built-in content (content/home-sections.ts) with the editor's changes laid over it.
- */
 export async function getHomeSections(): Promise<HomeSections> {
   "use cache";
   cacheLife("hours");
@@ -200,10 +183,6 @@ export async function getHomeSections(): Promise<HomeSections> {
   return mergeContent(HOME_SECTIONS, await wpHomeSections());
 }
 
-/**
- * One inner page's sections, editable in WordPress under FutureARCH → Other pages.
- * The built-in content in content/page-sections.ts, with WordPress edits laid over it.
- */
 export async function getPageSections<K extends PageKey>(page: K): Promise<PageSections[K]> {
   "use cache";
   cacheLife("hours");
@@ -276,7 +255,6 @@ export async function getAbout(): Promise<AboutContent> {
   };
 }
 
-/** Newest first. */
 export async function getEvents(): Promise<FutureEvent[]> {
   "use cache";
   cacheLife("hours");
@@ -333,13 +311,6 @@ function toPost(p: WpItem): Post {
   };
 }
 
-/**
- * Blog posts, newest first.
- * With WordPress connected, the blog shows exactly the posts published there: WordPress only shares published
- * posts (never drafts, scheduled, pending or private ones), and password-protected posts are left out too.
- * An empty list means no published posts, and the blog says so. The built-in posts are used only when no
- * WordPress is set up (local development) or it cannot be reached.
- */
 export async function getPosts(): Promise<Post[]> {
   "use cache";
   cacheLife("hours");
@@ -351,7 +322,6 @@ export async function getPosts(): Promise<Post[]> {
   return items ? items.filter(isPublic).map(toPost) : FALLBACK_POSTS;
 }
 
-/** A post anyone may read: not password-protected. */
 const isPublic = (p: WpItem) => !p.excerpt?.protected && !p.content?.protected;
 
 export async function getPost(slug: string): Promise<Post | null> {
@@ -363,13 +333,11 @@ export async function getPost(slug: string): Promise<Post | null> {
   const items = await wpGet<WpItem[]>(
     `posts?status=publish&slug=${encodeURIComponent(slug)}&_embed=wp:featuredmedia&_fields=slug,date,title,excerpt,content,_links,_embedded`,
   );
-  // connected: only a published, public post in WordPress opens; an unpublished or deleted one is "not found"
   if (!items) return builtIn();
   const post = items.find(isPublic);
   return post ? toPost(post) : null;
 }
 
-/** The "Privacy Notice" page in WordPress when it has content; the built-in notice otherwise. */
 export async function getPrivacy(): Promise<PrivacyContent> {
   "use cache";
   cacheLife("hours");

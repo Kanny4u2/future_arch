@@ -10,8 +10,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("work-with-us");
 }
 
-/** Blueprint page 18. No promises of consulting capacity, grant funding or partner commitments. */
-/** Blueprint page 18. No promises of consulting capacity, grant funding or partner commitments. Edited under Other pages → Work With Us. */
 export default async function WorkWithUsPage() {
   const [{ hero, collaboration, partners, start, support }, { gallery }] = await Promise.all([
     getPageSections("work-with-us"),
@@ -21,7 +19,13 @@ export default async function WorkWithUsPage() {
     <PageShell current="/work-with-us">
       <PageHero eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} actions={[hero.button]} />
 
-      <Section id="collaboration" eyebrow={collaboration.eyebrow} title={collaboration.title} lead={collaboration.lead} align="center">
+      <Section
+        id="collaboration"
+        eyebrow={collaboration.eyebrow}
+        title={collaboration.title}
+        lead={collaboration.lead}
+        align="center"
+      >
         <Programmes items={collaboration.items} />
       </Section>
 

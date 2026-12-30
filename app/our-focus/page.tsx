@@ -9,7 +9,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("our-focus");
 }
 
-/** Text, pillar rows and the support band are edited in WordPress → FutureARCH → Other pages → Our Focus. */
 export default async function OurFocusPage() {
   const { hero, pillars, theme, support } = await getPageSections("our-focus");
   return (

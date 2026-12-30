@@ -1,4 +1,3 @@
-/* ---------- Events ---------- */
 .events {
   padding-block: var(--space-section);
   background: var(--bg-3);
@@ -94,10 +93,8 @@
   }
 }
 
-/* ---------- Contact ---------- */
 .contact {
   padding-block: 184px var(--space-section);
-  /* dark band behind the top of the panel keeps the light menu readable */
   background: linear-gradient(var(--dark) 0 360px, var(--bg-3) 360px);
 }
 .contact-panel {
@@ -212,7 +209,6 @@
   }
 }
 
-/* ---------- Privacy ---------- */
 .privacy {
   padding-block: var(--space-section);
   background: var(--bg);
@@ -230,7 +226,6 @@
   color: var(--brand);
   text-decoration: underline;
 }
-/* contact form fallback */
 .cf-fallback {
   grid-column: 1 / -1;
   margin: 0;
@@ -252,7 +247,6 @@
   cursor: pointer;
 }
 
-/* ---------- Blog ---------- */
 .blog {
   padding-block: var(--space-section);
   background: var(--bg-3);
@@ -329,7 +323,6 @@
     grid-template-columns: 1fr;
   }
 }
-/* ---------- Single post and WordPress-written pages ---------- */
 .post-head {
   display: grid;
   gap: 16px;
@@ -407,7 +400,6 @@
   color: var(--text);
 }
 
-/* event cards lead with a photo */
 .event-card.has-photo {
   padding: 0 var(--card-pad) var(--card-pad);
   overflow: hidden;
@@ -425,13 +417,11 @@
   object-position: center 30%;
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-/* event posters are text: show all of it, never crop */
 .event-photo img[src*="-poster"] {
   object-fit: contain;
   background: var(--bg-3);
 }
 
-/* site photo in the dark band behind the top of the contact panel */
 .contact.has-photo {
   position: relative;
   isolation: isolate;
@@ -453,7 +443,6 @@
   background: linear-gradient(180deg, rgba(var(--dark-rgb), 0.7), rgba(var(--dark-rgb), 0.85));
 }
 
-/* photos inside built-in posts */
 .prose figure {
   margin: 32px 0;
 }
@@ -470,7 +459,6 @@
   color: var(--text-2);
 }
 
-/* comfortable tap targets for the email and phone links */
 .contact-info dd a {
   display: inline-block;
   padding-block: 6px;

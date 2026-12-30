@@ -3,15 +3,10 @@ import { FOCUS_ICONS } from "@/components/icons/services";
 import { HOME_SECTIONS, type HomeSections } from "@/content/home-sections";
 import HeroSlides from "@/components/sections/HeroSlides";
 
-/** Icons for the four themes under the buttons, in order; the labels are editable. */
 const FOCUS_ICON_ORDER = [FOCUS_ICONS.housing, FOCUS_ICONS.resilience, FOCUS_ICONS.sustainability, FOCUS_ICONS.water];
 
 type Props = { content?: HomeSections["hero"] };
 
-/**
- * A group at a real event first, then what the work is about. No solo photos of one person: this is an organisation.
- * Every slide carries its image reference. Text, slides and the four themes are edited in WordPress.
- */
 export default function Hero({ content = HOME_SECTIONS.hero }: Props) {
   const slides = content.slides.filter((s) => s.src);
   return (

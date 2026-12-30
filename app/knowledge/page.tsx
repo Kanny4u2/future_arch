@@ -9,8 +9,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("knowledge");
 }
 
-/** Blueprint page 15. Collections with nothing in them stay hidden; Perspectives lists the published posts. */
-/** Collections with nothing in them stay hidden; Perspectives lists the published posts. Edited under Other pages → Knowledge Hub. */
 export default async function KnowledgePage() {
   const [posts, { hero, types, data, perspectives }] = await Promise.all([getPosts(), getPageSections("knowledge")]);
   return (
@@ -20,7 +18,12 @@ export default async function KnowledgePage() {
       <Section id="types" eyebrow={types.eyebrow} title={types.title} photo={types.photo.src ? types.photo : undefined}>
         <Cards
           cols={4}
-          items={types.cards.map((c) => ({ title: c.title, text: c.text, href: c.href || undefined, cta: c.cta || undefined }))}
+          items={types.cards.map((c) => ({
+            title: c.title,
+            text: c.text,
+            href: c.href || undefined,
+            cta: c.cta || undefined,
+          }))}
         />
       </Section>
 

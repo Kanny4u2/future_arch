@@ -4,12 +4,10 @@ import { PAGE_SECTIONS, type PageSections } from "@/content/page-sections";
 import FeaturedProjectCard from "./FeaturedProjectCard";
 import ProjectCard from "./ProjectCard";
 
-/** Reveal stagger for the supporting cards (two cards share the second row). */
 const CARD_DELAYS = [1, 2, 2, 3];
 
 type Projects = PageSections["work"]["projects"];
 
-/** "Find out more": topic chips, one large card and the supporting cards. Edited under Other pages → Our Work. */
 export default function FeaturedProjects({ content = PAGE_SECTIONS.work.projects }: { content?: Projects }) {
   return (
     <section className="fp" id="projects">

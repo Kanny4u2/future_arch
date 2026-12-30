@@ -1,7 +1,6 @@
 export type FutureEvent = {
   title: string;
   date: string;
-  /** ISO date, used to label past events */
   iso: string;
   format: string;
   role: string;
@@ -10,7 +9,6 @@ export type FutureEvent = {
   image?: string;
 };
 
-/** Newest first. */
 export const EVENTS: FutureEvent[] = [
   {
     title: "COP31 — Global Climate Action",
@@ -24,7 +22,6 @@ export const EVENTS: FutureEvent[] = [
   {
     title: "University of Nizwa — AI‑Powered Applications Meetup",
     date: "November 2026",
-    // exact day not supplied by the client; dated to the start of the month for ordering only
     iso: "2026-11-01",
     format: "Nizwa, Oman",
     role: "",

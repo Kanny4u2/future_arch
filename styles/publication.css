@@ -1,5 +1,3 @@
-/* ---------- New publication ----------
-   Book cover on the left, the story on the right, on the light ground. */
 .pub {
   padding-block: var(--space-section);
   background: var(--bg);
@@ -79,7 +77,6 @@
   color: var(--text-2);
 }
 
-/* ---------- phones and tablets: the review first, a modest cover after it ---------- */
 @media (max-width: 880px) {
   .pub-text {
     order: 1;
@@ -89,13 +86,11 @@
     width: min(260px, 70%);
     margin-inline: auto;
   }
-  /* no slide-in on these blocks, so nothing moves over the cover while scrolling */
   .pub .reveal {
     transform: none !important;
   }
 }
 
-/* ---------- authors: always side by side in dotted boxes; small disclosure on phones ---------- */
 .pub-authors,
 .pub-authors {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -129,9 +124,7 @@
   }
 }
 
-/* lighter subtitle: it is the book's full title, not a second headline */
 .pub-sub {
-  /* body font like all other body text; the book's full title, read as a detail line */
   font-family: var(--font-body);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);

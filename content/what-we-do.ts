@@ -5,7 +5,6 @@ export type ServiceCategory = {
   icon: CategoryIconName;
   services: string[];
   image: { src: string; alt: string };
-  /** link label shown at the foot of the card */
   link: string;
 };
 
@@ -20,13 +19,22 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       "Housing rules and funding",
       "Improving homes in slums and informal areas",
     ],
-    image: { src: "/images/donate/morpeth-flood.webp", alt: "A flooded residential street with a rescue boat beside brick homes" },
+    image: {
+      src: "/images/donate/morpeth-flood.webp",
+      alt: "A flooded residential street with a rescue boat beside brick homes",
+    },
     link: "Read the housing brief",
   },
   {
     title: "Sustainable Urban Development",
     icon: "engineering",
-    services: ["Planning where homes go", "How land is used", "Getting around", "Stronger local councils", "Towns for everyone"],
+    services: [
+      "Planning where homes go",
+      "How land is used",
+      "Getting around",
+      "Stronger local councils",
+      "Towns for everyone",
+    ],
     image: { src: "/images/site/aerial-site-overview-triconnex-van.webp", alt: "Land laid out for new homes" },
     link: "See what we do",
   },
@@ -52,13 +60,16 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   },
 ];
 
-/** The dark card that closes the category grid. */
 export const FINANCE_CATEGORY = {
   title: "Housing Finance & Investment",
-  services: ["How cheaper loans can support energy-saving homes", "How small loans can pay for repairs", "Mixing public and private money", "Insurance against floods and storms"],
+  services: [
+    "How cheaper loans can support energy-saving homes",
+    "How small loans can pay for repairs",
+    "Mixing public and private money",
+    "Insurance against floods and storms",
+  ],
 };
 
-/** Plain-language version of each theme for the homepage, by theme anchor. The full lists are on the work page. */
 export const PLAIN_THEMES: Record<string, { title: string; text: string; image: { src: string; alt: string } }> = {
   housing: {
     title: "Affordable & Climate‑Resilient Housing",

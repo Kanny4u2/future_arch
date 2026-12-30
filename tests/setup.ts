@@ -4,10 +4,6 @@ import { afterEach, vi } from "vitest";
 
 afterEach(() => cleanup());
 
-/**
- * jsdom has no IntersectionObserver. This fake records every observer so tests can
- * call `intersect(element)` to simulate an element scrolling into view.
- */
 type Observer = { cb: IntersectionObserverCallback; els: Set<Element> };
 const observers: Observer[] = [];
 
@@ -44,7 +40,6 @@ afterEach(() => {
   observers.length = 0;
 });
 
-// jsdom has no matchMedia
 vi.stubGlobal(
   "matchMedia",
   (query: string) =>

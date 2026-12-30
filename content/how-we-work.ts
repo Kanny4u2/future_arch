@@ -27,10 +27,10 @@ export const WHY_REASONS: { title: string; body: string; illustration: WhyIllust
   },
 ];
 
-/** Homepage: from climate risk to resilient communities, the four stages agreed with the client (Revision Brief, 29 Dec 2026). */
 export const ADVICE_STORY = {
   title: "From Climate Risk to Resilient Communities",
-  description: "FutureARCH does not build homes. We provide the research and policy advice that helps others build them better.",
+  description:
+    "FutureARCH does not build homes. We provide the research and policy advice that helps others build them better.",
   kicker: "",
   philosophy: false,
   closing: "From understanding the challenge to developing solutions and supporting implementation.",

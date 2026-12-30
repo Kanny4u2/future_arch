@@ -1,8 +1,5 @@
-// Prints the website's built-in content as JSON: the starter content bundled into the WordPress plugin.
-// Run: node cms/export-content.mjs > out.json   (cms/build-plugin.sh does this for you)
 import { registerHooks } from "node:module";
 
-// content/ files import each other without the .ts extension; let Node find them.
 registerHooks({
   resolve(specifier, context, next) {
     try {
@@ -24,7 +21,6 @@ const { HOME_SECTIONS: homeSections } = await import("../content/home-sections.t
 const { PAGE_SECTIONS: pageSections } = await import("../content/page-sections.ts");
 const { FALLBACK_POSTS: posts } = await import("../content/posts.ts");
 
-// Homepage fields, named as in the plugin's schema.
 const home = {
   hero_title: h.hero.title,
   hero_accent: h.hero.accent,
@@ -41,7 +37,6 @@ const home = {
   closing_text: h.closing.text,
 };
 
-// Values the site shows that live in defaults.ts rather than the content/ files.
 const defaults = {
   footer_about: FALLBACK_SITE.footerAbout,
   copyright: FALLBACK_SITE.copyright,
@@ -49,4 +44,6 @@ const defaults = {
   intro_accent: FALLBACK_ABOUT.intro.accent,
 };
 
-console.log(JSON.stringify({ about, events, site, work, privacy, home, defaults, homeSections, pageSections, posts }, null, 2));
+console.log(
+  JSON.stringify({ about, events, site, work, privacy, home, defaults, homeSections, pageSections, posts }, null, 2),
+);

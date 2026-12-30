@@ -4,21 +4,17 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { SendIcon } from "@/components/icons/ui";
 import { useSite } from "@/components/layout/SiteContent";
 
-/** Opens the visitor's email app with the message ready to send. */
 export default function ContactForm({ email }: { email: string }) {
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
   const [draft, setDraft] = useState("");
   const topicRef = useRef<HTMLSelectElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
-  // labels and topics are edited under FutureARCH → Other pages → Site-wide → Contact form
   const { contactForm: t } = useSite();
   const topics = useMemo(() => t.topics.filter((x) => x.label), [t.topics]);
 
-  // links like /contact?topic=summer-school&about=… choose the topic and start the message for the visitor
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    // ?topic=research picks the topic whose code is "research"
     const code = q.get("topic") ?? "";
     const match = code ? topics.find((x) => x.code === code) : undefined;
     if (match && topicRef.current) topicRef.current.value = match.label;
@@ -78,13 +74,7 @@ export default function ContactForm({ email }: { email: string }) {
       </label>
       <label className="cf-field cf-full">
         <span>{t.messageLabel}</span>
-        <textarea
-          ref={messageRef}
-          name="message"
-          rows={7}
-          placeholder={t.messagePlaceholder}
-          required
-        />
+        <textarea ref={messageRef} name="message" rows={7} placeholder={t.messagePlaceholder} required />
       </label>
       <div className="cf-actions cf-full">
         <button type="submit" className="btn btn-primary">

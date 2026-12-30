@@ -18,7 +18,6 @@ const docCard = (c: DocCard) => ({
   cta: c.cta || undefined,
 });
 
-/** Blueprint page 13. Distinguish individual participation, FutureARCH-organised events and formal partnerships. */
 export default async function GlobalEngagementPage() {
   const { hero, regions, documented } = await getPageSections("global-engagement");
   return (
@@ -30,7 +29,12 @@ export default async function GlobalEngagementPage() {
         photo={hero.photo ? { src: hero.photo, position: "50% 30%" } : undefined}
       />
 
-      <Section id="regions" eyebrow={regions.eyebrow} title={regions.title} photo={regions.photo.src ? regions.photo : undefined}>
+      <Section
+        id="regions"
+        eyebrow={regions.eyebrow}
+        title={regions.title}
+        photo={regions.photo.src ? regions.photo : undefined}
+      >
         <Cards cols={4} items={regions.cards} />
       </Section>
 

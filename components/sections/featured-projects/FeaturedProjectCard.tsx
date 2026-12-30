@@ -4,7 +4,6 @@ import ProjectLocation from "./ProjectLocation";
 
 type Featured = PageSections["work"]["projects"]["featured"];
 
-/** Large lead card: category, name, line, key figures and a link. */
 export default function FeaturedProjectCard({ project: p }: { project: Featured }) {
   return (
     <article className="fp-featured reveal zoom">

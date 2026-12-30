@@ -25,8 +25,6 @@ test.describe("responsive layout", () => {
     });
   }
 
-  // Inherited from the live site: at 320px the footer "Company" and "Resources" columns are ~25px
-  // too wide and get clipped. Kept to match the original; remove `fixme` once the footer grid is fixed.
   test.fixme("no content is clipped at the right edge at 320px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto("/");
@@ -43,7 +41,6 @@ test.describe("responsive layout", () => {
   });
 });
 
-/** Elements (outside intentionally off-screen parts like the marquee and closed menu) that extend past the viewport. */
 function clippedElements(page: import("@playwright/test").Page) {
   return page.evaluate(() => {
     const vw = window.innerWidth;

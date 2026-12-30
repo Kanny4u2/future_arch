@@ -3,8 +3,11 @@ import WithArrow from "@/components/ui/WithArrow";
 import { PAGE_SECTIONS, type PageSections } from "@/content/page-sections";
 import AiserDashboard from "./AiserDashboard";
 
-/** Evidence: how completed events are recorded, shown as one event record. Edited under Other pages → Events. */
-export default function Aiser({ content = PAGE_SECTIONS.events.record }: { content?: PageSections["events"]["record"] }) {
+export default function Aiser({
+  content = PAGE_SECTIONS.events.record,
+}: {
+  content?: PageSections["events"]["record"];
+}) {
   const [first, second] = content.actions;
   return (
     <section className="aiser" id="evidence">

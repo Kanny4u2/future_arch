@@ -1,6 +1,5 @@
 import type { Page } from "@playwright/test";
 
-/** Scroll through the whole page so lazy images load and scroll-triggered effects fire. */
 export async function scrollThrough(page: Page) {
   const height = await page.evaluate(() => document.body.scrollHeight);
   for (let y = 0; y < height; y += 600) {
@@ -10,7 +9,6 @@ export async function scrollThrough(page: Page) {
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
-/** Freeze the page for screenshots: show all reveal content, stop motion, hide live iframes. */
 export async function settleForScreenshot(page: Page) {
   await page.addStyleTag({
     content: `*,*::before,*::after{animation:none!important;transition:none!important}

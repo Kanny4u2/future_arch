@@ -1,13 +1,3 @@
-/* ==========================================================================
-   One pill system for the whole site. Loaded after every section stylesheet,
-   so each kind of pill looks the same wherever it appears.
-     1. Filter pills    (interactive): theme filters, gallery filters
-     2. Photo labels    (on images):   hero place, photo captions, theme tags, map hint
-     3. Status badges   (in lists):    Completed / Proposed
-     4. Number circles  (steps):       How we work, Our work cards
-   ========================================================================== */
-
-/* ---------- 1. filter pills ---------- */
 .fp-filters .fpf,
 .gal-filters .gal-chip {
   display: inline-flex;
@@ -22,7 +12,6 @@
   font-weight: var(--fw-medium);
   line-height: 1;
 }
-/* on light backgrounds */
 .fp-filters .fpf {
   border-color: var(--divider);
   background: var(--white);
@@ -32,7 +21,6 @@
   border-color: var(--brand);
   color: var(--brand);
 }
-/* on dark backgrounds */
 .gal-filters .gal-chip {
   border-color: rgba(var(--white-rgb), 0.22);
   background: rgba(var(--white-rgb), 0.04);
@@ -42,7 +30,6 @@
   border-color: rgba(var(--white-rgb), 0.5);
   color: var(--white);
 }
-/* the selected filter, the same everywhere */
 .fp-filters .fpf.is-active,
 .fp-filters .fpf[aria-current],
 .gal-filters .gal-chip.is-active {
@@ -66,7 +53,6 @@
   }
 }
 
-/* ---------- 2. labels on photos ---------- */
 .hero .hero-caption,
 .who-photo figcaption,
 .ab-shot figcaption,
@@ -87,7 +73,6 @@
   color: var(--white);
   white-space: nowrap;
 }
-/* a label never runs past its photo: on the small phone tiles a long place name wraps to two lines */
 .who-photo figcaption {
   max-width: calc(100% - 24px);
 }
@@ -102,7 +87,6 @@
     white-space: normal;
   }
 }
-/* hero image references can be long (agency credits): they wrap inside a soft box, kept clear of the focus labels */
 .hero .hero-caption {
   max-width: min(32vw, 440px);
   padding: 6px 10px;
@@ -115,9 +99,7 @@
     max-width: calc(100% - 32px);
   }
 }
-/* photo labels are plain captions: no decorative dot */
 
-/* ---------- 3. status badges ---------- */
 .dash-events .dash-status,
 .dash-events .dash-status.is-proposed {
   display: inline-flex;
@@ -132,7 +114,6 @@
   white-space: nowrap;
 }
 
-/* ---------- 4. number circles ---------- */
 .why-node,
 .work-photo .work-num {
   display: grid;

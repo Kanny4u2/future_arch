@@ -9,10 +9,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("our-approach");
 }
 
-/**
- * The client's six-stage cycle with FutureARCH at the centre (Revision Brief, 29 Dec 2026).
- * Text is edited in WordPress → FutureARCH → Other pages → Our Approach. The ring holds six stages.
- */
 export default async function OurApproachPage() {
   const { hero, cycle } = await getPageSections("our-approach");
   return (

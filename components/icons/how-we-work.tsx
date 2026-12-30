@@ -13,7 +13,6 @@ const Illustration = ({ children }: { children: ReactNode }) => (
   </svg>
 );
 
-/** Line illustrations on the "How we work" cards. */
 export const WHY_ILLUSTRATIONS = {
   team: (
     <Illustration>

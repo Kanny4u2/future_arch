@@ -5,14 +5,12 @@ const { width: W, height: H } = MAP_FRAME;
 const hub = REGIONS.find((r) => r.hub)!;
 const from = project(hub.lon, hub.lat);
 
-/** Curved arc from the hub to a point, bowing upwards. */
 const arc = (to: { x: number; y: number }) => {
   const mx = (from.x + to.x) / 2;
   const my = Math.min(from.y, to.y) - Math.abs(to.x - from.x) * 0.28 - 18;
   return `M${from.x.toFixed(1)} ${from.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
 };
 
-/** Dotted world map with a pin per region and arcs from the London hub. Positions come from real coordinates. */
 export default function RegionsMap() {
   return (
     <figure className="rmap" aria-label="Map of the countries where FutureARCH works">

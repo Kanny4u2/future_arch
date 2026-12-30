@@ -6,14 +6,8 @@ import { CONTACT } from "@/content/site";
 import { useSite } from "@/components/layout/SiteContent";
 import { cx } from "@/lib/classnames";
 
-/** WhatsApp number in international form, digits only: "+44 74403 26461" -> "447440326461" */
 const WHATSAPP = CONTACT.phones[0]?.number.replace(/\D/g, "") ?? "";
 
-/**
- * Floating buttons on every page:
- * Support Our Mission above WhatsApp on the right (hidden on the support page itself), back to top on the left (after scrolling).
- * On phones they cover content, so they only show after scrolling back up.
- */
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
   const [away, setAway] = useState(true);

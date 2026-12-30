@@ -1,9 +1,5 @@
 import type { Post } from "./defaults";
 
-/**
- * Built-in blog posts, shown when WordPress has no posts yet.
- * Only facts already published elsewhere on the site are used here.
- */
 const figure = (src: string, alt: string, caption: string) =>
   `<figure><img src="${src}" alt="${alt}" loading="lazy" /><figcaption>${caption}</figcaption></figure>`;
 
@@ -13,8 +9,7 @@ export const FALLBACK_POSTS: Post[] = [
     title: "A visit to a housing site",
     date: "10 December 2026",
     iso: "2026-12-10",
-    excerpt:
-      "What we saw on a building site, and what it shows about homes that last.",
+    excerpt: "What we saw on a building site, and what it shows about homes that last.",
     image: {
       src: "/images/site/man-hivis-completed-housing-street.webp",
       alt: "A FutureARCH team member on a completed housing street",
@@ -50,8 +45,7 @@ export const FALLBACK_POSTS: Post[] = [
     title: "We went to COP31",
     date: "30 November 2026",
     iso: "2026-11-30",
-    excerpt:
-      "COP31 is the UN climate summit. Here is why we think homes should be part of it.",
+    excerpt: "COP31 is the UN climate summit. Here is why we think homes should be part of it.",
     image: {
       src: "/images/theme/cop31-sign-antalya.webp",
       alt: "At the COP31 sign in Antalya, Türkiye",
@@ -65,11 +59,7 @@ export const FALLBACK_POSTS: Post[] = [
       ),
       "<h2>Why homes matter</h2>",
       "<p>Floods, heat and water shortages hurt people in their homes. People on low incomes often live in the least safe homes, so they are hit hardest.</p>",
-      figure(
-        "/images/theme/cop31-venue-hall.webp",
-        "Exhibition hall inside the COP31 venue",
-        "Inside the COP31 venue",
-      ),
+      figure("/images/theme/cop31-venue-hall.webp", "Exhibition hall inside the COP31 venue", "Inside the COP31 venue"),
       "<h2>What we do about it</h2>",
       "<p>Countries make promises at summits. We give advice on how to turn those promises into safer homes that people can afford.</p>",
     ].join(""),
@@ -79,8 +69,7 @@ export const FALLBACK_POSTS: Post[] = [
     title: "Our online talk on safer homes",
     date: "12 August 2026",
     iso: "2026-08-12",
-    excerpt:
-      "In August 2026 we held an online talk about safer homes and how to pay for them.",
+    excerpt: "In August 2026 we held an online talk about safer homes and how to pay for them.",
     image: {
       src: "/images/gallery/wuf13-partners.webp",
       alt: "FutureARCH partners at the World Urban Forum",

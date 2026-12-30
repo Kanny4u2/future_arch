@@ -6,13 +6,11 @@ import { countSequence, formatCount } from "@/lib/count-up";
 type Props = {
   to: number;
   suffix?: string;
-  /** thousands separators: 181349 -> 181,349 */
   comma?: boolean;
   className: string;
   as?: "span" | "div";
 };
 
-/** Number that counts up from 0 to `to` the first time it is 60% visible. */
 export default function CountUp({ to, suffix, comma, className, as: Tag = "span" }: Props) {
   const ref = useRef<HTMLDivElement & HTMLSpanElement>(null);
   const [value, setValue] = useState("0");

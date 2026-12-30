@@ -4,13 +4,6 @@ import * as about from "./about";
 import { CONTACT, COPYRIGHT, SOCIAL_LINKS } from "./site";
 import { FINANCE_CATEGORY, PLAIN_THEMES, SERVICE_CATEGORIES } from "./what-we-do";
 
-/**
- * Shapes of the editable content, and the built-in values used when WordPress is off (see lib/wp.ts).
- * Components take these shapes as props and default to these values.
- */
-
-/* ------------------------------------------------------------------ types */
-
 export type SiteSettings = {
   contact: typeof CONTACT;
   social: { label: string; href: string; icon: SocialIconName }[];
@@ -20,7 +13,6 @@ export type SiteSettings = {
 
 export type HomeContent = {
   hero: { title: string; accent: string; text: string; primary: string; secondary: string };
-  /** title + accent form the small "Who We Are" label; heading is the section heading */
   who: { title: string; accent: string; heading: string; text: string };
   closing: { title: string; accent: string; titleEnd: string; text: string };
 };
@@ -51,7 +43,6 @@ export type AboutContent = {
 
 export type WorkTheme = {
   title: string;
-  /** one plain sentence (built-in themes only) */
   text?: string;
   focusAreas: string[];
   icon: CategoryIconName;
@@ -64,7 +55,6 @@ export type Post = {
   slug: string;
   title: string;
   date: string;
-  /** ISO date, for <time dateTime> */
   iso: string;
   excerpt: string;
   html: string;
@@ -72,8 +62,6 @@ export type Post = {
 };
 
 export type PrivacyContent = { updated: string; sections: { title: string; paras: string[] }[]; html?: string };
-
-/* ------------------------------------------------------------------ fallbacks (the built-in content) */
 
 export const FALLBACK_SITE: SiteSettings = {
   contact: CONTACT,

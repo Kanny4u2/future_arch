@@ -1,6 +1,5 @@
 import type { Link } from "./types";
 
-/** Category chips: link to the matching theme on the work page, or to the events page. */
 export const PROJECT_FILTERS: Link[] = [
   { label: "All Topics", href: "/work" },
   { label: "Homes", href: "/work#housing" },
@@ -45,7 +44,6 @@ export type ProjectCard = {
   slug: string;
   name: string;
   category: string;
-  /** space-separated categories, kept as data-cat for the themes page filters */
   dataCat: string;
   location: string;
   image: Image;
@@ -58,7 +56,12 @@ export const PROJECT_CARDS: ProjectCard[] = [
     category: "Water",
     dataCat: "climate",
     location: "How homes and towns can get ready",
-    image: { src: "/images/donate/coastal-erosion.webp", alt: "Homes close to the edge of an eroding coastal cliff", width: 1200, height: 1600 },
+    image: {
+      src: "/images/donate/coastal-erosion.webp",
+      alt: "Homes close to the edge of an eroding coastal cliff",
+      width: 1200,
+      height: 1600,
+    },
   },
   {
     slug: "sustainable-development",
@@ -66,7 +69,12 @@ export const PROJECT_CARDS: ProjectCard[] = [
     category: "Training",
     dataCat: "cities",
     location: "Poverty, water, cities and climate",
-    image: { src: "/images/theme/cop31-expo-tower.webp", alt: "The Expo tower in Antalya, venue of COP31", width: 1200, height: 1600 },
+    image: {
+      src: "/images/theme/cop31-expo-tower.webp",
+      alt: "The Expo tower in Antalya, venue of COP31",
+      width: 1200,
+      height: 1600,
+    },
   },
   {
     slug: "global-dialogues",
@@ -74,7 +82,12 @@ export const PROJECT_CARDS: ProjectCard[] = [
     category: "Events",
     dataCat: "events",
     location: "Online and in person",
-    image: { src: "/images/gallery/wuf13-partners.webp", alt: "FutureARCH partners at the World Urban Forum", width: 1600, height: 1200 },
+    image: {
+      src: "/images/gallery/wuf13-partners.webp",
+      alt: "FutureARCH partners at the World Urban Forum",
+      width: 1600,
+      height: 1200,
+    },
   },
   {
     slug: "technical-visits",

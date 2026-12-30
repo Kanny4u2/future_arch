@@ -8,7 +8,6 @@ import { useScrolled } from "@/hooks/useScrolled";
 import { cx } from "@/lib/classnames";
 import { useSite } from "@/components/layout/SiteContent";
 
-/** Fixed top bar: logo, main menu (burger on small screens), and CTA. */
 export default function SiteHeader({ current = "/" }: { current?: string }) {
   const scrolled = useScrolled(60);
   const [menuOpen, setMenuOpen] = useState(false);

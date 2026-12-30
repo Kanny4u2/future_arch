@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Sets up the local WordPress used to edit the site's content (SQLite, no MySQL needed).
-# Needs PHP 8 with pdo_sqlite, WP-CLI and Node. Run from the repo root: bash cms/setup.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -38,8 +36,6 @@ wp plugin delete akismet hello --path="$WP_DIR" || true
 wp option update timezone_string Europe/London --path="$WP_DIR"
 wp post delete 1 2 3 --force --path="$WP_DIR" || true
 
-# The FutureARCH plugin, linked so edits in cms/ apply straight away.
-# Activating it sets permalinks and imports the starter content.
 bash cms/build-plugin.sh >/dev/null
 ln -sfn ../../../cms/futurearch-headless "$WP_DIR/wp-content/plugins/futurearch-headless"
 wp plugin activate futurearch-headless --path="$WP_DIR"

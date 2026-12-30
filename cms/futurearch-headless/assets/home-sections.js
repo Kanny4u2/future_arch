@@ -1,9 +1,3 @@
-/* FutureARCH → Homepage and Other pages: the section editor.
- * Built for non-technical editors from the website's own content (data-defaults): a list of the page's sections,
- * every field filled with what the website shows now, plain help under tricky fields, "Changed" markers with
- * "Restore original", a page picker for links, photos from the Media Library, list items that fold to one line,
- * a search box, and a bar that warns about unsaved changes.
- * Only what an editor changes is saved (data-values); an emptied field goes back to the website's own text. */
 (function ($) {
   const root = document.getElementById("fah-home-editor");
   if (!root) return;
@@ -12,7 +6,6 @@
   const VALUES = JSON.parse(root.dataset.values || "{}");
   const SITE = root.dataset.site || "";
 
-  /* Friendly names. Anything not listed is turned from camelCase into words. */
   const SECTION_NAMES = {
     hero: "Top banner",
     theme: "Founding principle",
@@ -199,12 +192,31 @@
     allLabel: "All pillars button",
   };
   const IMAGE_KEYS = ["src", "image", "photo"];
-  const LONG_KEYS = ["text", "body", "lead", "description", "caption", "role", "source", "closing", "contribution", "line"];
+  const LONG_KEYS = [
+    "text",
+    "body",
+    "lead",
+    "description",
+    "caption",
+    "role",
+    "source",
+    "closing",
+    "contribution",
+    "line",
+  ];
 
   const words = (k) => FIELD_NAMES[k] || k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
   const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
   const blank = (v) =>
-    typeof v === "string" ? "" : typeof v === "number" ? "" : Array.isArray(v) ? [] : isObj(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blank(x)])) : v;
+    typeof v === "string"
+      ? ""
+      : typeof v === "number"
+        ? ""
+        : Array.isArray(v)
+          ? []
+          : isObj(v)
+            ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blank(x)]))
+            : v;
   const preview = (src) => (!src ? "" : /^https?:/.test(src) ? src : SITE + src);
   const el = (tag, attrs = {}, kids = []) => {
     const n = document.createElement(tag);
@@ -217,28 +229,22 @@
     return n;
   };
 
-  /* ---------------------------------------------------------------- help for non-technical editors */
-
   const FIELD_HELP = {};
   const LINK_KEYS = (k) => k === "href" || /Href$/.test(k);
-  const PAGES = JSON.parse(root.dataset.pages || "[]"); // [{ path, label }]
+  const PAGES = JSON.parse(root.dataset.pages || "[]");
   const pageName = (v) => (PAGES.find((p) => p.path === v) || {}).label;
   const SEO_LIMITS = { title: 60, description: 160 };
 
-  // one list of the website's pages for every link field
   if (PAGES.length && !document.getElementById("fah-pages")) {
     const dl = el("datalist", { id: "fah-pages" });
     for (const p of PAGES) dl.append(el("option", { value: p.path, label: p.label }));
     document.body.append(dl);
   }
 
-  /* ---------------------------------------------------------------- fields */
-
   const put = (parent, node) => node && parent.append(node);
   let markDirty = () => {};
 
   function field(key, def, val) {
-    // an empty list has no shape to follow (e.g. a pillar shown with a photo instead of a chain): nothing to edit
     if (Array.isArray(def) && def.length === 0) return null;
     if (Array.isArray(def)) return listField(key, def, Array.isArray(val) ? val : null);
     if (isObj(def)) return groupField(key, def, isObj(val) ? val : {});
@@ -246,7 +252,6 @@
     return textField(key, def, val);
   }
 
-  /** The row under a field: help text, "Changed" and "Restore original". */
   function fieldFoot(key, input, onRestore) {
     const help = FIELD_HELP[key] ? el("span", { class: "fah-h-help", text: FIELD_HELP[key] }) : null;
     const badge = el("span", { class: "fah-h-badge", text: "Changed" });
@@ -263,19 +268,19 @@
     const long = LONG_KEYS.includes(key) || String(def).length > 90;
     const input = long
       ? el("textarea", { rows: Math.min(6, Math.max(2, Math.ceil(String(def).length / 80))), class: "large-text" })
-      : el("input", { type: typeof def === "number" ? "number" : "text", step: typeof def === "number" ? "any" : undefined, class: "regular-text" });
+      : el("input", {
+          type: typeof def === "number" ? "number" : "text",
+          step: typeof def === "number" ? "any" : undefined,
+          class: "regular-text",
+        });
     input.dataset.key = key;
     input.dataset.kind = typeof def === "number" ? "number" : "text";
-    // the field shows what the website shows now: the saved edit, or else the website's own text.
-    // That own text is kept as the default (and as the grey hint when the field is emptied), and a value
-    // equal to it is not saved, so later updates to the website's text still come through.
     const own = def === "" || def === undefined || def === null ? "" : String(def);
     input.dataset.default = own;
     input.placeholder = own;
     input.value = val === undefined || val === null || val === "" ? own : String(val);
     const wrap = el("label", { class: "fah-h-field" }, [el("span", { class: "fah-h-label", text: words(key) }), input]);
 
-    // links: pick one of the website's pages, or paste any web address
     if (LINK_KEYS(key)) {
       input.setAttribute("list", "fah-pages");
       input.placeholder = own || "/page or https://…";
@@ -311,12 +316,16 @@
     input.addEventListener("input", show);
     const pick = el("button", { type: "button", class: "button", text: "Change photo" });
     pick.addEventListener("click", () => {
-      const frame = wp.media({ title: "Choose a photo", button: { text: "Use this photo" }, library: { type: "image" }, multiple: false });
+      const frame = wp.media({
+        title: "Choose a photo",
+        button: { text: "Use this photo" },
+        library: { type: "image" },
+        multiple: false,
+      });
       frame.on("select", () => {
         const a = frame.state().get("selection").first().toJSON();
         input.value = a.url;
         show();
-        // fill an empty description from the photo's own alt text
         const alt = input.closest(".fah-h-group, .fah-h-row")?.querySelector('[data-key="alt"]');
         if (alt && !alt.value && a.alt) alt.value = a.alt;
         input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -328,10 +337,7 @@
       el("span", { class: "fah-h-label", text: words(key) }),
       el("div", { class: "fah-h-image-row" }, [
         el("div", { class: "fah-h-img-box" }, [img, empty]),
-        el("div", { class: "fah-h-img-side" }, [
-          pick,
-          details,
-        ]),
+        el("div", { class: "fah-h-img-side" }, [pick, details]),
       ]),
     ]);
     wrap.append(fieldFoot(key, input, show));
@@ -357,10 +363,13 @@
     wrap.dataset.defaultCount = String(def.length);
     const rows = el("div", { class: "fah-h-rows" });
     const label = el("span", { class: "fah-h-label", text: words(key) });
-    // no saved list yet: show the website's rows, each field filled with what the site shows now
     const start = val && val.length ? val : def.map(() => undefined);
     start.forEach((v, i) => rows.append(row(template, def[i], v)));
-    const add = el("button", { type: "button", class: "button fah-h-add", text: "+ Add " + (singular(words(key)) || "item") });
+    const add = el("button", {
+      type: "button",
+      class: "button fah-h-add",
+      text: "+ Add " + (singular(words(key)) || "item"),
+    });
     add.addEventListener("click", () => {
       const r = row(template, blank(template), undefined, true);
       rows.append(r);
@@ -372,7 +381,6 @@
     return wrap;
   }
 
-  /** A list item, folded to one line ("3. Water Security & …") until opened. */
   function row(template, def, val, open = false) {
     const r = el("details", { class: "fah-h-row" });
     if (open) r.open = true;
@@ -381,8 +389,7 @@
     const btn = (text, label, fn) => {
       const b = el("button", { type: "button", class: "button button-small", text, title: label, "aria-label": label });
       b.addEventListener("click", (e) => {
-        e.preventDefault(); // a click on a tool must not open or close the item
-        // mark the list first: after "Remove" the row is no longer on the page
+        e.preventDefault();
         const list = r.closest(".fah-h-list");
         if (list) list.dataset.touched = "1";
         fn();
@@ -401,7 +408,6 @@
     if (isObj(template))
       for (const [k, t] of Object.entries(template)) {
         const f = field(k, d[k] ?? blank(t), val ? val[k] : undefined);
-        // a new row has empty values; number fields (goal number, chart value) stay number fields
         if (f && typeof t === "number") {
           const input = f.querySelector(`[data-key="${k}"]`);
           if (input && input.dataset.kind === "text") {
@@ -417,12 +423,11 @@
     return r;
   }
 
-  /* ---------------------------------------------------------------- reading the form back */
-
   const OWNERS = ".fah-h-group, .fah-h-list, .fah-h-row, .fah-h-section";
-  /** The fields that belong directly to a container (not to a group, list or row inside it). */
   const own = (container) =>
-    [...container.querySelectorAll("[data-key]")].filter((n) => n !== container && n.parentElement.closest(OWNERS) === container);
+    [...container.querySelectorAll("[data-key]")].filter(
+      (n) => n !== container && n.parentElement.closest(OWNERS) === container,
+    );
   const isEmpty = (v) =>
     isObj(v) ? Object.values(v).every(isEmpty) : Array.isArray(v) ? v.every(isEmpty) : v === "" || v === undefined;
 
@@ -430,10 +435,7 @@
     const kind = node.dataset.kind;
     if (kind === "list") {
       const touched = node.dataset.touched === "1";
-      // once rows are added, removed or moved, positions no longer line up with the website's rows,
-      // so every row is saved with its own full content (an empty field takes the text it was showing)
       const items = [...node.querySelector(".fah-h-rows").children].map((r) => readRow(r, touched));
-      // an untouched list with only empty fields is not an edit: the website keeps its own list
       const untouched = !touched && items.length === Number(node.dataset.defaultCount) && items.every(isEmpty);
       return untouched ? undefined : items;
     }
@@ -446,12 +448,10 @@
       return out;
     }
     const raw = node.value.trim();
-    // empty, or still the website's own text: not an edit
     if (raw === "" || raw === (node.dataset.default || "").trim()) return undefined;
     return kind === "number" ? Number(raw) : raw;
   }
 
-  /** A field's value, or (when asked) the website text it shows as placeholder. */
   function readFull(node) {
     const kind = node.dataset.kind;
     if (kind === "list" || kind === "object") {
@@ -464,11 +464,11 @@
     return kind === "number" ? (raw === "" ? "" : Number(raw)) : raw;
   }
 
-  /** A row keeps every field, empty or not, so it keeps its place; empty fields fall back on the site. */
   function readRow(r, full = false) {
     const fields = own(r);
     const get = (n) => (full ? readFull(n) : read(n));
-    if (fields.length === 1 && fields[0].dataset.key === "text" && fields[0].dataset.kind !== "object") return get(fields[0]) ?? "";
+    if (fields.length === 1 && fields[0].dataset.key === "text" && fields[0].dataset.kind !== "object")
+      return get(fields[0]) ?? "";
     const out = {};
     for (const n of fields) {
       const v = get(n);
@@ -476,8 +476,6 @@
     }
     return out;
   }
-
-  /* ---------------------------------------------------------------- screen: sections list, search, panels */
 
   const form = document.getElementById("fah-home-form");
   const tabInput = form.querySelector('[name="tab"]');
@@ -516,7 +514,6 @@
     if (SECTION_HELP[k]) panel.append(el("p", { class: "fah-h-section-help", text: SECTION_HELP[k] }));
     for (const [fk, d] of Object.entries(DEFAULTS[k])) put(panel, field(fk, d, (VALUES[k] || {})[fk]));
 
-    // undo every change in this section, with a second click to confirm (no pop-up)
     const reset = el("button", { type: "button", class: "button-link fah-h-reset", text: "Reset section" });
     let armed = 0;
     reset.addEventListener("click", () => {
@@ -540,8 +537,12 @@
     panels.append(panel);
   });
 
-  /* search: find a field by its name or its text, then jump to it */
-  const search = el("input", { type: "search", class: "fah-h-search", placeholder: "Search", "aria-label": "Search the fields on this page" });
+  const search = el("input", {
+    type: "search",
+    class: "fah-h-search",
+    placeholder: "Search",
+    "aria-label": "Search the fields on this page",
+  });
   const results = el("ul", { class: "fah-h-results", hidden: "" });
   search.addEventListener("input", () => {
     const q = search.value.trim().toLowerCase();
@@ -578,20 +579,27 @@
   });
 
   const view = root.dataset.view
-    ? el("a", { class: "button fah-h-view", href: root.dataset.view, target: "_blank", rel: "noopener", text: "View ↗" })
+    ? el("a", {
+        class: "button fah-h-view",
+        href: root.dataset.view,
+        target: "_blank",
+        rel: "noopener",
+        text: "View ↗",
+      })
     : null;
-  const toolbar = el("div", { class: "fah-h-toolbar" }, [el("div", { class: "fah-h-search-box" }, [search, results]), view]);
+  const toolbar = el("div", { class: "fah-h-toolbar" }, [
+    el("div", { class: "fah-h-search-box" }, [search, results]),
+    view,
+  ]);
   root.append(toolbar, el("div", { class: "fah-h-layout" }, [side, panels]));
 
-  /* ---------------------------------------------------------------- live state: changed fields, counts, row titles */
-
-  const changed = (input) => (input.value.trim() || "") !== (input.dataset.default || "").trim() && input.value.trim() !== "";
+  const changed = (input) =>
+    (input.value.trim() || "") !== (input.dataset.default || "").trim() && input.value.trim() !== "";
 
   function seoCounter(input) {
     const limit = SEO_LIMITS[input.dataset.key];
     if (!limit || !input.closest('.fah-h-section[data-key="seo"]')) return;
     const wrap = input.closest(".fah-h-field");
-    // say plainly what these two fields are
     wrap.querySelector(".fah-h-label").textContent =
       input.dataset.key === "title" ? "Search title" : "Search description";
     let c = wrap.querySelector(".fah-h-chars");
@@ -603,14 +611,15 @@
 
   const TITLE_KEYS = ["title", "name", "label", "line", "text", "caption", "date"];
   function rowTitle(r) {
-    // the item's name in the folded line: its title or name if it has one, else its first text
     const texts = [...r.querySelectorAll('.fah-h-row-body [data-kind="text"]')].filter(
-      (i) => !IMAGE_KEYS.includes(i.dataset.key) && !LINK_KEYS(i.dataset.key) && i.dataset.key !== "alt" && i.value.trim(),
+      (i) =>
+        !IMAGE_KEYS.includes(i.dataset.key) && !LINK_KEYS(i.dataset.key) && i.dataset.key !== "alt" && i.value.trim(),
     );
     const first = TITLE_KEYS.map((k) => texts.find((i) => i.dataset.key === k)).find(Boolean) || texts[0];
     const n = [...r.parentNode.children].indexOf(r) + 1;
     const t = first ? first.value.trim() : "New";
-    r.querySelector(":scope > summary .fah-h-row-title").textContent = `${n}. ${t.length > 70 ? t.slice(0, 70) + "…" : t}`;
+    r.querySelector(":scope > summary .fah-h-row-title").textContent =
+      `${n}. ${t.length > 70 ? t.slice(0, 70) + "…" : t}`;
     const touchedList = r.closest(".fah-h-list")?.dataset.touched === "1";
     r.classList.toggle("is-changed", !!r.querySelector(".fah-h-field.is-changed") || (touchedList && !r.dataset.orig));
   }
@@ -638,8 +647,6 @@
     refreshCounts();
   }
 
-  /* ---------------------------------------------------------------- unsaved changes: sticky bar and leave warning */
-
   const bar = form.querySelector(".fah-home-submit");
   const state = el("span", { class: "fah-h-status", text: "" });
   bar.prepend(state);
@@ -664,8 +671,6 @@
 
   decorate(panels);
   show(want);
-
-  /* ---------------------------------------------------------------- save */
 
   $(form).on("submit", function () {
     dirty = false;

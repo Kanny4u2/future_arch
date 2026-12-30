@@ -67,12 +67,7 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        <Section
-          id="people-places-planet"
-          eyebrow={a.intro.eyebrow}
-          title={a.intro.title}
-          lead={a.intro.lead}
-        >
+        <Section id="people-places-planet" eyebrow={a.intro.eyebrow} title={a.intro.title} lead={a.intro.lead}>
           <div className="bp-pair">
             <div className="reveal">
               <h3>{a.intro.visionTitle}</h3>
@@ -124,14 +119,7 @@ export default async function AboutPage() {
         <section className="ab-founder" id="founder" aria-labelledby="founder-title">
           <div className="container ab-founder-grid">
             <figure className="ab-founder-photo reveal">
-              <img
-                src={a.founder.photo}
-                alt={intro.name}
-                width="625"
-                height="652"
-                loading="lazy"
-                decoding="async"
-              />
+              <img src={a.founder.photo} alt={intro.name} width="625" height="652" loading="lazy" decoding="async" />
             </figure>
             <div className="ab-founder-text">
               <h2 id="founder-title" className="heading-section reveal">
@@ -153,11 +141,11 @@ export default async function AboutPage() {
             {a.band.photos
               .filter((p) => p.image)
               .map((p, i) => (
-              <figure key={p.image + i} className={`ab-shot reveal d${i % 4}`}>
-                <img src={p.image} alt={p.alt} loading="lazy" decoding="async" />
-                <figcaption>{p.caption}</figcaption>
-              </figure>
-            ))}
+                <figure key={p.image + i} className={`ab-shot reveal d${i % 4}`}>
+                  <img src={p.image} alt={p.alt} loading="lazy" decoding="async" />
+                  <figcaption>{p.caption}</figcaption>
+                </figure>
+              ))}
           </div>
         </section>
 
@@ -176,7 +164,6 @@ export default async function AboutPage() {
             </div>
             <ol className="ab-cards">
               {MISSION.map((m, i) => {
-                // short texts show in full; long ones from WordPress fold after the first sentence
                 const [first, ...rest] = m.text.length > 160 ? m.text.split(/(?<=\.)\s+/) : [m.text];
                 return (
                   <li key={m.title} className="ab-card reveal">

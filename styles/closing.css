@@ -1,4 +1,3 @@
-/* ========== CLOSING CTA ========== */
 .closing {
   position: relative;
   background: var(--dark);
@@ -19,7 +18,6 @@
   margin-top: 36px;
 }
 
-/* full-bleed site photo behind the call to action */
 .closing {
   overflow: hidden;
   isolation: isolate;
@@ -36,7 +34,6 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* extra depth right behind the text so busy parts of the photo never compete with it */
   background:
     radial-gradient(ellipse 60% 55% at 50% 50%, rgba(var(--dark-rgb), 0.55), transparent 75%),
     linear-gradient(180deg, rgba(var(--dark-rgb), 0.72), rgba(var(--dark-rgb), 0.9));
@@ -49,7 +46,6 @@
   }
 }
 
-/* direct email and phone under the buttons */
 .closing-direct {
   display: flex;
   flex-wrap: wrap;

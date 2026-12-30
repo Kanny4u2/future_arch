@@ -7,7 +7,6 @@ import { PILLARS, pillarHref } from "@/content/focus";
 import type { PillarPage } from "@/content/page-sections";
 import { getPageSections } from "@/lib/wp";
 
-/** One template for all seven pillar pages (blueprint pages 05–11). */
 export function generateStaticParams() {
   return PILLARS.map((p) => ({ slug: p.slug }));
 }
@@ -34,7 +33,6 @@ async function PillarContent({ params }: Pick<PageProps<"/our-focus/[slug]">, "p
   if (!pillar) notFound();
   const i = PILLARS.indexOf(pillar);
   const nextPillar = PILLARS[(i + 1) % PILLARS.length];
-  // text and photos edited in WordPress → FutureARCH → Other pages → Pillar pages (one tab per pillar)
   const all = await getPageSections("pillar");
   const labels = all.labels;
   const p = all[pillar.slug] as PillarPage;

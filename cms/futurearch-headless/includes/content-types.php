@@ -1,5 +1,4 @@
 <?php
-/** Events and Our Work themes. */
 
 defined( 'ABSPATH' ) || exit;
 
@@ -33,7 +32,6 @@ function fah_register_content_types() {
 	) );
 }
 
-/* Events: newest first in the admin, and sortable by date through the REST API. */
 add_action( 'pre_get_posts', function ( $q ) {
 	if ( is_admin() && $q->is_main_query() && 'fa_event' === $q->get( 'post_type' ) && ! $q->get( 'orderby' ) ) {
 		$q->set( 'meta_key', 'event_date' );
@@ -53,7 +51,6 @@ add_filter( 'rest_fa_event_collection_params', function ( $params ) {
 	return $params;
 } );
 
-/* Admin list columns: the event date and the theme order, so editors can see them at a glance. */
 add_filter( 'manage_fa_event_posts_columns', function ( $cols ) {
 	return array_slice( $cols, 0, 2, true ) + array( 'fah_date' => 'Event date' ) + $cols;
 } );

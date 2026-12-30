@@ -54,12 +54,16 @@ export default async function EventsPage() {
           <div className="container">
             <ol className="events-list">
               {EVENTS.map((e, i) => {
-                // "8 August 2026", "17–22 May 2026", or just "November 2026"
                 const [day, ...rest] = /^\d/.test(e.date) ? e.date.split(" ") : ["", ...e.date.split(" ")];
                 return (
                   <li key={e.title} className={cx("event-card has-photo", reveal(i))}>
                     <div className="event-photo">
-                      <img src={e.image ?? EVENT_PHOTOS[i % EVENT_PHOTOS.length]} alt="" loading="lazy" decoding="async" />
+                      <img
+                        src={e.image ?? EVENT_PHOTOS[i % EVENT_PHOTOS.length]}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
                     <div className="event-date" aria-label={e.date}>
                       {day && <span className={cx("event-day", day.length > 2 && "is-range")}>{day}</span>}

@@ -6,20 +6,15 @@ import { titleCase } from "@/lib/title-case";
 type Step = { title: string; body: string; photo: string };
 type Props = {
   title?: string;
-  /** short bold line under the title */
   kicker?: string;
   description?: string;
   steps?: Step[];
-  /** FutureARCH's original philosophy, under the four cards */
   philosophy?: boolean;
-  /** one closing line under the four cards, in place of the philosophy */
   closing?: string;
-  /** the philosophy line under the cards: bold first part, then the rest */
   philosophyFirst?: string;
   philosophySecond?: string;
 };
 
-/** Four photo steps on a rising line. The work page shows how FutureARCH works; the homepage shows how advice helps (ADVICE_STORY). */
 export default function HowWeWork({
   title = "How We Work",
   kicker = "From Research to Policy and Practical Action",
@@ -36,7 +31,6 @@ export default function HowWeWork({
         <div className="why-intro">
           <SectionHeading align="center" title={title} kicker={kicker || undefined} description={description} />
         </div>
-        {/* a rising pathway: the four steps climb like the ground line in the logo */}
         <ol className="why-path">
           <svg className="why-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 100 L100 0" vectorEffect="non-scaling-stroke" />

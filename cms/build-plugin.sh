@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Builds the installable WordPress plugin: dist/futurearch-headless.zip
-# It bundles the website's current text and photos as starter content.
-# Run from the repo root: npm run cms:plugin
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -12,7 +9,6 @@ rm -rf "$DATA"
 mkdir -p "$DATA/images" dist
 node cms/export-content.mjs 2>/dev/null > "$DATA/content.json"
 
-# the photos the starter content uses
 for img in $(node -e '
   const c = require("./'"$DATA"'/content.json");
   const imgs = c.work.SERVICE_CATEGORIES.map((t) => t.image.src)

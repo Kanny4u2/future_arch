@@ -3,16 +3,15 @@ import { EMERGING, EMERGING_NOTE, REGIONS } from "@/content/regions";
 import { cx, reveal } from "@/lib/classnames";
 import { PAGE_SECTIONS, type PageSections } from "@/content/page-sections";
 
-/** About page: every country, with the event or office that links FutureARCH to it. The globe is on the homepage. */
-export default function Countries({ content = PAGE_SECTIONS.about.countries }: { content?: PageSections["about"]["countries"] }) {
+export default function Countries({
+  content = PAGE_SECTIONS.about.countries,
+}: {
+  content?: PageSections["about"]["countries"];
+}) {
   return (
     <section className="presence" id="regions">
       <div className="container">
-        <SectionHeading
-          tone="dark"
-          title={content.title}
-          description={content.lead}
-        />
+        <SectionHeading tone="dark" title={content.title} description={content.lead} />
         <ol className="region-cards">
           {REGIONS.map((r, i) => (
             <li key={r.id} className={cx("region-card", reveal((i % 3) + 1))}>
