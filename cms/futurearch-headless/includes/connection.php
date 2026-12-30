@@ -64,12 +64,13 @@ foreach ( array( 'deleted_post', 'trashed_post', 'untrashed_post', 'edit_attachm
 /* ------------------------------------------------------------------ menu */
 
 add_action( 'admin_menu', function () {
-	add_menu_page( 'FutureARCH', 'FutureARCH', 'edit_pages', 'futurearch', 'fah_render_connection', 'dashicons-admin-site-alt3', 3 );
-	add_submenu_page( 'futurearch', 'Connection', 'Connection', 'manage_options', 'futurearch', 'fah_render_connection' );
+	// the menu opens on the start screen (dashboard.php); the technical set-up has its own screen for admins
+	add_menu_page( 'FutureARCH', 'FutureARCH website', 'edit_pages', 'futurearch', 'fah_render_dashboard', 'dashicons-admin-site-alt3', 3 );
+	add_submenu_page( 'futurearch', 'Edit the website', 'Start here', 'edit_pages', 'futurearch', 'fah_render_dashboard' );
 } );
 
 // After Homepage and Other pages (added at priority 20), so the menu reads:
-// Connection, Homepage, Other pages, About page, Site settings, Privacy Notice.
+// Start here, Homepage, Other pages, About page, Site settings, Privacy Notice, then Connection (admins).
 add_action( 'admin_menu', function () {
 
 	// Direct links to the pages that hold the website's fields. The homepage is not one of them any more:
@@ -85,6 +86,7 @@ add_action( 'admin_menu', function () {
 	if ( $privacy ) {
 		$submenu['futurearch'][] = array( 'Privacy Notice', 'edit_pages', get_edit_post_link( $privacy->ID, 'raw' ) );
 	}
+	add_submenu_page( 'futurearch', 'Connection', 'Connection (set-up)', 'manage_options', 'futurearch-connection', 'fah_render_connection' );
 }, 30 );
 
 /* ------------------------------------------------------------------ actions from the Connection screen */
@@ -141,7 +143,7 @@ add_action( 'admin_post_fah_import', function () {
 } );
 
 function fah_back( $done ) {
-	wp_safe_redirect( add_query_arg( array( 'page' => 'futurearch', 'done' => $done ), admin_url( 'admin.php' ) ) );
+	wp_safe_redirect( add_query_arg( array( 'page' => 'futurearch-connection', 'done' => $done ), admin_url( 'admin.php' ) ) );
 	exit;
 }
 
@@ -283,11 +285,11 @@ function fah_render_notice( $done ) {
 /* A reminder on the dashboard until the website address is set. */
 add_action( 'admin_notices', function () {
 	$screen = get_current_screen();
-	if ( fah_next_url() || ! current_user_can( 'manage_options' ) || ( $screen && 'toplevel_page_futurearch' === $screen->id ) ) {
+	if ( fah_next_url() || ! current_user_can( 'manage_options' ) || ( $screen && false !== strpos( (string) $screen->id, 'futurearch-connection' ) ) ) {
 		return;
 	}
 	printf(
 		'<div class="notice notice-info"><p><strong>FutureARCH:</strong> connect this WordPress to your website. <a href="%s">Open FutureARCH → Connection</a></p></div>',
-		esc_url( admin_url( 'admin.php?page=futurearch' ) )
+		esc_url( admin_url( 'admin.php?page=futurearch-connection' ) )
 	);
 } );

@@ -171,7 +171,7 @@ function fah_render_home_sections() {
 					data-defaults="<?php echo esc_attr( wp_json_encode( $defaults ) ); ?>"
 					data-values="<?php echo esc_attr( wp_json_encode( fah_home_edits() ) ); ?>"
 					data-site="<?php echo esc_attr( $site ); ?>"
-					data-tab="<?php echo esc_attr( sanitize_key( (string) ( $_GET['tab'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification ?>"></div>
+					data-tab="<?php echo esc_attr( sanitize_key( (string) ( $_GET['tab'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification ?>"<?php echo function_exists( 'fah_editor_attrs' ) ? fah_editor_attrs( 'home' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>></div>
 				<p class="submit fah-home-submit">
 					<button type="submit" class="button button-primary button-large">Save changes</button>
 				</p>

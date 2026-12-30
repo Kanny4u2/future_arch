@@ -1,0 +1,17 @@
+/* FutureARCH → Start here */
+.fah-dash { max-width: 1200px; }
+.fah-dash .fah-lead { max-width: 720px; font-size: 15px; }
+.fah-dash-how { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 8px; padding: 0; list-style: none; counter-reset: fah-how; }
+.fah-dash-how li { flex: 1 1 240px; margin: 0; padding: 12px 14px 12px 46px; position: relative; background: #e8f3ec; border-radius: 8px; counter-increment: fah-how; }
+.fah-dash-how li::before { content: counter(fah-how); position: absolute; left: 14px; top: 12px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #1f7a3d; color: #fff; font-weight: 600; font-size: 12px; }
+.fah-dash-group { margin: 28px 0 2px; font-size: 18px; }
+.fah-dash-intro { margin: 0 0 12px; color: #50575e; }
+.fah-dash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.fah-dash-card { display: flex; flex-direction: column; padding: 14px 16px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; }
+.fah-dash-card:hover { border-color: #1f7a3d; }
+.fah-dash-card h3 { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 0 0 6px; font-size: 15px; }
+.fah-dash-card h3 a { color: #1d2327; text-decoration: none; }
+.fah-dash-card p { margin: 0 0 12px; color: #50575e; }
+.fah-dash-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto !important; }
+.fah-dash-badge { padding: 1px 8px; border-radius: 999px; background: #fff4e0; color: #9a5b00; font-size: 11px; font-weight: 600; }
+.fah-dash-foot { margin-top: 28px; color: #50575e; max-width: 760px; }

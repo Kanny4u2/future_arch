@@ -36,6 +36,81 @@ function fah_page_names() {
 	);
 }
 
+/** Where each editable page is on the website, for "View on website". */
+function fah_page_paths() {
+	return array(
+		'home'              => '/',
+		'site'              => '/',
+		'about'             => '/about',
+		'our-approach'      => '/our-approach',
+		'our-focus'         => '/our-focus',
+		'pillar'            => '/our-focus/housing-finance',
+		'research'          => '/research',
+		'knowledge'         => '/knowledge',
+		'sdg'               => '/sdg',
+		'academy'           => '/academy',
+		'work-with-us'      => '/work-with-us',
+		'visits'            => '/events#visits',
+		'global-engagement' => '/global-engagement',
+		'global-dialogue'   => '/global-dialogue',
+		'donate'            => '/donate',
+		'events'            => '/events',
+		'work'              => '/work',
+		'blog'              => '/blog',
+		'contact'           => '/contact',
+		'leadership'        => '/about/leadership',
+	);
+}
+
+/** The website's pages, for the link picker in every link field: address => name. */
+function fah_site_pages() {
+	$pages = array(
+		'/'                                  => 'Homepage',
+		'/about'                             => 'About',
+		'/about/leadership'                  => 'Leadership & governance',
+		'/our-approach'                      => 'Our Approach',
+		'/our-focus'                         => 'Our Focus (seven pillars)',
+		'/research'                          => 'Research & policy',
+		'/knowledge'                         => 'Knowledge Hub',
+		'/sdg'                               => 'Sustainable Development Goals',
+		'/academy'                           => 'FutureARCH Academy',
+		'/work-with-us'                      => 'Work With Us',
+		'/global-engagement'                 => 'Global Engagement',
+		'/global-dialogue'                   => 'Global Dialogue',
+		'/events'                            => 'Events',
+		'/work'                              => 'Our Work',
+		'/blog'                              => 'Blog',
+		'/donate'                            => 'Support Our Mission',
+		'/contact'                           => 'Contact',
+		'/contact?topic=working-together'    => 'Contact: collaboration enquiry',
+		'/contact?topic=research'            => 'Contact: research',
+		'/contact?topic=support'             => 'Contact: funding and sponsorship',
+		'/contact?topic=summer-school'       => 'Contact: summer school',
+		'/contact?topic=events'              => 'Contact: events',
+		'/contact?topic=training'            => 'Contact: training',
+		'/privacy'                           => 'Privacy Notice',
+	);
+	$data = fah_starter_data();
+	foreach ( (array) ( $data['pageSections']['pillar'] ?? array() ) as $slug => $pillar ) {
+		if ( 'labels' !== $slug && is_array( $pillar ) && ! empty( $pillar['name'] ) ) {
+			$pages[ '/our-focus/' . $slug ] = 'Pillar: ' . $pillar['name'];
+		}
+	}
+	$out = array();
+	foreach ( $pages as $path => $label ) {
+		$out[] = array( 'path' => $path, 'label' => $label );
+	}
+	return $out;
+}
+
+/** The attributes the editor script reads: link picker pages and the "View on website" address. */
+function fah_editor_attrs( $page ) {
+	$site  = untrailingslashit( (string) fah_next_url() );
+	$paths = fah_page_paths();
+	$view  = $site && isset( $paths[ $page ] ) ? $site . $paths[ $page ] : '';
+	return sprintf( ' data-pages="%s" data-view="%s"', esc_attr( wp_json_encode( fah_site_pages() ) ), esc_attr( $view ) );
+}
+
 /** Every page the website ships with: key => built-in content. */
 function fah_page_defaults_all() {
 	$data = fah_starter_data();
@@ -154,7 +229,7 @@ function fah_render_page_sections() {
 						esc_html( $label )
 					);
 				}
-				echo implode( ' | ', $links ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above
+				echo implode( '', $links ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above
 				?>
 			</ul>
 			<br class="clear">
@@ -169,7 +244,7 @@ function fah_render_page_sections() {
 					data-defaults="<?php echo esc_attr( wp_json_encode( $all[ $page ] ) ); ?>"
 					data-values="<?php echo esc_attr( wp_json_encode( fah_page_edits( $page ) ) ); ?>"
 					data-site="<?php echo esc_attr( $site ); ?>"
-					data-tab="<?php echo esc_attr( $tab ); ?>"></div>
+					data-tab="<?php echo esc_attr( $tab ); ?>"<?php echo fah_editor_attrs( $page ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>></div>
 				<p class="submit fah-home-submit">
 					<button type="submit" class="button button-primary button-large">Save changes</button>
 				</p>
