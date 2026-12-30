@@ -23,20 +23,7 @@ Once connected:
 
 ## How editors use it
 
-Open **FutureARCH website → Start here**. It lists every part of the website as a card, in plain words, each with
-**Edit** and **View on website**, and marks the cards that already have saved changes. In an editor:
-
-- the sections of the page are listed on the left, with how many fields are changed in each;
-- every field shows what the website shows now, with a short hint under the tricky ones (photo descriptions, captions, links);
-- a changed field turns amber and gets **Restore original**; **Undo all changes in this section** asks for a second click;
-- links offer a list of the website's pages, and say which page they open;
-- photos are chosen or uploaded from the Media Library, with a preview;
-- list items fold to one line with their name, and can be moved, removed or added;
-- the search box finds any text on the page and jumps to it;
-- titles and descriptions for search engines show their length against what Google displays;
-- the bar at the bottom says when there are unsaved changes, and leaving the page asks first.
-
-The technical set-up (website address, secret, connection test) is under **Connection (set-up)**, for admins only.
+**FutureARCH website → Start here** lists every part of the site (Pages, Posts and lists, Whole site), each linking to its editor, with **View ↗** and an **Edited** tag where changes are saved. In an editor, sections are listed on the left with a count of changed fields; changed fields turn amber with **Restore**; links suggest the site's pages; photos come from the Media Library; list items fold to one line; search titles show their length against Google's limit; the bar at the bottom flags unsaved changes. Set-up is under **Connection (set-up)**, for admins.
 
 ## What is editable where
 

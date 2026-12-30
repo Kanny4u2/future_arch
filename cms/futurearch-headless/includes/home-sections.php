@@ -151,13 +151,8 @@ function fah_render_home_sections() {
 	?>
 	<div class="wrap fah-home">
 		<h1>Homepage</h1>
-		<p class="fah-lead">
-			Every text, link, list and photo on the homepage, section by section. Each field shows what the website
-			shows now: change what you need and press <strong>Save changes</strong>; the website shows it on its next
-			page load. To go back to the website's original text for a field, empty it and save.
-		</p>
 		<?php if ( ! empty( $_GET['saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
-			<div class="notice notice-success is-dismissible"><p>Saved. The homepage will show your changes on its next load.</p></div>
+			<div class="notice notice-success is-dismissible"><p>Saved.</p></div>
 		<?php endif; ?>
 		<?php if ( ! $defaults ) : ?>
 			<div class="notice notice-error"><p>This copy of the plugin has no homepage content bundled. Rebuild it with <code>npm run cms:plugin</code>.</p></div>

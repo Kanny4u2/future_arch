@@ -14,7 +14,7 @@
 
   /* Friendly names. Anything not listed is turned from camelCase into words. */
   const SECTION_NAMES = {
-    hero: "Hero (top of page)",
+    hero: "Top banner",
     theme: "Founding principle",
     who: "Who we are",
     focus: "People, Places and Planet",
@@ -74,32 +74,16 @@
     person: "Founder",
     principles: "Principles",
   };
-  const SECTION_HELP = {
-    services: "The five cards themselves are edited under Our Work themes.",
-    engagement: "The globe's countries are fixed in the website's design.",
-    goals: "Each goal shows the official UN icon for its number (1–17), with your line beside it.",
-    research: "Chart values are percentages from 0 to 100.",
-    hero: "The top of the page.",
-    cycle: "The ring holds six stages: keep it at six.",
-    labels: DEFAULTS.seo ? "Small words used across the site." : "Words used on all seven pillar pages.",
-    seo: "The title shown in the browser tab and in search results, and the short description search engines show under it.",
-    contactForm: "Each topic's link code is what links use to pick it, e.g. /contact?topic=research. Leave it empty for topics nobody links to.",
-    record: "Write each event's status exactly as the completed or proposed word above.",
-    story: "Shown on phones only, under the Our Work banner.",
-    projects: "The cards link to topics on this site.",
-    gallery: "Shown on the Events and Work With Us pages.",
-  };
-  // the homepage hero has the four theme labels; inner-page heroes do not
-  if (DEFAULTS.hero && DEFAULTS.hero.focus) SECTION_HELP.hero = "The four theme labels keep their icons, in this order: homes, floods and heat, greener towns, water.";
+  const SECTION_HELP = {};
   const FIELD_NAMES = {
     src: "Image",
     image: "Image",
     photo: "Image",
-    alt: "Image description (for screen readers)",
+    alt: "Image description",
     href: "Link",
     cta: "Link text",
     n: "Goal number (1–17)",
-    eyebrow: "Small label above the heading",
+    eyebrow: "Small label",
     title: "Heading",
     lead: "Introduction",
     text: "Text",
@@ -136,7 +120,7 @@
     place: "Place",
     name: "Name",
     menu: "Menu links",
-    skipLink: "Skip link (for keyboard users)",
+    skipLink: "Skip link",
     columns: "Link columns",
     links: "Links",
     contactTitle: "Contact heading",
@@ -144,7 +128,7 @@
     supportLabel: "Support button text",
     supportHref: "Support button link",
     whatsappMessage: "WhatsApp opening message",
-    code: "Link code (?topic=)",
+    code: "Link code",
     home: "Homepage",
     about: "About",
     leadership: "Leadership",
@@ -177,7 +161,7 @@
     upcoming: "Upcoming event label",
     authors: "Authors",
     cover: "Cover image",
-    coverAlt: "Cover description (for screen readers)",
+    coverAlt: "Cover description",
     subtitle: "Subtitle",
     empty: "Text when there are no posts",
     posted: "Before the date",
@@ -198,7 +182,7 @@
     pendingText: "Reserved space: text",
     referencesLabel: "References label",
     references: "References",
-    connects: "From pressure to response (three steps)",
+    connects: "Pressure to response",
     priorities: "Research priorities",
     side: "Side photo",
     credit: "Credit",
@@ -210,7 +194,7 @@
     exploreLabel: "Research button text",
     exploreHref: "Research button link",
     collaborateLabel: "Collaborate button text",
-    nextPrefix: "Before the next pillar's name",
+    nextPrefix: "Next prefix",
     nextLabel: "Next pillar button",
     allLabel: "All pillars button",
   };
@@ -235,18 +219,7 @@
 
   /* ---------------------------------------------------------------- help for non-technical editors */
 
-  const FIELD_HELP = {
-    alt: "Describe the photo in a few words for people who cannot see it, e.g. “Families outside new homes”.",
-    coverAlt: "Describe the cover in a few words for people who cannot see it.",
-    caption: "Shown with the photo. Keep the photographer's or agency's credit.",
-    credit: "Who took the photo, or where it comes from.",
-    code: "Links use this to pick the topic, e.g. /contact?topic=research. Leave empty if nothing links to it.",
-    n: "A number from 1 to 17. The official UN icon for that goal is shown.",
-    value: "A number. Chart values are percentages from 0 to 100.",
-    status: "Write the completed or proposed word exactly as it is written above.",
-    whatsappMessage: "The first words of the WhatsApp message a visitor sends.",
-    skipLink: "Only seen by people using a keyboard to move through the page.",
-  };
+  const FIELD_HELP = {};
   const LINK_KEYS = (k) => k === "href" || /Href$/.test(k);
   const PAGES = JSON.parse(root.dataset.pages || "[]"); // [{ path, label }]
   const pageName = (v) => (PAGES.find((p) => p.path === v) || {}).label;
@@ -277,7 +250,7 @@
   function fieldFoot(key, input, onRestore) {
     const help = FIELD_HELP[key] ? el("span", { class: "fah-h-help", text: FIELD_HELP[key] }) : null;
     const badge = el("span", { class: "fah-h-badge", text: "Changed" });
-    const restore = el("button", { type: "button", class: "button-link fah-h-restore", text: "Restore original" });
+    const restore = el("button", { type: "button", class: "button-link fah-h-restore", text: "Restore" });
     restore.addEventListener("click", () => {
       input.value = input.dataset.default || "";
       onRestore && onRestore();
@@ -305,11 +278,11 @@
     // links: pick one of the website's pages, or paste any web address
     if (LINK_KEYS(key)) {
       input.setAttribute("list", "fah-pages");
-      input.placeholder = own || "Choose a page or paste a web address";
+      input.placeholder = own || "/page or https://…";
       const where = el("span", { class: "fah-h-where" });
       const show = () => {
         const name = pageName(input.value.trim());
-        where.textContent = name ? `Opens: ${name}` : /^https?:/.test(input.value) ? "Opens another website" : "";
+        where.textContent = name ? `→ ${name}` : /^https?:/.test(input.value) ? "→ external site" : "";
       };
       input.addEventListener("input", show);
       show();
@@ -336,7 +309,7 @@
     };
     show();
     input.addEventListener("input", show);
-    const pick = el("button", { type: "button", class: "button", text: "Choose or upload a photo" });
+    const pick = el("button", { type: "button", class: "button", text: "Change photo" });
     pick.addEventListener("click", () => {
       const frame = wp.media({ title: "Choose a photo", button: { text: "Use this photo" }, library: { type: "image" }, multiple: false });
       frame.on("select", () => {
@@ -350,14 +323,13 @@
       });
       frame.open();
     });
-    const details = el("details", { class: "fah-h-img-advanced" }, [el("summary", { text: "Photo address" }), input]);
+    const details = el("details", { class: "fah-h-img-advanced" }, [el("summary", { text: "Address" }), input]);
     const wrap = el("div", { class: "fah-h-field fah-h-image" }, [
       el("span", { class: "fah-h-label", text: words(key) }),
       el("div", { class: "fah-h-image-row" }, [
         el("div", { class: "fah-h-img-box" }, [img, empty]),
         el("div", { class: "fah-h-img-side" }, [
           pick,
-          el("span", { class: "fah-h-help", text: "Large photos (at least 1,600 pixels wide) look best. Check you have permission to use them." }),
           details,
         ]),
       ]),
@@ -541,22 +513,21 @@
     const panel = el("section", { class: "fah-h-section", id: "fah-h-" + k });
     panel.dataset.key = k;
     panel.dataset.kind = "object";
-    panel.append(el("h2", { class: "fah-h-section-title", text: sectionName(k) }));
     if (SECTION_HELP[k]) panel.append(el("p", { class: "fah-h-section-help", text: SECTION_HELP[k] }));
     for (const [fk, d] of Object.entries(DEFAULTS[k])) put(panel, field(fk, d, (VALUES[k] || {})[fk]));
 
     // undo every change in this section, with a second click to confirm (no pop-up)
-    const reset = el("button", { type: "button", class: "button-link fah-h-reset", text: "Undo all changes in this section" });
+    const reset = el("button", { type: "button", class: "button-link fah-h-reset", text: "Reset section" });
     let armed = 0;
     reset.addEventListener("click", () => {
       if (!armed) {
-        reset.textContent = "Click again to undo every change in this section";
-        armed = setTimeout(() => ((armed = 0), (reset.textContent = "Undo all changes in this section")), 4000);
+        reset.textContent = "Click again to reset";
+        armed = setTimeout(() => ((armed = 0), (reset.textContent = "Reset section")), 4000);
         return;
       }
       clearTimeout(armed);
       armed = 0;
-      reset.textContent = "Undo all changes in this section";
+      reset.textContent = "Reset section";
       for (const n of own(panel)) n.closest(".fah-h-field, .fah-h-group, .fah-h-list, .fah-h-image")?.remove();
       for (const [fk, d] of Object.entries(DEFAULTS[k])) {
         const f = field(fk, d, undefined);
@@ -570,7 +541,7 @@
   });
 
   /* search: find a field by its name or its text, then jump to it */
-  const search = el("input", { type: "search", class: "fah-h-search", placeholder: "Search this page’s text, e.g. “summer school”", "aria-label": "Search the fields on this page" });
+  const search = el("input", { type: "search", class: "fah-h-search", placeholder: "Search", "aria-label": "Search the fields on this page" });
   const results = el("ul", { class: "fah-h-results", hidden: "" });
   search.addEventListener("input", () => {
     const q = search.value.trim().toLowerCase();
@@ -586,7 +557,7 @@
       hits.push({ f, input, section, label, text });
       if (hits.length >= 12) break;
     }
-    if (!hits.length) results.append(el("li", { class: "fah-h-none", text: "Nothing found on this page." }));
+    if (!hits.length) results.append(el("li", { class: "fah-h-none", text: "No matches" }));
     for (const h of hits) {
       const b = el("button", { type: "button" }, [
         el("strong", { text: `${sectionName(h.section)} › ${h.label}` }),
@@ -607,7 +578,7 @@
   });
 
   const view = root.dataset.view
-    ? el("a", { class: "button fah-h-view", href: root.dataset.view, target: "_blank", rel: "noopener", text: "View on website ↗" })
+    ? el("a", { class: "button fah-h-view", href: root.dataset.view, target: "_blank", rel: "noopener", text: "View ↗" })
     : null;
   const toolbar = el("div", { class: "fah-h-toolbar" }, [el("div", { class: "fah-h-search-box" }, [search, results]), view]);
   root.append(toolbar, el("div", { class: "fah-h-layout" }, [side, panels]));
@@ -622,11 +593,11 @@
     const wrap = input.closest(".fah-h-field");
     // say plainly what these two fields are
     wrap.querySelector(".fah-h-label").textContent =
-      input.dataset.key === "title" ? "Title in the browser tab and search results" : "Description in search results";
+      input.dataset.key === "title" ? "Search title" : "Search description";
     let c = wrap.querySelector(".fah-h-chars");
     if (!c) wrap.querySelector(".fah-h-foot").prepend((c = el("span", { class: "fah-h-chars" })));
     const n = input.value.trim().length;
-    c.textContent = `${n} / ${limit} characters` + (n > limit ? ": search results may cut it short" : "");
+    c.textContent = `${n}/${limit}`;
     c.classList.toggle("is-over", n > limit);
   }
 
@@ -638,7 +609,7 @@
     );
     const first = TITLE_KEYS.map((k) => texts.find((i) => i.dataset.key === k)).find(Boolean) || texts[0];
     const n = [...r.parentNode.children].indexOf(r) + 1;
-    const t = first ? first.value.trim() : "New item";
+    const t = first ? first.value.trim() : "New";
     r.querySelector(":scope > summary .fah-h-row-title").textContent = `${n}. ${t.length > 70 ? t.slice(0, 70) + "…" : t}`;
     const touchedList = r.closest(".fah-h-list")?.dataset.touched === "1";
     r.classList.toggle("is-changed", !!r.querySelector(".fah-h-field.is-changed") || (touchedList && !r.dataset.orig));
@@ -655,7 +626,7 @@
       let n = p.querySelectorAll(".fah-h-field.is-changed").length;
       n += p.querySelectorAll('.fah-h-list[data-touched="1"]').length;
       const c = links[p.dataset.key].querySelector(".fah-h-count");
-      c.textContent = n ? `${n} changed` : "";
+      c.textContent = n ? String(n) : "";
       c.hidden = !n;
     }
     panels.querySelectorAll(".fah-h-row").forEach(rowTitle);
@@ -670,13 +641,13 @@
   /* ---------------------------------------------------------------- unsaved changes: sticky bar and leave warning */
 
   const bar = form.querySelector(".fah-home-submit");
-  const state = el("span", { class: "fah-h-status", text: "No unsaved changes" });
+  const state = el("span", { class: "fah-h-status", text: "" });
   bar.prepend(state);
   let dirty = false;
   markDirty = () => {
     dirty = true;
     bar.classList.add("is-dirty");
-    state.textContent = "You have unsaved changes";
+    state.textContent = "Unsaved changes";
     refreshCounts();
   };
   panels.addEventListener("input", (e) => {

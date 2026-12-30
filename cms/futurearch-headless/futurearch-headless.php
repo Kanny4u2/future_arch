@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       FutureARCH Headless
  * Description:       Turns this WordPress into the content editor for the FutureARCH Next.js website: blog, events, Our Work themes, every homepage and page section (text and photos), About page, contact details and privacy notice. Activate it, enter your website address under FutureARCH → Connection, and you are done.
- * Version:           1.5.0
+ * Version:           1.5.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            FutureARCH
@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'FAH_FILE', __FILE__ );
 define( 'FAH_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FAH_URL', plugin_dir_url( __FILE__ ) );
-define( 'FAH_VERSION', '1.5.0' );
+define( 'FAH_VERSION', '1.5.1' );
 
 require FAH_DIR . 'includes/schema.php';
 require FAH_DIR . 'includes/content-types.php';

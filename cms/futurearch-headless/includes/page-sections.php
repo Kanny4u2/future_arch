@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /** Names for the page switcher, in menu order. Pages the website adds later appear under their key. */
 function fah_page_names() {
 	return array(
-		'site'              => 'Site-wide: menu, footer, contact form, search engines',
+		'site'              => 'Site-wide',
 		'about'             => 'About',
 		'our-approach'      => 'Our Approach',
 		'our-focus'         => 'Our Focus',
@@ -206,17 +206,11 @@ function fah_render_page_sections() {
 	?>
 	<div class="wrap fah-home">
 		<h1>Other pages</h1>
-		<p class="fah-lead">
-			Choose a page, then edit its text, links, lists and photos section by section. Each field shows what the
-			website shows now; change what you need and press <strong>Save changes</strong>. To go back to the
-			website's original text for a field, empty it and save. The homepage has its own screen,
-			<a href="<?php echo esc_url( admin_url( 'admin.php?page=futurearch-home' ) ); ?>">Homepage</a>.
-		</p>
 		<?php if ( ! $all ) : ?>
 			<div class="notice notice-error"><p>This copy of the plugin has no page content bundled. Rebuild it with <code>npm run cms:plugin</code>.</p></div>
 		<?php else : ?>
 			<?php if ( ! empty( $_GET['saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
-				<div class="notice notice-success is-dismissible"><p>Saved. The page will show your changes on its next load.</p></div>
+				<div class="notice notice-success is-dismissible"><p>Saved.</p></div>
 			<?php endif; ?>
 			<ul class="subsubsub fah-p-pages">
 				<?php

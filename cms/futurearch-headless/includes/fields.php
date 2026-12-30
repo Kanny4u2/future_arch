@@ -27,7 +27,6 @@ add_filter( 'use_block_editor_for_post', function ( $use, $post ) {
 add_action( 'edit_form_after_title', function ( $post ) {
 	if ( 'page' === $post->post_type && array_key_exists( $post->post_name, fah_field_pages() ) ) {
 		echo '<style>#postdivrich{display:none}</style>';
-		echo '<p class="fah-lead">Edit the fields below and press <strong>Update</strong>. The website shows the change on its next page load.</p>';
 	}
 } );
 
