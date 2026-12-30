@@ -203,6 +203,37 @@ function fah_import_starter_content( $replace = false ) {
 		$done[] = 'Added ' . count( $c['events']['EVENTS'] ) . ' events.';
 	}
 
+	/* Blog posts: the website's articles become ordinary WordPress posts, so the team can edit, unpublish or delete them.
+	   One is added only if no post with its address exists, in any status (a post moved to the Bin is not brought back). */
+	$added_posts = 0;
+	foreach ( (array) ( $c['posts'] ?? array() ) as $p ) {
+		$exists = get_posts( array( 'post_type' => 'post', 'name' => $p['slug'], 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private', 'trash' ), 'numberposts' => 1, 'fields' => 'ids' ) );
+		if ( $exists ) {
+			continue;
+		}
+		$id = wp_insert_post( array(
+			'post_type'    => 'post',
+			'post_status'  => 'publish',
+			'post_name'    => $p['slug'],
+			'post_title'   => $p['title'],
+			'post_excerpt' => $p['excerpt'],
+			'post_content' => $p['html'],
+			'post_date'    => $p['iso'] . ' 09:00:00',
+		) );
+		if ( $id && ! is_wp_error( $id ) ) {
+			++$added_posts;
+			if ( ! empty( $p['image']['src'] ) ) {
+				$img = fah_starter_image( $p['image']['src'], $p['image']['alt'] ?? '' );
+				if ( $img ) {
+					set_post_thumbnail( $id, $img );
+				}
+			}
+		}
+	}
+	if ( $added_posts ) {
+		$done[] = sprintf( 'Added %d blog posts.', $added_posts );
+	}
+
 	/* Our Work themes */
 	if ( ! get_posts( array( 'post_type' => 'fa_theme', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
 		$anchors = array( 'housing', 'planning', 'water', 'sdg' );

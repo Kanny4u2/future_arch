@@ -15,7 +15,9 @@ node cms/export-content.mjs 2>/dev/null > "$DATA/content.json"
 # the photos the starter content uses
 for img in $(node -e '
   const c = require("./'"$DATA"'/content.json");
-  const imgs = c.work.SERVICE_CATEGORIES.map((t) => t.image.src).concat("/images/founder-strategist.webp");
+  const imgs = c.work.SERVICE_CATEGORIES.map((t) => t.image.src)
+    .concat("/images/founder-strategist.webp")
+    .concat((c.posts || []).map((p) => p.image && p.image.src).filter(Boolean));
   console.log(imgs.join("\n"));
 '); do
   cp "public$img" "$DATA/images/"

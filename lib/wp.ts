@@ -38,8 +38,8 @@ type WpItem = {
   slug: string;
   date: string;
   title: { rendered: string };
-  excerpt?: { rendered: string };
-  content?: { rendered: string };
+  excerpt?: { rendered: string; protected?: boolean };
+  content?: { rendered: string; protected?: boolean };
   acf?: Acf;
   _embedded?: { "wp:featuredmedia"?: { source_url?: string; alt_text?: string }[] };
 };
@@ -333,25 +333,40 @@ function toPost(p: WpItem): Post {
   };
 }
 
-/** Newest first. Falls back to the built-in posts when WordPress has none. */
+/**
+ * Blog posts, newest first.
+ * With WordPress connected, the blog shows exactly the posts published there: WordPress only shares published
+ * posts (never drafts, scheduled, pending or private ones), and password-protected posts are left out too.
+ * An empty list means no published posts, and the blog says so. The built-in posts are used only when no
+ * WordPress is set up (local development) or it cannot be reached.
+ */
 export async function getPosts(): Promise<Post[]> {
   "use cache";
   cacheLife("hours");
   cacheTag(WP_TAG);
+  if (!WP) return FALLBACK_POSTS;
   const items = await wpGet<WpItem[]>(
-    "posts?per_page=50&_embed=wp:featuredmedia&_fields=slug,date,title,excerpt,_links,_embedded",
+    "posts?status=publish&per_page=50&_embed=wp:featuredmedia&_fields=slug,date,title,excerpt,_links,_embedded",
   );
-  return items?.length ? items.map(toPost) : FALLBACK_POSTS;
+  return items ? items.filter(isPublic).map(toPost) : FALLBACK_POSTS;
 }
+
+/** A post anyone may read: not password-protected. */
+const isPublic = (p: WpItem) => !p.excerpt?.protected && !p.content?.protected;
 
 export async function getPost(slug: string): Promise<Post | null> {
   "use cache";
   cacheLife("hours");
   cacheTag(WP_TAG);
+  const builtIn = () => FALLBACK_POSTS.find((p) => p.slug === slug) ?? null;
+  if (!WP) return builtIn();
   const items = await wpGet<WpItem[]>(
-    `posts?slug=${encodeURIComponent(slug)}&_embed=wp:featuredmedia&_fields=slug,date,title,excerpt,content,_links,_embedded`,
+    `posts?status=publish&slug=${encodeURIComponent(slug)}&_embed=wp:featuredmedia&_fields=slug,date,title,excerpt,content,_links,_embedded`,
   );
-  return items?.[0] ? toPost(items[0]) : (FALLBACK_POSTS.find((p) => p.slug === slug) ?? null);
+  // connected: only a published, public post in WordPress opens; an unpublished or deleted one is "not found"
+  if (!items) return builtIn();
+  const post = items.find(isPublic);
+  return post ? toPost(post) : null;
 }
 
 /** The "Privacy Notice" page in WordPress when it has content; the built-in notice otherwise. */

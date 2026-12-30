@@ -57,6 +57,12 @@ add_action( 'save_post', function ( $id, $post ) {
 	}
 	fah_queue_refresh();
 }, 20, 2 );
+// a post going live or leaving "published" (incl. a scheduled post at its time, which WordPress publishes by itself)
+add_action( 'transition_post_status', function ( $new, $old ) {
+	if ( $new !== $old && ( 'publish' === $new || 'publish' === $old ) ) {
+		fah_queue_refresh();
+	}
+}, 10, 2 );
 foreach ( array( 'deleted_post', 'trashed_post', 'untrashed_post', 'edit_attachment' ) as $hook ) {
 	add_action( $hook, 'fah_queue_refresh' );
 }

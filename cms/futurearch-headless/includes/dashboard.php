@@ -56,7 +56,7 @@ function fah_dash_groups() {
 			'New items appear on the website as soon as you publish them.',
 			array(
 				array( 'Events', 'Add an event, or update one. Shown on the Events and About pages.', admin_url( 'edit.php?post_type=fa_event' ), '/events', '' ),
-				array( 'Blog posts', 'Write a new article. The featured image becomes its card photo.', admin_url( 'edit.php' ), '/blog', '' ),
+				array( 'Blog posts', 'Write an article and press Publish to put it on the website. Drafts, scheduled and password-protected posts stay hidden until they are published. The featured image becomes its card photo.', admin_url( 'edit.php' ), '/blog', '' ),
 				array( 'Our Work themes', 'The five cards in What We Do and on the Our Work page.', admin_url( 'edit.php?post_type=fa_theme' ), '/work', '' ),
 				array( 'Visits gallery', 'Photos of visits and meetings, on the Events and Work With Us pages.', fah_dash_pages_link( 'visits' ), '/events#visits', 'visits' ),
 				array( 'Photos and files', 'Upload photos once, then choose them in any photo field.', admin_url( 'upload.php' ), '', '' ),

@@ -42,7 +42,7 @@ The technical set-up (website address, secret, connection test) is under **Conne
 
 | On the site                                            | In WordPress                                                                                  |
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Blog list and articles                                 | **Posts**. The featured image becomes the card photo.                                         |
+| Blog list and articles                                 | **Posts**. Only published posts appear on the website: drafts, scheduled, pending, private and password-protected posts stay hidden, and an unpublished post's address shows "not found". The website refreshes as soon as a post is published, unpublished or goes live at its scheduled time. The featured image becomes the card photo. The plugin adds the website's three starting articles as ordinary posts (never re-adding one that was deleted). |
 | Events page, and the engagements on the About page     | **Events**                                                                                    |
 | Our Work cards, and the themes on the homepage         | **Our Work themes**. The featured image is the photo; Page Attributes → Order sets the order. |
 | Every homepage section: text, links, lists and photos  | **FutureARCH → Homepage** (one tab per section; add, remove and reorder rows; image picker) |
